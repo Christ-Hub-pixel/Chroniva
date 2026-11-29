@@ -7,6 +7,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/supabase-config.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -18,7 +20,8 @@
             background: "#F8FAFC",
             border: "#E2E8F0",
             "muted-text": "#64748B",
-            success: "#16A34A"
+            success: "#16A34A",
+            danger: "#DC2626"
           },
           fontFamily: { sans: ["Inter", "sans-serif"] }
         }
@@ -38,11 +41,20 @@
       <h1 class="text-4xl font-extrabold leading-tight">Planifiez.<br />Organisez.<br /><span class="text-sky-400">Avancez.</span></h1>
       <p class="text-slate-300 text-sm leading-relaxed">Retrouvez vos tâches, votre planning, vos projets, vos habitudes et votre Assistant IA synchronisés sur tous vos appareils.</p>
     </div>
-    <div class="text-xs text-slate-400 relative z-10">Chiffrement HTTPS · Isolation stricte · Conforme RGPD</div>
+    <div class="text-xs text-slate-400 relative z-10">Authentification Supabase · Isolation RLS · Conforme RGPD</div>
   </div>
 
   <div class="bg-white p-8 md:p-14 flex items-center justify-center">
-    <div class="w-full max-w-md space-y-6">
+    <div class="w-full max-w-md space-y-5">
+      <div id="supabaseBanner" class="hidden p-3.5 rounded-xl bg-slate-50 border border-border text-xs text-muted-text space-y-2">
+        <div class="font-semibold text-midnight">Mode local actif (clé Supabase anon non renseignée)</div>
+        <div>Colle ta clé publique <code class="px-1 bg-white border border-border rounded">anon</code> ci-dessous ou dans <code class="px-1 bg-white border border-border rounded">assets/supabase-config.js</code> pour activer Supabase Auth :</div>
+        <div class="flex gap-2">
+          <input id="quickAnonKey" type="text" placeholder="eyJhbGciOi..." class="flex-1 h-8 px-2.5 rounded-lg border border-border bg-white text-xs" />
+          <button type="button" onclick="ChronivaDB.saveAnonKey(document.getElementById('quickAnonKey').value)" class="px-3 h-8 rounded-lg bg-midnight text-white font-semibold">Activer</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 bg-background p-1 rounded-xl border border-border text-sm font-semibold">
         <button id="tabLogin" onclick="setMode('login')" class="py-2 rounded-lg bg-primary-blue text-white">Connexion</button>
         <button id="tabReg" onclick="setMode('register')" class="py-2 rounded-lg text-muted-text">Inscription</button>
@@ -50,10 +62,10 @@
 
       <div>
         <h2 id="formTitle" class="text-2xl font-extrabold text-midnight">Bon retour sur Chroniva</h2>
-        <p class="text-sm text-muted-text mt-1">Accédez instantanément à votre espace de productivité.</p>
+        <p class="text-sm text-muted-text mt-1">Accédez à votre espace synchronisé.</p>
       </div>
 
-      <button onclick="enterApp()" class="w-full h-11 rounded-xl border border-border hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-2.5">
+      <button type="button" onclick="handleGoogle()" class="w-full h-11 rounded-xl border border-border hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-2.5">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
@@ -65,20 +77,25 @@
 
       <div class="relative text-center"><hr class="border-border" /><span class="bg-white px-3 text-xs text-muted-text relative -top-2.5">ou par e-mail</span></div>
 
+      <div id="statusBox" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
       <form onsubmit="submitAuth(event)" class="space-y-4">
         <div id="nameWrap" class="hidden">
           <label class="text-xs font-semibold text-slate-700">Nom complet</label>
-          <input id="inputName" type="text" placeholder="Alexandre R." class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+          <input id="inputName" type="text" placeholder="Votre prénom et nom" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
         </div>
         <div>
           <label class="text-xs font-semibold text-slate-700">Adresse e-mail</label>
           <input id="inputEmail" required type="email" placeholder="vous@exemple.com" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-700">Mot de passe</label>
-          <input required type="password" placeholder="Votre mot de passe" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-semibold text-slate-700">Mot de passe</label>
+            <button type="button" onclick="handleResetPassword()" class="text-xs text-primary-blue font-semibold hover:underline">Mot de passe oublié ?</button>
+          </div>
+          <input id="inputPass" required type="password" minlength="6" placeholder="Minimum 6 caractères" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
         </div>
-        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Se connecter →</button>
+        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Se connecter</button>
       </form>
 
       <div class="text-center text-xs text-muted-text">
@@ -88,23 +105,89 @@
   </div>
 
   <script>
+    let currentMode = 'login';
+
+    function showStatus(msg, isError) {
+      const box = document.getElementById('statusBox');
+      box.textContent = msg;
+      box.className = isError
+        ? 'p-3 rounded-xl text-xs font-medium bg-red-50 text-danger border border-red-200'
+        : 'p-3 rounded-xl text-xs font-medium bg-emerald-50 text-success border border-emerald-200';
+      box.classList.remove('hidden');
+    }
+
     function setMode(mode) {
+      currentMode = mode;
       const isReg = mode === 'register';
       document.getElementById('nameWrap').classList.toggle('hidden', !isReg);
       document.getElementById('formTitle').textContent = isReg ? 'Créer votre compte Chroniva' : 'Bon retour sur Chroniva';
-      document.getElementById('submitBtn').textContent = isReg ? 'Créer mon compte →' : 'Se connecter →';
+      document.getElementById('submitBtn').textContent = isReg ? 'Créer mon compte' : 'Se connecter';
       document.getElementById('tabLogin').className = isReg ? 'py-2 rounded-lg text-muted-text' : 'py-2 rounded-lg bg-primary-blue text-white';
       document.getElementById('tabReg').className = isReg ? 'py-2 rounded-lg bg-primary-blue text-white' : 'py-2 rounded-lg text-muted-text';
     }
-    function enterApp() {
-      const name = document.getElementById('inputName').value.trim() || 'Alexandre R.';
-      const email = document.getElementById('inputEmail').value.trim() || 'alexandre@chroniva.app';
-      localStorage.setItem('chroniva_user', JSON.stringify({ name, email }));
-      window.location.href = 'app.html';
+
+    async function handleGoogle() {
+      if (!ChronivaDB.isConfigured()) {
+        localStorage.setItem('chroniva_user', JSON.stringify({ name: 'Utilisateur', email: '' }));
+        window.location.href = 'app.html';
+        return;
+      }
+      try {
+        await ChronivaDB.signInWithGoogle();
+      } catch (err) {
+        showStatus(err.message || 'Erreur OAuth Google', true);
+      }
     }
-    function submitAuth(e) {
+
+    async function handleResetPassword() {
+      const email = document.getElementById('inputEmail').value.trim();
+      if (!email) { showStatus('Saisissez d’abord votre adresse e-mail.', true); return; }
+      if (!ChronivaDB.isConfigured()) { showStatus('Mode local : configurez Supabase pour l’envoi d’e-mails.', false); return; }
+      try {
+        await ChronivaDB.resetPassword(email);
+        showStatus('Un lien de réinitialisation a été envoyé à ' + email, false);
+      } catch (err) {
+        showStatus(err.message || 'Erreur lors de l’envoi', true);
+      }
+    }
+
+    async function submitAuth(e) {
       e.preventDefault();
-      enterApp();
+      const name = document.getElementById('inputName').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const pass = document.getElementById('inputPass').value;
+
+      if (!ChronivaDB.isConfigured()) {
+        localStorage.setItem('chroniva_user', JSON.stringify({ name: name || email.split('@')[0], email }));
+        window.location.href = 'app.html';
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      try {
+        if (currentMode === 'register') {
+          const res = await ChronivaDB.signUp(email, pass, name);
+          if (res.session) {
+            window.location.href = 'app.html';
+          } else {
+            showStatus('Compte créé ! Vérifiez votre boîte e-mail pour confirmer votre adresse.', false);
+          }
+        } else {
+          await ChronivaDB.signIn(email, pass);
+          window.location.href = 'app.html';
+        }
+      } catch (err) {
+        showStatus(err.message || 'Identifiants invalides', true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    if (!ChronivaDB.isConfigured()) {
+      document.getElementById('supabaseBanner').classList.remove('hidden');
+    } else {
+      ChronivaDB.getSession().then((s) => { if (s) window.location.href = 'app.html'; });
     }
     if (new URLSearchParams(window.location.search).get('mode') === 'register') setMode('register');
   </script>

@@ -8,6 +8,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/supabase-config.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -58,6 +60,9 @@
       <a href="admin.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:bg-white/5 hover:text-white">
         <span class="material-symbols-outlined text-[19px]">admin_panel_settings</span><span>Administration</span>
       </a>
+      <button onclick="handleSignOut()" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-red-300 hover:bg-white/5">
+        <span class="material-symbols-outlined text-[19px]">logout</span><span>Déconnexion</span>
+      </button>
       <div class="flex items-center gap-3 px-2 pt-2">
         <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-blue to-accent-violet flex items-center justify-center text-xs font-bold">AR</div>
         <div class="min-w-0 flex-1">
@@ -158,9 +163,45 @@
 
     let focusSeconds = 25 * 60;
     let focusInterval = null;
+    let currentUserId = null;
 
     function save() {
       localStorage.setItem('chroniva_html_state_v2', JSON.stringify(state));
+    }
+
+    async function handleSignOut() {
+      if (window.ChronivaDB?.isConfigured()) {
+        await ChronivaDB.signOut();
+      }
+      localStorage.removeItem('chroniva_user');
+      window.location.href = 'connexion.html';
+    }
+
+    async function initSupabaseSync() {
+      if (!window.ChronivaDB?.isConfigured()) return;
+      try {
+        const session = await ChronivaDB.getSession();
+        if (!session) {
+          window.location.href = 'connexion.html';
+          return;
+        }
+        currentUserId = session.user.id;
+        const remote = await ChronivaDB.loadWorkspace(currentUserId);
+        if (remote) {
+          state.tasks = remote.tasks;
+          state.events = remote.events;
+          state.habits = remote.habits;
+          state.notes = remote.notes;
+          state.plan = remote.plan;
+          state.focusMinutesToday = remote.focusMinutesToday;
+          const displayName = remote.profile?.full_name || session.user.email?.split('@')[0] || 'Utilisateur';
+          document.getElementById('userNameLabel').textContent = displayName;
+          save();
+          render();
+        }
+      } catch (e) {
+        console.warn('Supabase sync error:', e);
+      }
     }
 
     function toggleTheme() {
@@ -178,22 +219,38 @@
       return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold capitalize ${m[p] || m.normale}">${p}</span>`;
     }
 
-    function toggleTask(id) {
+    async function toggleTask(id) {
       const t = state.tasks.find(x => x.id === id);
-      if (t) t.done = !t.done;
+      if (t) {
+        t.done = !t.done;
+        if (currentUserId && window.ChronivaDB?.isConfigured()) {
+          ChronivaDB.setTaskDone(id, t.done).catch(console.warn);
+        }
+      }
       save(); render();
     }
 
     function toggleSub(tid, sid) {
       const t = state.tasks.find(x => x.id === tid);
       const s = t?.subtasks.find(x => x.id === sid);
-      if (s) s.d = !s.d;
+      if (s) {
+        s.d = !s.d;
+        if (currentUserId && window.ChronivaDB?.isConfigured()) {
+          ChronivaDB.setSubtaskDone(sid, s.d).catch(console.warn);
+        }
+      }
       save(); render();
     }
 
     function toggleHabit(id) {
       const h = state.habits.find(x => x.id === id);
-      if (h) { h.done = !h.done; h.streak += h.done ? 1 : -1; }
+      if (h) {
+        h.done = !h.done;
+        h.streak = Math.max(0, h.streak + (h.done ? 1 : -1));
+        if (currentUserId && window.ChronivaDB?.isConfigured()) {
+          ChronivaDB.toggleHabitToday(currentUserId, id, h.done, h.streak).catch(console.warn);
+        }
+      }
       save(); render();
     }
 
@@ -203,18 +260,30 @@
       save(); render();
     }
 
-    function addNoteQuick(e) {
+    async function addNoteQuick(e) {
       e.preventDefault();
       const title = document.getElementById('noteTitle').value.trim();
       const content = document.getElementById('noteBody').value.trim();
       if (!title) return;
-      state.notes.unshift({ id: 'n_' + Date.now(), title, content: content || 'Note rapide Chroniva.', project: '#Refonte Web', updated: "À l'instant", pinned: false });
+      let id = 'n_' + Date.now();
+      if (currentUserId && window.ChronivaDB?.isConfigured()) {
+        try {
+          const row = await ChronivaDB.createNote(currentUserId, title, content || 'Note Chroniva.');
+          if (row?.id) id = row.id;
+        } catch (err) { console.warn(err); }
+      }
+      state.notes.unshift({ id, title, content: content || 'Note Chroniva.', project: '#Général', updated: "À l'instant", pinned: false });
       save(); render();
     }
 
     function togglePin(id) {
       const n = state.notes.find(x => x.id === id);
-      if (n) n.pinned = !n.pinned;
+      if (n) {
+        n.pinned = !n.pinned;
+        if (currentUserId && window.ChronivaDB?.isConfigured()) {
+          ChronivaDB.setNotePinned(id, n.pinned).catch(console.warn);
+        }
+      }
       save(); render();
     }
 
@@ -232,6 +301,9 @@
       const mins = Math.max(1, Math.ceil((25 * 60 - focusSeconds) / 60));
       state.focusMinutesToday += mins;
       focusSeconds = 25 * 60;
+      if (currentUserId && window.ChronivaDB?.isConfigured()) {
+        ChronivaDB.logFocusSession(currentUserId, mins).catch(console.warn);
+      }
       save(); render();
     }
     function fmtTimer() {
@@ -245,28 +317,37 @@
       document.getElementById('taskModal').classList.replace('flex','hidden');
       document.getElementById('eventModal').classList.replace('flex','hidden');
     }
-    function submitTask(e) {
+    async function submitTask(e) {
       e.preventDefault();
-      state.tasks.unshift({
-        id: 't_' + Date.now(),
-        title: document.getElementById('newTaskTitle').value.trim(),
-        priority: document.getElementById('newTaskPriority').value,
-        project: document.getElementById('newTaskProject').value,
-        due: "Aujourd'hui, 18:00", done: false, subtasks: []
-      });
+      const title = document.getElementById('newTaskTitle').value.trim();
+      const priority = document.getElementById('newTaskPriority').value;
+      const project = document.getElementById('newTaskProject').value;
+      let id = 't_' + Date.now();
+      if (currentUserId && window.ChronivaDB?.isConfigured()) {
+        try {
+          const row = await ChronivaDB.createTask(currentUserId, title, priority);
+          if (row?.id) id = row.id;
+        } catch (err) { console.warn(err); }
+      }
+      state.tasks.unshift({ id, title, priority, project, due: "Aujourd'hui", done: false, subtasks: [] });
       document.getElementById('newTaskTitle').value = '';
       closeModals(); save(); render();
     }
-    function submitEvent(e) {
+    async function submitEvent(e) {
       e.preventDefault();
-      state.events.push({
-        id: 'e_' + Date.now(),
-        title: document.getElementById('newEventTitle').value.trim(),
-        day: document.getElementById('newEventDay').value,
-        start: document.getElementById('newEventStart').value,
-        end: document.getElementById('newEventEnd').value,
-        cat: document.getElementById('newEventCat').value
-      });
+      const title = document.getElementById('newEventTitle').value.trim();
+      const day = document.getElementById('newEventDay').value;
+      const start = document.getElementById('newEventStart').value;
+      const end = document.getElementById('newEventEnd').value;
+      const cat = document.getElementById('newEventCat').value;
+      let id = 'e_' + Date.now();
+      if (currentUserId && window.ChronivaDB?.isConfigured()) {
+        try {
+          const row = await ChronivaDB.createEvent(currentUserId, title, start, end, cat);
+          if (row?.id) id = row.id;
+        } catch (err) { console.warn(err); }
+      }
+      state.events.push({ id, title, day, start, end, cat });
       document.getElementById('newEventTitle').value = '';
       closeModals(); save(); render();
     }
@@ -301,7 +382,7 @@
           <div class="space-y-6">
             <div class="flex flex-wrap justify-between items-end gap-4">
               <div><h1 class="text-3xl font-extrabold">Bonjour Alex, <span class="font-normal text-muted-text">mardi 28 janvier</span></h1><p class="text-sm text-muted-text mt-1">Progression du jour : <strong>${pct}%</strong> · ${doneCount}/${state.tasks.length} tâches terminées · ${fmtHours(state.focusMinutesToday)} Focus</p></div>
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-success text-xs font-semibold border border-emerald-200">● Synchronisé (localStorage)</span>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-success text-xs font-semibold border border-emerald-200">${window.ChronivaDB?.isConfigured() ? '● Supabase connecté' : '● Mode local'}</span>
             </div>
             <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div style="width:${Math.max(5,pct)}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet transition-all"></div></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -496,6 +577,7 @@
     } catch {}
     if (window.location.hash === '#ia') state.view = 'ia';
     render();
+    initSupabaseSync();
   </script>
 </body>
 </html>
