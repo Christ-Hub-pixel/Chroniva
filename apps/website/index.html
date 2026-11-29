@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +37,6 @@
 </head>
 <body class="bg-background font-sans text-foreground-text antialiased">
 
-  <!-- Header Sticky -->
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0">
@@ -45,268 +44,154 @@
         <span class="font-extrabold text-lg tracking-tight text-midnight">Chroniva</span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
-        <a href="#fonctionnalites" class="hover:text-midnight transition">Fonctionnalités</a>
-        <a href="#planning" class="hover:text-midnight transition">Planning intelligent</a>
-        <a href="#assistant-ia" class="hover:text-midnight transition">Assistant IA</a>
-        <a href="#tarifs" class="hover:text-midnight transition">Tarifs</a>
-        <a href="#faq" class="hover:text-midnight transition">FAQ & Contact</a>
+        <a href="index.html" class="text-primary-blue font-semibold">Accueil</a>
+        <a href="fonctionnalites.html" class="hover:text-midnight transition">Fonctionnalités</a>
+        <a href="assistant-ia.html" class="hover:text-midnight transition">Assistant IA</a>
+        <a href="tarifs.html" class="hover:text-midnight transition">Tarifs</a>
+        <a href="contact.html" class="hover:text-midnight transition">À propos & Contact</a>
       </nav>
       <div class="flex items-center gap-3">
         <a href="connexion.html" class="text-sm font-semibold text-muted-text hover:text-midnight px-3 py-2">Connexion</a>
-        <a href="app.html" class="text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm shadow-primary-blue/25 transition">Ouvrir l'app</a>
+        <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm">Ouvrir l'app</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Midnight avec champ de particules interactif -->
+  <!-- Hero Cinématique Midnight -->
   <section class="bg-midnight text-white pt-20 pb-24 px-6 relative overflow-hidden">
     <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
     <div class="chroniva-orb absolute -top-24 left-1/4 w-96 h-96 bg-primary-blue/25 blur-3xl rounded-full pointer-events-none"></div>
     <div class="chroniva-orb absolute -bottom-24 right-1/4 w-96 h-96 bg-accent-violet/25 blur-3xl rounded-full pointer-events-none"></div>
+
     <div class="max-w-6xl mx-auto text-center relative z-10 space-y-6">
       <span class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300">
         <span class="material-symbols-outlined text-[15px] text-accent-violet">auto_awesome</span>
         Planifiez. Organisez. Avancez. · Web, Android & iOS
       </span>
-      <h1 class="reveal text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto" data-delay="90">
-        Maîtrisez votre temps.<br />
-        <span class="chroniva-gradient-shimmer text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-primary-blue to-accent-violet">Avancez avec clarté.</span>
+      <h1 class="reveal text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto" data-delay="80">
+        Votre temps, libéré<br />
+        <span class="chroniva-gradient-shimmer text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-primary-blue to-accent-violet">de la dispersion.</span>
       </h1>
-      <p class="reveal text-slate-300 text-base sm:text-lg max-w-2xl mx-auto" data-delay="170">
-        Centralisez vos tâches, votre planning, vos projets, vos objectifs, vos habitudes, vos notes et votre temps Focus dans un seul espace synchronisé — avec un assistant IA respectueux de votre contrôle.
+      <p class="reveal text-slate-300 text-base sm:text-lg max-w-2xl mx-auto" data-delay="150">
+        Un seul espace minimaliste pour vos tâches, votre planning, vos projets, vos habitudes et votre temps Focus — synchronisé partout, même hors ligne.
       </p>
-      <div class="reveal flex flex-wrap items-center justify-center gap-3 pt-2" data-delay="240">
-        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-primary-blue/30 transition inline-flex items-center gap-2">
-          Démarrer gratuitement <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+
+      <!-- Barre interactive innovante : testez l'analyse rapide Chroniva directement dans le Hero -->
+      <div class="reveal max-w-2xl mx-auto pt-2" data-delay="220">
+        <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-2 flex flex-col sm:flex-row gap-2 shadow-2xl">
+          <input id="heroTryInput" type="text" placeholder="Testez ici : ex. « Réviser présentation demain 14h urgent »" class="flex-1 bg-transparent px-4 py-3 text-sm text-white placeholder:text-slate-400 outline-none" />
+          <button onclick="parseQuickDemo()" class="btn-antigravity px-5 py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shrink-0">Planifier</button>
+        </div>
+        <div id="heroTryResult" class="hidden mt-3 p-3.5 rounded-xl bg-white/10 border border-sky-400/30 text-left text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+
+      <div class="reveal flex flex-wrap items-center justify-center gap-3 pt-2" data-delay="290">
+        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-white text-midnight font-bold text-sm inline-flex items-center gap-2">
+          Créer un compte gratuit <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
         </a>
-        <a href="app.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition inline-flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px]">play_circle</span> Essayer l'espace connecté
+        <a href="fonctionnalites.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm inline-flex items-center gap-2">
+          Explorer les modules
         </a>
       </div>
-      <p class="reveal text-xs text-slate-400" data-delay="300">Offre Free gratuite à vie • Sans carte bancaire • Synchronisé Web & Mobile</p>
+    </div>
+  </section>
 
-      <!-- Aperçu UI Dashboard avec effet 3D -->
-      <div class="reveal tilt-preview mt-12 bg-white text-foreground-text rounded-2xl shadow-2xl border border-white/15 overflow-hidden text-left max-w-5xl mx-auto" data-delay="360">
-        <div class="h-10 bg-slate-900 px-4 flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span class="ml-3 text-[11px] text-slate-400 font-mono">chroniva.app/dashboard</span>
-          </div>
-          <span class="text-[11px] text-emerald-400 font-semibold">● Synchronisé</span>
+  <!-- Grille Bento multi-pages (Navigation visuelle vers chaque univers) -->
+  <section class="max-w-7xl mx-auto px-6 py-20 space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+      <div>
+        <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">EXPLORER CHRONIVA</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-midnight mt-2">Chaque pilier a sa propre page dédiée</h2>
+      </div>
+      <p class="text-sm text-muted-text max-w-md">Découvrez chaque aspect du produit en profondeur grâce à nos démonstrateurs interactifs.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <a href="fonctionnalites.html" class="reveal spotlight-card md:col-span-7 bg-white p-8 rounded-3xl border border-border flex flex-col justify-between min-h-[260px] group">
+        <div class="space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-light-blue-tint text-primary-blue flex items-center justify-center"><span class="material-symbols-outlined">widgets</span></div>
+          <h3 class="text-2xl font-extrabold text-midnight">Explorateur de fonctionnalités</h3>
+          <p class="text-sm text-muted-text max-w-lg">Testez en direct les vues Tâches, Planning intelligent, Projets, Habitudes, Notes et Mode Focus Pomodoro.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-12">
-          <div class="md:col-span-3 bg-midnight text-white p-5 space-y-2 hidden md:block">
-            <div class="font-bold text-sm mb-4 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-blue"></span>Chroniva</div>
-            <div class="px-3 py-2 rounded-lg bg-primary-blue text-xs font-semibold">Accueil</div>
-            <div class="px-3 py-2 rounded-lg text-slate-400 text-xs">Planning</div>
-            <div class="px-3 py-2 rounded-lg text-slate-400 text-xs">Tâches</div>
-            <div class="px-3 py-2 rounded-lg text-slate-400 text-xs">Projets & Objectifs</div>
-            <div class="px-3 py-2 rounded-lg text-slate-400 text-xs">Focus & Statistiques</div>
-            <div class="px-3 py-2 rounded-lg text-violet-300 text-xs flex justify-between"><span>Assistant IA</span><span class="px-1.5 bg-accent-violet text-white rounded text-[9px] font-bold">PRO</span></div>
-          </div>
-          <div class="md:col-span-9 p-6 bg-background space-y-5">
-            <div class="flex flex-wrap justify-between items-center gap-3">
-              <div>
-                <div class="text-lg font-extrabold text-midnight">Bonjour Alex, mardi 28 janvier</div>
-                <div class="text-xs text-muted-text">Progression du jour : 68% complété · 2h 15m Focus</div>
-              </div>
-              <a href="app.html" class="px-3 py-1.5 rounded-lg bg-primary-blue text-white text-xs font-semibold">Ouvrir en réel →</a>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="bg-white p-4 rounded-xl border border-border"><div class="text-[11px] text-muted-text">Tâches terminées</div><div class="text-xl font-extrabold text-primary-blue mt-1">5 / 8</div></div>
-              <div class="bg-white p-4 rounded-xl border border-border"><div class="text-[11px] text-muted-text">Temps Focus</div><div class="text-xl font-extrabold text-accent-violet mt-1">2h 15m</div></div>
-              <div class="bg-white p-4 rounded-xl border border-border"><div class="text-[11px] text-muted-text">Série d'habitudes</div><div class="text-xl font-extrabold text-warning mt-1 flex items-center gap-1"><span class="material-symbols-outlined text-[20px]">local_fire_department</span>12 jours</div></div>
-            </div>
-            <div class="p-4 rounded-xl bg-violet-50 border border-violet-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-xs flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-accent-violet">auto_awesome</span><span><strong class="text-accent-violet">Suggestion IA Pro :</strong> 1 conflit détecté à 14h30. Décaler « Sync Design » à 15h00 pour protéger 2h de Focus ?</span></div>
-              <a href="app.html#ia" class="shrink-0 px-3 py-1.5 rounded-lg bg-accent-violet text-white text-xs font-semibold">Examiner</a>
-            </div>
-          </div>
+        <div class="pt-6 text-sm font-bold text-primary-blue inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">Ouvrir l'explorateur <span class="material-symbols-outlined text-[18px]">arrow_forward</span></div>
+      </a>
+
+      <a href="assistant-ia.html" class="reveal spotlight-card md:col-span-5 bg-midnight text-white p-8 rounded-3xl border border-accent-violet/40 flex flex-col justify-between min-h-[260px] group" data-delay="90">
+        <div class="space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-accent-violet text-white flex items-center justify-center"><span class="material-symbols-outlined">auto_awesome</span></div>
+          <h3 class="text-2xl font-extrabold">Simulateur Assistant IA Pro</h3>
+          <p class="text-sm text-slate-300">Simulez une journée surchargée et voyez comment Chroniva IA réorganise vos créneaux après votre confirmation.</p>
         </div>
+        <div class="pt-6 text-sm font-bold text-violet-300 inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">Tester le simulateur IA <span class="material-symbols-outlined text-[18px]">arrow_forward</span></div>
+      </a>
+
+      <a href="tarifs.html" class="reveal spotlight-card md:col-span-5 bg-white p-8 rounded-3xl border border-border flex flex-col justify-between min-h-[220px] group">
+        <div class="space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-success flex items-center justify-center"><span class="material-symbols-outlined">payments</span></div>
+          <h3 class="text-xl font-extrabold text-midnight">Tarifs Freemium & Devises</h3>
+          <p class="text-sm text-muted-text">Free (0 FCFA), Plus (2 000 FCFA) et Pro (4 000 FCFA) — comparatif détaillé et conversion FCFA / EUR / USD.</p>
+        </div>
+        <div class="pt-4 text-sm font-bold text-midnight inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">Comparer les offres <span class="material-symbols-outlined text-[18px]">arrow_forward</span></div>
+      </a>
+
+      <a href="contact.html" class="reveal spotlight-card md:col-span-7 bg-white p-8 rounded-3xl border border-border flex flex-col justify-between min-h-[220px] group" data-delay="90">
+        <div class="space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-midnight flex items-center justify-center"><span class="material-symbols-outlined">shield_person</span></div>
+          <h3 class="text-xl font-extrabold text-midnight">Vision, FAQ & Confidentialité RGPD</h3>
+          <p class="text-sm text-muted-text">Découvrez notre architecture isolée (RLS), nos engagements zéro accès aux notes privées et contactez l'équipe.</p>
+        </div>
+        <div class="pt-4 text-sm font-bold text-midnight inline-flex items-center gap-1.5 group-hover:translate-x-1 transition">Lire la FAQ & nous contacter <span class="material-symbols-outlined text-[18px]">arrow_forward</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Bandeau plateformes -->
+  <section class="max-w-7xl mx-auto px-6 pb-20">
+    <div class="reveal bg-white rounded-3xl border border-border p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="text-xs font-bold text-primary-blue uppercase tracking-wider">MULTI-PLATEFORME & HORS-LIGNE</div>
+        <h3 class="text-2xl font-extrabold text-midnight">Prêt à reprendre le contrôle de votre semaine ?</h3>
+        <p class="text-sm text-muted-text">Commencez sur le navigateur ou l'application mobile Flutter, synchronisés via Supabase.</p>
+      </div>
+      <div class="flex gap-3 shrink-0">
+        <a href="app.html" class="btn-antigravity px-5 py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Lancer Chroniva Web</a>
+        <a href="tarifs.html" class="px-5 py-3 rounded-xl border border-border font-semibold text-sm text-midnight hover:bg-slate-50">Voir les tarifs</a>
       </div>
     </div>
   </section>
 
-  <!-- 6 Fonctionnalités -->
-  <section id="fonctionnalites" class="max-w-7xl mx-auto px-6 py-20 space-y-12">
-    <div class="text-center max-w-2xl mx-auto space-y-3">
-      <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">FONCTIONNALITÉS</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-midnight">Tout votre quotidien, enfin réuni</h2>
-      <p class="text-muted-text text-sm sm:text-base">Remplacez 6 applications dispersées par un environnement minimaliste, rapide et cohérent.</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="0">
-        <div class="w-11 h-11 rounded-xl bg-light-blue-tint text-primary-blue flex items-center justify-center"><span class="material-symbols-outlined">check_circle</span></div>
-        <h3 class="font-bold text-lg text-midnight">Tâches & Projets</h3>
-        <p class="text-sm text-muted-text">Priorités (basse à urgente), sous-tâches, échéances, rappels et progression automatique de chaque projet.</p>
-      </div>
-      <div id="planning" class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="80">
-        <div class="w-11 h-11 rounded-xl bg-violet-100 text-accent-violet flex items-center justify-center"><span class="material-symbols-outlined">calendar_month</span></div>
-        <h3 class="font-bold text-lg text-midnight">Planning intelligent</h3>
-        <p class="text-sm text-muted-text">Vues jour, semaine et mois, détection automatique des chevauchements horaires, récurrences et fuseaux horaires.</p>
-      </div>
-      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="160">
-        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center"><span class="material-symbols-outlined">hourglass_top</span></div>
-        <h3 class="font-bold text-lg text-midnight">Mode Focus Pomodoro</h3>
-        <p class="text-sm text-muted-text">Minuteur lié à vos tâches actives, historique des sessions et alimentation directe de vos statistiques.</p>
-      </div>
-      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="0">
-        <div class="w-11 h-11 rounded-xl bg-amber-100 text-warning flex items-center justify-center"><span class="material-symbols-outlined">local_fire_department</span></div>
-        <h3 class="font-bold text-lg text-midnight">Habitudes & Objectifs</h3>
-        <p class="text-sm text-muted-text">Validation quotidienne en un clic, séries motivantes, objectifs chiffrés (OKRs) et suivi de régularité.</p>
-      </div>
-      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="80">
-        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-success flex items-center justify-center"><span class="material-symbols-outlined">cloud_done</span></div>
-        <h3 class="font-bold text-lg text-midnight">Synchronisation hors-ligne</h3>
-        <p class="text-sm text-muted-text">Travaillez sans réseau sur mobile (SQLite/Drift). Vos modifications se synchronisent sans écrasement silencieux.</p>
-      </div>
-      <div id="assistant-ia" class="reveal spotlight-card bg-white p-6 rounded-2xl border border-violet-200 ring-1 ring-accent-violet/15 shadow-sm space-y-3" data-delay="160">
-        <div class="w-11 h-11 rounded-xl bg-accent-violet text-white flex items-center justify-center"><span class="material-symbols-outlined">auto_awesome</span></div>
-        <div class="flex items-center gap-2"><h3 class="font-bold text-lg text-midnight">Assistant IA Pro</h3><span class="px-2 py-0.5 text-[10px] font-bold bg-accent-violet/15 text-accent-violet rounded">PRO</span></div>
-        <p class="text-sm text-muted-text">Génération de planning, détection de surcharge et réorganisation proposée — avec confirmation obligatoire avant toute action.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Tarifs Freemium interactifs -->
-  <section id="tarifs" class="bg-white border-y border-border py-20 px-6">
-    <div class="max-w-7xl mx-auto space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-4">
-        <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">TARIFS FREEMIUM</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-midnight">Des formules claires, sans surprise</h2>
-        <div class="inline-flex items-center bg-background p-1 rounded-xl border border-border text-xs font-semibold">
-          <button id="btnMonthly" onclick="setBilling('monthly')" class="px-4 py-2 rounded-lg bg-primary-blue text-white transition">Mensuel</button>
-          <button id="btnYearly" onclick="setBilling('yearly')" class="px-4 py-2 rounded-lg text-muted-text transition">Annuel <span class="text-success font-bold">-20%</span></button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="reveal spotlight-card bg-background rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6" data-delay="0">
-          <div class="space-y-4">
-            <div class="font-bold text-lg text-midnight">Free</div>
-            <div class="text-4xl font-extrabold text-midnight">0 FCFA <span class="text-sm font-normal text-muted-text">/ mois</span></div>
-            <p class="text-sm text-muted-text">Pour organiser vos journées gratuitement sur Web et Mobile.</p>
-            <ul class="space-y-2 text-sm text-foreground-text pt-2">
-              <li>✓ Dashboard, tâches & calendrier</li>
-              <li>✓ Planning jour / semaine</li>
-              <li>✓ Jusqu'à 3 projets actifs</li>
-              <li>✓ Rappels basiques & synchronisation</li>
-            </ul>
-          </div>
-          <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl bg-white border border-border font-bold text-sm text-midnight hover:bg-slate-50">Démarrer gratuitement</a>
-        </div>
-
-        <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative" data-delay="90">
-          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span>
-          <div class="space-y-4">
-            <div class="font-bold text-lg text-midnight">Plus</div>
-            <div class="text-4xl font-extrabold text-midnight"><span id="pricePlus">2 000</span> FCFA <span class="text-sm font-normal text-muted-text">/ mois</span></div>
-            <p class="text-sm text-muted-text">Projets illimités, habitudes, objectifs, notes et Mode Focus complet.</p>
-            <ul class="space-y-2 text-sm text-foreground-text pt-2">
-              <li>✓ Tout Free + Projets illimités</li>
-              <li>✓ Objectifs, Habitudes & Notes</li>
-              <li>✓ Statistiques détaillées & Focus complet</li>
-              <li>✓ Récurrence avancée & personnalisation</li>
-            </ul>
-          </div>
-          <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Choisir Plus</a>
-        </div>
-
-        <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2 py-0.5 rounded bg-accent-violet text-xs font-bold">IA INCLUSE</span></div>
-            <div class="text-4xl font-extrabold"><span id="pricePro">4 000</span> FCFA <span class="text-sm font-normal text-slate-400">/ mois</span></div>
-            <p class="text-sm text-slate-300">Toutes les fonctions Plus + votre Assistant IA Chroniva personnel.</p>
-            <ul class="space-y-2 text-sm text-slate-200 pt-2">
-              <li>✓ Toutes les fonctions Plus</li>
-              <li>✓ Génération de planning IA</li>
-              <li>✓ Priorisation & détection de surcharge</li>
-              <li>✓ Analyses avancées & recommandations</li>
-            </ul>
-          </div>
-          <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm">Passer à Pro</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ & Contact -->
-  <section id="faq" class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
-    <div class="lg:col-span-7 space-y-5">
-      <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">FAQ</span>
-      <h2 class="text-3xl font-extrabold text-midnight">Questions fréquentes</h2>
-      <div class="space-y-3">
-        <details open class="bg-white p-5 rounded-xl border border-border">
-          <summary class="font-bold text-midnight cursor-pointer">Mes données sont-elles confidentielles ?</summary>
-          <p class="text-sm text-muted-text mt-2">Oui. Chaque utilisateur possède un espace privé isolé (RLS). L'administration n'a aucun accès libre à vos notes ou activités, et vous pouvez exporter ou supprimer votre compte à tout moment.</p>
-        </details>
-        <details class="bg-white p-5 rounded-xl border border-border">
-          <summary class="font-bold text-midnight cursor-pointer">L'annulation d'un abonnement supprime-t-elle mes données ?</summary>
-          <p class="text-sm text-muted-text mt-2">Jamais. Vos tâches, plannings, notes et statistiques sont intégralement conservés.</p>
-        </details>
-        <details class="bg-white p-5 rounded-xl border border-border">
-          <summary class="font-bold text-midnight cursor-pointer">Puis-je utiliser Chroniva sans connexion internet ?</summary>
-          <p class="text-sm text-muted-text mt-2">Oui sur l'application mobile : vos données essentielles sont disponibles hors ligne et synchronisées dès le retour du réseau. Seules les fonctions IA nécessitent internet.</p>
-        </details>
-      </div>
-    </div>
-
-    <div class="lg:col-span-5">
-      <form onsubmit="handleContact(event)" class="bg-white p-7 rounded-2xl border border-border shadow-sm space-y-4">
-        <h3 class="text-xl font-bold text-midnight">Nous contacter</h3>
-        <input required type="text" placeholder="Votre nom complet" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        <input required type="email" placeholder="Votre adresse e-mail" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        <textarea required rows="3" placeholder="Votre message..." class="w-full p-3.5 rounded-xl border border-border text-sm"></textarea>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-semibold text-sm">Envoyer le message</button>
-        <p id="contactMsg" class="text-xs text-success font-semibold hidden">✓ Message envoyé ! Notre équipe vous répondra sous 24h.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="bg-midnight text-slate-300 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-3">
         <img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" />
-        <div>
-          <div class="font-bold text-white">Chroniva</div>
-          <div class="text-xs text-slate-400">Planifiez. Organisez. Avancez.</div>
-        </div>
+        <div><div class="font-bold text-white">Chroniva</div><div class="text-xs text-slate-400">Planifiez. Organisez. Avancez.</div></div>
       </div>
       <div class="flex flex-wrap gap-6 text-xs text-slate-400">
-        <a href="app.html" class="hover:text-white">Espace connecté</a>
-        <a href="admin.html" class="hover:text-white">Administration</a>
-        <a href="connexion.html" class="hover:text-white">Connexion</a>
-        <a href="#faq" class="hover:text-white">Confidentialité & RGPD</a>
+        <a href="fonctionnalites.html" class="hover:text-white">Fonctionnalités</a>
+        <a href="assistant-ia.html" class="hover:text-white">Assistant IA</a>
+        <a href="tarifs.html" class="hover:text-white">Tarifs</a>
+        <a href="contact.html" class="hover:text-white">Contact & RGPD</a>
+        <a href="admin.html" class="hover:text-white">Admin</a>
       </div>
-      <div class="text-xs text-slate-500">© 2026 Chroniva. Tous droits réservés.</div>
+      <div class="text-xs text-slate-500">© 2026 Chroniva.</div>
     </div>
   </footer>
 
   <script>
-    function setBilling(mode) {
-      const mBtn = document.getElementById('btnMonthly');
-      const yBtn = document.getElementById('btnYearly');
-      const pPlus = document.getElementById('pricePlus');
-      const pPro = document.getElementById('pricePro');
-      if (mode === 'yearly') {
-        yBtn.className = 'px-4 py-2 rounded-lg bg-primary-blue text-white transition';
-        mBtn.className = 'px-4 py-2 rounded-lg text-muted-text transition';
-        pPlus.textContent = '1 600';
-        pPro.textContent = '3 200';
-      } else {
-        mBtn.className = 'px-4 py-2 rounded-lg bg-primary-blue text-white transition';
-        yBtn.className = 'px-4 py-2 rounded-lg text-muted-text transition';
-        pPlus.textContent = '2 000';
-        pPro.textContent = '4 000';
-      }
-    }
-    function handleContact(e) {
-      e.preventDefault();
-      document.getElementById('contactMsg').classList.remove('hidden');
-      e.target.reset();
+    function parseQuickDemo() {
+      const val = document.getElementById('heroTryInput').value.trim() || 'Préparer présentation demain 14h urgent';
+      const isUrgent = /urgent|vite|priorit/i.test(val);
+      const hasTime = /(\d{1,2}h|\d{1,2}:\d{2})/i.exec(val);
+      const box = document.getElementById('heroTryResult');
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-primary-blue text-white font-bold">Tâche prête</span>
+          <strong class="text-white">${val}</strong>
+          <span class="px-2 py-0.5 rounded ${isUrgent ? 'bg-red-500/30 text-red-200' : 'bg-white/15 text-sky-200'}">${isUrgent ? 'Priorité Urgente' : 'Priorité Normale'}</span>
+          ${hasTime ? `<span class="px-2 py-0.5 rounded bg-violet-500/30 text-violet-200">Créneau ${hasTime[0]}</span>` : ''}
+        </div>
+        <a href="app.html" class="text-sky-300 font-bold hover:underline">Ouvrir dans l'app →</a>`;
+      box.classList.remove('hidden');
     }
   </script>
   <script src="assets/chroniva-motion.js"></script>

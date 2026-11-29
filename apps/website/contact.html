@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — À propos, FAQ & Contact</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/chroniva-motion.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { midnight: "#0B1026", "primary-blue": "#3B82F6", "accent-violet": "#8B5CF6", "light-blue-tint": "#E8F1FF", background: "#F8FAFC", border: "#E2E8F0", "muted-text": "#64748B", success: "#16A34A" }, fontFamily: { sans: ["Inter", "sans-serif"] } } } };
+  </script>
+</head>
+<body class="bg-background font-sans text-slate-900 antialiased">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl" /><span class="font-extrabold text-lg text-midnight">Chroniva</span></a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
+        <a href="index.html" class="hover:text-midnight">Accueil</a>
+        <a href="fonctionnalites.html" class="hover:text-midnight">Fonctionnalités</a>
+        <a href="assistant-ia.html" class="hover:text-midnight">Assistant IA</a>
+        <a href="tarifs.html" class="hover:text-midnight">Tarifs</a>
+        <a href="contact.html" class="text-primary-blue font-semibold">À propos & Contact</a>
+      </nav>
+      <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue px-4 py-2.5 rounded-xl">Ouvrir l'app</a>
+    </div>
+  </header>
+
+  <section class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-7 space-y-8 reveal">
+      <div class="space-y-3">
+        <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">VISION & CONFIDENTIALITÉ</span>
+        <h1 class="text-4xl font-extrabold text-midnight">Organisation, discipline et performance.</h1>
+        <p class="text-sm text-muted-text leading-relaxed">Chroniva centralise la gestion personnelle du temps sur Web, Android et iOS. Chaque espace utilisateur est isolé par PostgreSQL RLS, sans accès libre de l'administration au contenu privé.</p>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-midnight">Questions fréquentes</h2>
+        <details open class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">Puis-je exporter ou supprimer mes données ?</summary><p class="text-sm text-muted-text mt-2">Oui, directement depuis vos Paramètres (export JSON/CSV et suppression définitive conforme RGPD).</p></details>
+        <details class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">L'annulation d'un abonnement supprime-t-elle mes données ?</summary><p class="text-sm text-muted-text mt-2">Non, vos données restent intactes lorsque vous repassez sur l'offre Free.</p></details>
+        <details class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">Comment fonctionne le mode hors-ligne ?</summary><p class="text-sm text-muted-text mt-2">Sur mobile, vos données sont sauvegardées localement et synchronisées au retour du réseau avec gestion explicite des conflits.</p></details>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 reveal" data-delay="100">
+      <form onsubmit="event.preventDefault(); document.getElementById('okMsg').classList.remove('hidden'); this.reset();" class="bg-white p-7 rounded-2xl border border-border shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-midnight">Contactez l'équipe Chroniva</h2>
+        <input required type="text" placeholder="Votre nom complet" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+        <input required type="email" placeholder="Votre adresse e-mail" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+        <select class="w-full h-10 px-3 rounded-xl border border-border bg-white text-sm"><option>Support produit</option><option>Abonnements & Paiements</option><option>Confidentialité / RGPD</option></select>
+        <textarea required rows="4" placeholder="Votre message..." class="w-full p-3.5 rounded-xl border border-border text-sm"></textarea>
+        <button class="btn-antigravity w-full py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Envoyer le message</button>
+        <p id="okMsg" class="hidden text-xs font-semibold text-success">Message envoyé. Notre équipe vous répondra sous 24h.</p>
+      </form>
+    </div>
+  </section>
+
+  <script src="assets/chroniva-motion.js"></script>
+</body>
+</html>
