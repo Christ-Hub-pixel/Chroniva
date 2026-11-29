@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/chroniva-motion.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -57,34 +58,35 @@
     </div>
   </header>
 
-  <!-- Hero Midnight -->
+  <!-- Hero Midnight avec champ de particules interactif -->
   <section class="bg-midnight text-white pt-20 pb-24 px-6 relative overflow-hidden">
-    <div class="absolute -top-24 left-1/4 w-96 h-96 bg-primary-blue/25 blur-3xl rounded-full pointer-events-none"></div>
-    <div class="absolute -bottom-24 right-1/4 w-96 h-96 bg-accent-violet/25 blur-3xl rounded-full pointer-events-none"></div>
+    <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
+    <div class="chroniva-orb absolute -top-24 left-1/4 w-96 h-96 bg-primary-blue/25 blur-3xl rounded-full pointer-events-none"></div>
+    <div class="chroniva-orb absolute -bottom-24 right-1/4 w-96 h-96 bg-accent-violet/25 blur-3xl rounded-full pointer-events-none"></div>
     <div class="max-w-6xl mx-auto text-center relative z-10 space-y-6">
-      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300">
+      <span class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-sky-300">
         <span class="material-symbols-outlined text-[15px] text-accent-violet">auto_awesome</span>
         Planifiez. Organisez. Avancez. · Web, Android & iOS
       </span>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+      <h1 class="reveal text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto" data-delay="90">
         Maîtrisez votre temps.<br />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-primary-blue to-accent-violet">Avancez avec clarté.</span>
+        <span class="chroniva-gradient-shimmer text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-primary-blue to-accent-violet">Avancez avec clarté.</span>
       </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+      <p class="reveal text-slate-300 text-base sm:text-lg max-w-2xl mx-auto" data-delay="170">
         Centralisez vos tâches, votre planning, vos projets, vos objectifs, vos habitudes, vos notes et votre temps Focus dans un seul espace synchronisé — avec un assistant IA respectueux de votre contrôle.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <a href="connexion.html?mode=register" class="px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-primary-blue/30 transition inline-flex items-center gap-2">
+      <div class="reveal flex flex-wrap items-center justify-center gap-3 pt-2" data-delay="240">
+        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-lg shadow-primary-blue/30 transition inline-flex items-center gap-2">
           Démarrer gratuitement <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
         </a>
         <a href="app.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition inline-flex items-center gap-2">
           <span class="material-symbols-outlined text-[18px]">play_circle</span> Essayer l'espace connecté
         </a>
       </div>
-      <p class="text-xs text-slate-400">Offre Free gratuite à vie • Sans carte bancaire • Synchronisé Web & Mobile</p>
+      <p class="reveal text-xs text-slate-400" data-delay="300">Offre Free gratuite à vie • Sans carte bancaire • Synchronisé Web & Mobile</p>
 
-      <!-- Aperçu UI Dashboard -->
-      <div class="mt-12 bg-white text-foreground-text rounded-2xl shadow-2xl border border-white/15 overflow-hidden text-left max-w-5xl mx-auto">
+      <!-- Aperçu UI Dashboard avec effet 3D -->
+      <div class="reveal tilt-preview mt-12 bg-white text-foreground-text rounded-2xl shadow-2xl border border-white/15 overflow-hidden text-left max-w-5xl mx-auto" data-delay="360">
         <div class="h-10 bg-slate-900 px-4 flex items-center justify-between">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
@@ -135,32 +137,32 @@
       <p class="text-muted-text text-sm sm:text-base">Remplacez 6 applications dispersées par un environnement minimaliste, rapide et cohérent.</p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="0">
         <div class="w-11 h-11 rounded-xl bg-light-blue-tint text-primary-blue flex items-center justify-center"><span class="material-symbols-outlined">check_circle</span></div>
         <h3 class="font-bold text-lg text-midnight">Tâches & Projets</h3>
         <p class="text-sm text-muted-text">Priorités (basse à urgente), sous-tâches, échéances, rappels et progression automatique de chaque projet.</p>
       </div>
-      <div id="planning" class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+      <div id="planning" class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="80">
         <div class="w-11 h-11 rounded-xl bg-violet-100 text-accent-violet flex items-center justify-center"><span class="material-symbols-outlined">calendar_month</span></div>
         <h3 class="font-bold text-lg text-midnight">Planning intelligent</h3>
         <p class="text-sm text-muted-text">Vues jour, semaine et mois, détection automatique des chevauchements horaires, récurrences et fuseaux horaires.</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="160">
         <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center"><span class="material-symbols-outlined">hourglass_top</span></div>
         <h3 class="font-bold text-lg text-midnight">Mode Focus Pomodoro</h3>
         <p class="text-sm text-muted-text">Minuteur lié à vos tâches actives, historique des sessions et alimentation directe de vos statistiques.</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="0">
         <div class="w-11 h-11 rounded-xl bg-amber-100 text-warning flex items-center justify-center"><span class="material-symbols-outlined">local_fire_department</span></div>
         <h3 class="font-bold text-lg text-midnight">Habitudes & Objectifs</h3>
         <p class="text-sm text-muted-text">Validation quotidienne en un clic, séries motivantes, objectifs chiffrés (OKRs) et suivi de régularité.</p>
       </div>
-      <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3">
+      <div class="reveal spotlight-card bg-white p-6 rounded-2xl border border-border shadow-sm space-y-3" data-delay="80">
         <div class="w-11 h-11 rounded-xl bg-emerald-100 text-success flex items-center justify-center"><span class="material-symbols-outlined">cloud_done</span></div>
         <h3 class="font-bold text-lg text-midnight">Synchronisation hors-ligne</h3>
         <p class="text-sm text-muted-text">Travaillez sans réseau sur mobile (SQLite/Drift). Vos modifications se synchronisent sans écrasement silencieux.</p>
       </div>
-      <div id="assistant-ia" class="bg-white p-6 rounded-2xl border border-violet-200 ring-1 ring-accent-violet/15 shadow-sm space-y-3">
+      <div id="assistant-ia" class="reveal spotlight-card bg-white p-6 rounded-2xl border border-violet-200 ring-1 ring-accent-violet/15 shadow-sm space-y-3" data-delay="160">
         <div class="w-11 h-11 rounded-xl bg-accent-violet text-white flex items-center justify-center"><span class="material-symbols-outlined">auto_awesome</span></div>
         <div class="flex items-center gap-2"><h3 class="font-bold text-lg text-midnight">Assistant IA Pro</h3><span class="px-2 py-0.5 text-[10px] font-bold bg-accent-violet/15 text-accent-violet rounded">PRO</span></div>
         <p class="text-sm text-muted-text">Génération de planning, détection de surcharge et réorganisation proposée — avec confirmation obligatoire avant toute action.</p>
@@ -181,7 +183,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-background rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6">
+        <div class="reveal spotlight-card bg-background rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6" data-delay="0">
           <div class="space-y-4">
             <div class="font-bold text-lg text-midnight">Free</div>
             <div class="text-4xl font-extrabold text-midnight">0 FCFA <span class="text-sm font-normal text-muted-text">/ mois</span></div>
@@ -196,7 +198,7 @@
           <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl bg-white border border-border font-bold text-sm text-midnight hover:bg-slate-50">Démarrer gratuitement</a>
         </div>
 
-        <div class="bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative">
+        <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative" data-delay="90">
           <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span>
           <div class="space-y-4">
             <div class="font-bold text-lg text-midnight">Plus</div>
@@ -212,7 +214,7 @@
           <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Choisir Plus</a>
         </div>
 
-        <div class="bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6">
+        <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
           <div class="space-y-4">
             <div class="flex items-center justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2 py-0.5 rounded bg-accent-violet text-xs font-bold">IA INCLUSE</span></div>
             <div class="text-4xl font-extrabold"><span id="pricePro">4 000</span> FCFA <span class="text-sm font-normal text-slate-400">/ mois</span></div>
@@ -307,5 +309,6 @@
       e.target.reset();
     }
   </script>
+  <script src="assets/chroniva-motion.js"></script>
 </body>
 </html>
