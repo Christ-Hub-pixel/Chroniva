@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Maquettes Web & Mobile v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #0B1026;
+      --midnight-light: #141B38;
+      --primary: #3B82F6;
+      --violet: #8B5CF6;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --fg: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --warning: #F59E0B;
+      --danger: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0F172A;
+      color: #F8FAFC;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    aside {
+      width: 280px;
+      background: var(--midnight);
+      border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .brand {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0EA5E9, #3B82F6, #8B5CF6);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+    nav {
+      padding: 16px 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      font-weight: 600;
+      padding: 12px 10px 6px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #CBD5E1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+      margin-bottom: 2px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(59,130,246,0.3);
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color: #E2E8F0;
+    }
+    .nav-btn.active .badge { background: rgba(255,255,255,0.22); color: #fff; }
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #1E293B;
+      background-image: radial-gradient(rgba(148,163,184,0.15) 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-width: 0;
+    }
+    header.toolbar {
+      height: 56px;
+      background: #0F172A;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar-title { font-size: 14px; font-weight: 600; color: #F8FAFC; }
+    .toolbar-meta { font-size: 12px; color: #94A3B8; }
+    .toolbar-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #F8FAFC;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.14); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: #2563EB; }
+    .stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 28px;
+    }
+    .desktop-frame {
+      width: 100%;
+      max-width: 1440px;
+      height: calc(100vh - 112px);
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .browser-bar {
+      height: 36px;
+      background: #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #EF4444; }
+    .dot.y { background: #F59E0B; }
+    .dot.g { background: #22C55E; }
+    .url-pill {
+      margin-left: 12px;
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 3px 12px;
+      font-size: 11px;
+      color: #64748B;
+      flex: 1;
+      max-width: 420px;
+    }
+    .mobile-frame {
+      width: 394px;
+      height: 844px;
+      background: #0B1026;
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.55), 0 0 0 2px rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .mobile-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #fff;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+    .ds-panel {
+      width: 100%;
+      max-width: 1040px;
+      background: #FFFFFF;
+      color: var(--fg);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+    }
+    .ds-panel h2 { font-size: 24px; margin-bottom: 6px; color: var(--midnight); }
+    .ds-panel .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    .ds-section { margin-bottom: 32px; }
+    .ds-section h3 { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: var(--midnight); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .swatch-color { height: 64px; }
+    .swatch-info { padding: 10px 12px; }
+    .swatch-name { font-size: 12px; font-weight: 600; color: var(--fg); }
+    .swatch-hex { font-size: 11px; color: var(--muted); font-family: monospace; margin-top: 2px; }
+    .typo-row { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F1F5F9; gap: 16px; }
+    .typo-meta { font-size: 12px; color: var(--muted); font-family: monospace; white-space: nowrap; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div>
+        <h1>Chroniva</h1>
+        <p>Maquettes Web & Mobile v1.0</p>
+      </div>
+    </div>
+    <nav>
+      <div class="section-label">Design System</div>
+      <button class="nav-btn" data-type="ds" data-id="design-system">
+        <span>Tokens & Charte UI</span>
+        <span class="badge">DS</span>
+      </button>
+
+      <div class="section-label">Site Vitrine Public (9 écrans)</div>
+      <button class="nav-btn active" data-type="desktop" data-src="web-landing.html" data-url="https://chroniva.app" data-title="01. Accueil & Tarifs (Landing)">
+        <span>01. Accueil & Tarifs</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-fonctionnalites.html" data-url="https://chroniva.app/fonctionnalites" data-title="02. Fonctionnalités complètes">
+        <span>02. Fonctionnalités</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-planning-intelligent.html" data-url="https://chroniva.app/planning" data-title="03. Planning intelligent">
+        <span>03. Planning intelligent</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-productivite.html" data-url="https://chroniva.app/productivite" data-title="04. Productivité & Focus">
+        <span>04. Productivité</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-assistant-ia.html" data-url="https://chroniva.app/assistant-ia" data-title="05. Assistant IA Pro">
+        <span>05. Assistant IA</span><span class="badge">Pro</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-tarifs.html" data-url="https://chroniva.app/tarifs" data-title="06. Tarifs Freemium (FCFA)">
+        <span>06. Tarifs dédiés</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-apropos.html" data-url="https://chroniva.app/a-propos" data-title="07. À propos de Chroniva">
+        <span>07. À propos</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-blog-ressources.html" data-url="https://chroniva.app/blog" data-title="08. Ressources & Blog">
+        <span>08. Ressources & Blog</span><span class="badge">Pub</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="pub-faq-contact-legal.html" data-url="https://chroniva.app/contact" data-title="09. FAQ, Contact & Légal">
+        <span>09. FAQ, Contact & Légal</span><span class="badge">Pub</span>
+      </button>
+
+      <div class="section-label">Web Connecté — Next.js (16 écrans)</div>
+      <button class="nav-btn" data-type="desktop" data-src="web-auth-onboarding.html" data-url="https://app.chroniva.app/connexion" data-title="10. Connexion & Onboarding">
+        <span>10. Connexion</span><span class="badge">Auth</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-inscription.html" data-url="https://app.chroniva.app/inscription" data-title="11. Inscription">
+        <span>11. Inscription</span><span class="badge">Auth</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-mot-de-passe-oublie.html" data-url="https://app.chroniva.app/recuperation" data-title="12. Récupération & Vérif. e-mail">
+        <span>12. Récupération & Vérif.</span><span class="badge">Auth</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-onboarding-wizard.html" data-url="https://app.chroniva.app/onboarding" data-title="13. Onboarding guidé">
+        <span>13. Onboarding guidé</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-dashboard.html" data-url="https://app.chroniva.app/dashboard" data-title="14. Dashboard Accueil">
+        <span>14. Dashboard Accueil</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-planning.html" data-url="https://app.chroniva.app/planning" data-title="15. Planning (Vue Semaine)">
+        <span>15. Planning Semaine</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-planning-mois.html" data-url="https://app.chroniva.app/planning/mois" data-title="16. Planning (Vue Mois & Création)">
+        <span>16. Planning Mois</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-taches.html" data-url="https://app.chroniva.app/tasks" data-title="17. Gestion des Tâches">
+        <span>17. Tâches & Détail</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-projets-objectifs.html" data-url="https://app.chroniva.app/projects" data-title="18. Projets & Objectifs">
+        <span>18. Projets</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-objectifs-detail.html" data-url="https://app.chroniva.app/goals" data-title="19. Objectifs (OKRs)">
+        <span>19. Objectifs</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-habitudes-notes.html" data-url="https://app.chroniva.app/habits" data-title="20. Habitudes & Séries">
+        <span>20. Habitudes</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-notes-editeur.html" data-url="https://app.chroniva.app/notes" data-title="21. Notes & Éditeur">
+        <span>21. Notes & Éditeur</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-focus-stats.html" data-url="https://app.chroniva.app/stats" data-title="22. Mode Focus & Statistiques">
+        <span>22. Focus & Statistiques</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-assistant-ia.html" data-url="https://app.chroniva.app/ai" data-title="23. Assistant IA Pro">
+        <span>23. Assistant IA Pro</span><span class="badge">Pro</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-recherche-notifications.html" data-url="https://app.chroniva.app/notifications" data-title="24. Recherche & Notifications">
+        <span>24. Recherche & Notifs</span><span class="badge">Web</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="web-parametres-abonnement.html" data-url="https://app.chroniva.app/settings" data-title="25. Paramètres & Abonnement">
+        <span>25. Paramètres & Factures</span><span class="badge">Web</span>
+      </button>
+
+      <div class="section-label">Mobile — Flutter (16 écrans)</div>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-splash.html" data-url="Chroniva Mobile · Splash" data-title="26. Splash & Bienvenue">
+        <span>26. Splash & Bienvenue</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-auth-onboarding.html" data-url="Chroniva Mobile · Connexion" data-title="27. Connexion & Face ID">
+        <span>27. Connexion & Face ID</span><span class="badge">Auth</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-inscription-recup.html" data-url="Chroniva Mobile · Inscription" data-title="28. Inscription & Vérif. e-mail">
+        <span>28. Inscription & Récup.</span><span class="badge">Auth</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-onboarding.html" data-url="Chroniva Mobile · Onboarding" data-title="29. Onboarding Mobile">
+        <span>29. Onboarding Mobile</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-accueil.html" data-url="Chroniva Mobile · Accueil" data-title="30. Dashboard Accueil Mobile">
+        <span>30. Accueil Mobile</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-planning.html" data-url="Chroniva Mobile · Planning Jour" data-title="31. Planning Vue Jour">
+        <span>31. Planning Jour</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-planning-semaine-mois.html" data-url="Chroniva Mobile · Planning Mois" data-title="32. Planning Mois & Création">
+        <span>32. Planning Mois</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-taches.html" data-url="Chroniva Mobile · Tâches" data-title="33. Liste des Tâches">
+        <span>33. Tâches & Filtres</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-tache-detail.html" data-url="Chroniva Mobile · Détail Tâche" data-title="34. Détail d'une Tâche">
+        <span>34. Détail Tâche</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-projets-habitudes.html" data-url="Chroniva Mobile · Projets" data-title="35. Projets & Routines">
+        <span>35. Projets & Routines</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-objectifs-habitudes.html" data-url="Chroniva Mobile · Objectifs" data-title="36. Objectifs & Habitudes">
+        <span>36. Objectifs & Habitudes</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-notes.html" data-url="Chroniva Mobile · Notes" data-title="37. Notes Mobile">
+        <span>37. Notes Mobile</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-focus-ia.html" data-url="Chroniva Mobile · Focus & IA" data-title="38. Mode Focus & IA Pro">
+        <span>38. Mode Focus & IA Pro</span><span class="badge">Pro</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-statistiques.html" data-url="Chroniva Mobile · Statistiques" data-title="39. Statistiques Mobile">
+        <span>39. Statistiques Mobile</span><span class="badge">Plus</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-notifications.html" data-url="Chroniva Mobile · Notifications" data-title="40. Centre de Notifications">
+        <span>40. Notifications & Rappels</span><span class="badge">App</span>
+      </button>
+      <button class="nav-btn" data-type="mobile" data-src="mobile-profil-parametres.html" data-url="Chroniva Mobile · Profil" data-title="41. Profil, Paramètres & Abonnement">
+        <span>41. Profil & Paramètres</span><span class="badge">App</span>
+      </button>
+
+      <div class="section-label">Administration Interne (4 écrans)</div>
+      <button class="nav-btn" data-type="desktop" data-src="web-admin.html" data-url="https://admin.chroniva.app" data-title="42. Admin — Vue d'ensemble & KPIs">
+        <span>42. Admin Vue d'ensemble</span><span class="badge">Admin</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="admin-utilisateurs-support.html" data-url="https://admin.chroniva.app/users" data-title="43. Admin — Utilisateurs & Support">
+        <span>43. Utilisateurs & Support</span><span class="badge">Admin</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="admin-abonnements-offres.html" data-url="https://admin.chroniva.app/billing" data-title="44. Admin — Offres & Transactions">
+        <span>44. Offres & Transactions</span><span class="badge">Admin</span>
+      </button>
+      <button class="nav-btn" data-type="desktop" data-src="admin-securite-audit.html" data-url="https://admin.chroniva.app/security" data-title="45. Admin — Sécurité & Audit">
+        <span>45. Sécurité & Audit</span><span class="badge">Admin</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <strong>Chroniva v1.0</strong><br />
+      Planifiez. Organisez. Avancez.<br />
+      8 écrans haute fidélité + Design System.
+    </div>
+  </aside>
+
+  <main>
+    <header class="toolbar">
+      <div class="toolbar-left">
+        <span class="toolbar-title" id="toolbar-title">Site vitrine — Accueil & Tarifs</span>
+        <span class="toolbar-meta" id="toolbar-meta">Desktop · 1440px</span>
+      </div>
+      <div class="toolbar-actions">
+        <a class="btn btn-primary" id="open-raw" href="web-landing.html" target="_blank">Ouvrir en plein écran ↗</a>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="desktop-frame" id="desktop-container">
+        <div class="browser-bar">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+          <div class="url-pill" id="browser-url">https://chroniva.app</div>
+        </div>
+        <iframe id="desktop-iframe" src="web-landing.html"></iframe>
+      </div>
+
+      <div class="mobile-frame hidden" id="mobile-container">
+        <div class="mobile-screen">
+          <iframe id="mobile-iframe" src=""></iframe>
+        </div>
+      </div>
+
+      <div class="ds-panel hidden" id="ds-container">
+        <h2>Chroniva — Design System Officiel</h2>
+        <p class="subtitle">Identité « Planifiez. Organisez. Avancez. » · Style premium minimaliste · Grille 4 px · Police Inter</p>
+
+        <div class="ds-section">
+          <h3>Palette de couleurs</h3>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch-color" style="background:#0B1026"></div><div class="swatch-info"><div class="swatch-name">Midnight</div><div class="swatch-hex">#0B1026</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#3B82F6"></div><div class="swatch-info"><div class="swatch-name">Primary Blue</div><div class="swatch-hex">#3B82F6</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#8B5CF6"></div><div class="swatch-info"><div class="swatch-name">Violet Accent / IA</div><div class="swatch-hex">#8B5CF6</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#E8F1FF"></div><div class="swatch-info"><div class="swatch-name">Light Blue Tint</div><div class="swatch-hex">#E8F1FF</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#F8FAFC"></div><div class="swatch-info"><div class="swatch-name">Background</div><div class="swatch-hex">#F8FAFC</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid #E2E8F0"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#FFFFFF</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#1E293B"></div><div class="swatch-info"><div class="swatch-name">Foreground</div><div class="swatch-hex">#1E293B</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#64748B"></div><div class="swatch-info"><div class="swatch-name">Muted</div><div class="swatch-hex">#64748B</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#E2E8F0"></div><div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">#E2E8F0</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#16A34A"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#16A34A</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#F59E0B"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#F59E0B</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#DC2626"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#DC2626</div></div></div>
+          </div>
+        </div>
+
+        <div class="ds-section">
+          <h3>Typographie — Inter</h3>
+          <div class="typo-row"><span style="font-size:36px;font-weight:700;letter-spacing:-0.02em">Titre principal H1</span><span class="typo-meta">36–48 px · Bold (700)</span></div>
+          <div class="typo-row"><span style="font-size:28px;font-weight:600;letter-spacing:-0.01em">Titre secondaire H2</span><span class="typo-meta">28–32 px · SemiBold (600)</span></div>
+          <div class="typo-row"><span style="font-size:20px;font-weight:600">Sous-titre H3</span><span class="typo-meta">20–24 px · SemiBold (600)</span></div>
+          <div class="typo-row"><span style="font-size:15px;font-weight:400">Texte courant — Planifiez vos journées, organisez vos projets et avancez avec sérénité.</span><span class="typo-meta">14–16 px · Regular (400)</span></div>
+          <div class="typo-row"><span style="font-size:12px;color:#64748B">Légendes, métadonnées, horaires et badges de statut</span><span class="typo-meta">12–13 px · Medium (500)</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.nav-btn');
+    const desktopContainer = document.getElementById('desktop-container');
+    const mobileContainer = document.getElementById('mobile-container');
+    const dsContainer = document.getElementById('ds-container');
+    const desktopIframe = document.getElementById('desktop-iframe');
+    const mobileIframe = document.getElementById('mobile-iframe');
+    const browserUrl = document.getElementById('browser-url');
+    const toolbarTitle = document.getElementById('toolbar-title');
+    const toolbarMeta = document.getElementById('toolbar-meta');
+    const openRaw = document.getElementById('open-raw');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const type = btn.dataset.type;
+        desktopContainer.classList.add('hidden');
+        mobileContainer.classList.add('hidden');
+        dsContainer.classList.add('hidden');
+
+        if (type === 'ds') {
+          dsContainer.classList.remove('hidden');
+          toolbarTitle.textContent = 'Chroniva — Design System Officiel';
+          toolbarMeta.textContent = 'Couleurs · Typographie · Grille 4 px';
+          openRaw.classList.add('hidden');
+        } else if (type === 'desktop') {
+          desktopContainer.classList.remove('hidden');
+          desktopIframe.src = btn.dataset.src;
+          browserUrl.textContent = btn.dataset.url;
+          toolbarTitle.textContent = btn.dataset.title;
+          toolbarMeta.textContent = 'Web Desktop · Next.js / Tailwind';
+          openRaw.href = btn.dataset.src;
+          openRaw.classList.remove('hidden');
+        } else if (type === 'mobile') {
+          mobileContainer.classList.remove('hidden');
+          mobileIframe.src = btn.dataset.src;
+          toolbarTitle.textContent = btn.dataset.title;
+          toolbarMeta.textContent = 'Mobile iOS / Android · 390×844 (Flutter)';
+          openRaw.href = btn.dataset.src;
+          openRaw.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

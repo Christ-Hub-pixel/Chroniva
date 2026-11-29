@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Administration interne</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            background: "#F8FAFC",
+            border: "#E2E8F0",
+            "muted-text": "#64748B",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-slate-900 antialiased flex min-h-screen">
+  <aside class="w-64 bg-midnight text-white p-5 flex flex-col justify-between shrink-0">
+    <div class="space-y-6">
+      <div class="flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2"><img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" /><span class="font-bold">Chroniva</span></a>
+        <span class="px-2 py-0.5 text-[10px] font-bold bg-danger/25 text-red-300 border border-danger/40 rounded">ADMIN</span>
+      </div>
+      <nav class="space-y-1 text-sm">
+        <a href="admin.html" class="block px-3 py-2.5 rounded-xl bg-primary-blue font-semibold">Vue d'ensemble</a>
+        <a href="app.html" class="block px-3 py-2.5 rounded-xl text-slate-300 hover:bg-white/5">← Retour Espace App</a>
+        <a href="index.html" class="block px-3 py-2.5 rounded-xl text-slate-400 hover:bg-white/5">Site vitrine</a>
+      </nav>
+    </div>
+    <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-1">
+      <div class="text-emerald-400 font-semibold">2FA active · Journal d'audit ON</div>
+      <div class="text-[11px] text-slate-400">Aucun accès au contenu privé des utilisateurs.</div>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-8 max-w-6xl mx-auto space-y-6">
+    <div class="flex flex-wrap justify-between items-center gap-4">
+      <div><h1 class="text-2xl font-extrabold text-midnight">Administration Chroniva</h1><p class="text-sm text-muted-text">Supervision des inscriptions, formules Free/Plus/Pro, revenus MRR et support encadré.</p></div>
+      <span class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-success text-xs font-semibold">Zéro accès aux notes/tâches privées</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-border"><div class="text-xs text-muted-text">Utilisateurs inscrits</div><div class="text-2xl font-extrabold text-midnight mt-1">1 248</div><div class="text-xs text-success font-semibold mt-1">+18% ce mois</div></div>
+      <div class="bg-white p-5 rounded-2xl border border-border"><div class="text-xs text-muted-text">Actifs (30 jours)</div><div class="text-2xl font-extrabold text-primary-blue mt-1">842</div><div class="text-xs text-muted-text mt-1">67,5% du total</div></div>
+      <div class="bg-white p-5 rounded-2xl border border-border"><div class="text-xs text-muted-text">Répartition formules</div><div class="text-sm font-extrabold text-midnight mt-2">Free 72% · Plus 19% · Pro 9%</div></div>
+      <div class="bg-white p-5 rounded-2xl border border-border"><div class="text-xs text-muted-text">Revenu mensuel (MRR)</div><div class="text-2xl font-extrabold text-accent-violet mt-1">894 000 FCFA</div><div class="text-xs text-success font-semibold mt-1">+24% vs M-1</div></div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-border p-6 space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <h2 class="font-bold text-lg text-midnight">Gestion des utilisateurs</h2>
+        <div class="flex gap-2">
+          <input id="adminSearch" oninput="renderUsers()" type="text" placeholder="Rechercher nom ou e-mail..." class="h-9 px-3 rounded-xl border border-border text-xs" />
+          <select id="adminPlan" onchange="renderUsers()" class="h-9 px-3 rounded-xl border border-border text-xs bg-white"><option value="">Toutes formules</option><option>Free</option><option>Plus</option><option>Pro</option></select>
+        </div>
+      </div>
+      <table class="w-full text-xs text-left">
+        <thead class="text-muted-text border-b border-border"><tr><th class="py-2.5">Utilisateur</th><th>Formule</th><th>Inscription</th><th>Statut</th><th class="text-right">Action encadrée</th></tr></thead>
+        <tbody id="usersBody" class="divide-y divide-border"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const USERS = [
+      { id: 1, name: 'Alexandre R.', email: 'alexandre@chroniva.app', plan: 'Pro', date: '10 janv. 2026', active: true },
+      { id: 2, name: 'Fatou Diallo', email: 'fatou.d@exemple.com', plan: 'Pro', date: '12 janv. 2026', active: true },
+      { id: 3, name: 'Marc Kouamé', email: 'marc.k@exemple.com', plan: 'Plus', date: '18 janv. 2026', active: true },
+      { id: 4, name: 'Aïcha Traoré', email: 'aicha.t@exemple.com', plan: 'Free', date: '22 janv. 2026', active: true },
+      { id: 5, name: 'Jean-Luc B.', email: 'jlb@exemple.com', plan: 'Free', date: '03 janv. 2026', active: false }
+    ];
+    function toggleUser(id) {
+      const u = USERS.find(x => x.id === id);
+      if (u) u.active = !u.active;
+      renderUsers();
+    }
+    function renderUsers() {
+      const q = document.getElementById('adminSearch').value.toLowerCase();
+      const p = document.getElementById('adminPlan').value;
+      const rows = USERS.filter(u => (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) && (!p || u.plan === p));
+      document.getElementById('usersBody').innerHTML = rows.map(u => `
+        <tr>
+          <td class="py-3 font-semibold">${u.name}<div class="font-normal text-muted-text">${u.email}</div></td>
+          <td><span class="px-2 py-0.5 rounded font-semibold ${u.plan==='Pro'?'bg-violet-100 text-accent-violet':u.plan==='Plus'?'bg-blue-100 text-primary-blue':'bg-slate-100 text-slate-600'}">${u.plan}</span></td>
+          <td>${u.date}</td>
+          <td><span class="px-2 py-0.5 rounded font-semibold ${u.active?'bg-emerald-100 text-success':'bg-amber-100 text-amber-800'}">${u.active?'Actif':'Suspendu'}</span></td>
+          <td class="text-right"><button onclick="toggleUser(${u.id})" class="px-3 py-1 rounded-lg border border-border hover:bg-slate-50 font-semibold">${u.active?'Suspendre':'Réactiver'}</button></td>
+        </tr>`).join('');
+    }
+    renderUsers();
+  </script>
+</body>
+</html>

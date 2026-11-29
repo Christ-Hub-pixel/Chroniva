@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chroniva Mobile — Splash & Bienvenue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            primary: "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            foreground: "#1E293B",
+            muted: "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-midnight font-sans text-white antialiased min-h-screen flex flex-col justify-between p-7 relative overflow-hidden">
+  <div class="absolute -top-24 -right-24 w-72 h-72 bg-primary/25 blur-3xl rounded-full"></div>
+  <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-accent-violet/25 blur-3xl rounded-full"></div>
+  <div class="flex justify-between items-center relative z-10 text-xs text-slate-400"><span>09:41</span><span>Français · FR</span></div>
+  <div class="text-center space-y-6 relative z-10 my-auto">
+    <div class="w-24 h-24 mx-auto rounded-3xl bg-white/10 border border-white/15 backdrop-blur-xl flex items-center justify-center shadow-2xl">
+      <span class="material-symbols-outlined text-[52px] text-transparent bg-clip-text bg-gradient-to-tr from-sky-400 to-accent-violet">schedule</span>
+    </div>
+    <div class="space-y-2">
+      <h1 class="text-3xl font-extrabold tracking-tight">Chroniva</h1>
+      <p class="text-sky-300 font-semibold text-sm tracking-wide uppercase">Planifiez. Organisez. Avancez.</p>
+      <p class="text-slate-300 text-sm max-w-xs mx-auto pt-2">Centralisez vos tâches, votre planning, vos projets, vos habitudes et votre temps Focus dans une seule app fluide.</p>
+    </div>
+    <div class="flex justify-center gap-2 pt-2"><span class="w-7 h-1.5 rounded-full bg-primary"></span><span class="w-2 h-1.5 rounded-full bg-white/25"></span><span class="w-2 h-1.5 rounded-full bg-white/25"></span></div>
+  </div>
+  <div class="space-y-3 relative z-10">
+    <a href="mobile-onboarding.html" class="block w-full text-center py-3.5 rounded-2xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/30">Commencer gratuitement</a>
+    <a href="mobile-auth-onboarding.html" class="block w-full text-center py-3.5 rounded-2xl bg-white/10 border border-white/15 text-white font-semibold text-sm">J'ai déjà un compte</a>
+  </div>
+</body></html>

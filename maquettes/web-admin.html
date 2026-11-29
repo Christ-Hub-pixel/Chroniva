@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{midnight:'#0B1026',primary:'#3B82F6','primary-dark':'#0EA5E9',accent:'#8B5CF6','light-blue-tint':'#E8F1FF',background:'#F8FAFC',surface:'#FFFFFF','on-surface':'#1E293B','on-surface-variant':'#64748B','on-midnight':'#F8FAFC','on-midnight-variant':'#94A3B8',border:'#E2E8F0',success:'#16A34A',warning:'#F59E0B',danger:'#DC2626'},fontFamily:{body:['Inter','sans-serif'],headline:['Inter','sans-serif']},borderRadius:{card:'12px',button:'8px'}}}}</script></head><body class="bg-background font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-midnight z-50 flex flex-col justify-between select-none shadow-[2px_0_12px_rgba(0,0,0,0.18)]"><div class="flex flex-col"><div class="h-16 px-6 flex items-center justify-between border-b border-white/5"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary via-primary-dark to-accent flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-white text-[20px]">schedule</span></div><div class="flex flex-col"><span class="font-headline font-bold text-white text-lg tracking-tight leading-none">Chroniva</span><span class="text-[11px] text-on-midnight-variant mt-0.5 tracking-wider uppercase font-medium">Back-Office</span></div></div><span class="px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase bg-gradient-to-r from-accent to-danger text-white rounded-md shadow-sm">ADMIN</span></div><div class="px-4 py-4"><p class="px-3 text-[11px] font-semibold text-on-midnight-variant uppercase tracking-wider mb-2">Administration</p><nav class="flex flex-col gap-1" data-active-classes="bg-primary text-white font-semibold shadow-sm"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="vue-densemble" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Vue d'ensemble</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="utilisateurs" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Utilisateurs</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="offres-et-abonnements" href="#"><span class="material-symbols-outlined text-[20px]">loyalty</span><span>Offres &amp; Abonnements</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="transactions" href="#"><span class="material-symbols-outlined text-[20px]">payments</span><span>Transactions</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="promotions" href="#"><span class="material-symbols-outlined text-[20px]">percent</span><span>Promotions</span></a><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm text-on-midnight-variant hover:bg-white/5 hover:text-white transition-colors" data-path="journal-daudit-et-securite" href="#"><span class="material-symbols-outlined text-[20px]">shield_lock</span><span>Journal d'audit &amp; Sécurité</span></a></nav></div></div><div class="p-4 border-t border-white/5 flex flex-col gap-3"><div class="flex items-center justify-between px-2 py-1.5 bg-white/5 rounded-lg"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-success animate-pulse"></span><span class="text-xs text-on-midnight-variant font-medium">Session 2FA Active</span></div><span class="material-symbols-outlined text-success text-[16px]">verified_user</span></div><div class="flex items-center gap-3 px-2 py-1"><div class="w-9 h-9 rounded-full bg-accent/20 flex items-center justify-center"><span class="material-symbols-outlined text-accent text-[20px]">admin_panel_settings</span></div><div class="flex flex-col min-w-0 flex-1"><span class="text-sm font-semibold text-white truncate">Super Admin</span><span class="text-[11px] text-on-midnight-variant truncate">sec-admin@chroniva.io</span></div><a class="text-on-midnight-variant hover:text-danger transition-colors p-1" data-path="connexion" href="#" title="Déconnexion"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 border-b border-border"><div class="w-full h-full px-8 flex items-center justify-between gap-6"><div class="flex-1 max-w-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 bg-background border border-border rounded-button text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Rechercher un compte, transaction, IP ou logs... (Cmd+K)" type="text"/></div></div><div class="flex items-center gap-4"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-light-blue-tint rounded-full"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="text-xs font-semibold text-primary">Système Opérationnel</span></div><button aria-label="Alertes de sécurité" class="relative p-2 rounded-button text-on-surface-variant hover:text-on-surface hover:bg-background transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notification_important</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-danger ring-2 ring-surface"></span></button><div class="h-5 w-px bg-border"></div><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">person</span></div><div class="hidden xl:flex flex-col text-left"><span class="text-xs font-semibold text-on-surface leading-tight">Adrien Laurent</span><span class="text-[10px] text-on-surface-variant">SecOps Lead</span></div></div></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full pb-16">
+<!-- Top Governance & Security Header -->
+<div class="px-8 py-7 flex flex-col gap-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+<div>
+<div class="flex items-center gap-3">
+<h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-on-surface font-headline">
+            Administration Chroniva
+          </h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Prod eu-west-3
+          </span>
+</div>
+<p class="text-sm text-on-surface-variant mt-1.5">
+          Supervision opérationnelle, métriques de croissance et gouvernance de la plateforme.
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface text-on-surface text-xs font-semibold shadow-sm hover:shadow transition-all active:scale-[0.98]" id="refresh-btn" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:rotate-180 transition-transform">sync</span>
+<span>Rafraîchir les données</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-xs font-semibold shadow-sm hover:bg-primary/90 transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Exporter rapport d'audit (CSV)</span>
+</button>
+</div>
+</div>
+<!-- Security & Zero-Knowledge Banner -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+<div class="md:col-span-4 bg-surface rounded-xl p-3.5 shadow-sm flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<p class="text-xs font-semibold text-on-surface">Authentification 2FA active</p>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary">Niveau 3</span>
+</div>
+<p class="text-[11px] text-on-surface-variant truncate">Session chiffrée mTLS · Expiration dans 38 min</p>
+</div>
+</div>
+<div class="md:col-span-8 bg-surface rounded-xl p-3.5 shadow-sm flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center text-accent shrink-0">
+<span class="material-symbols-outlined text-[20px]">enhanced_encryption</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
+<div>
+<p class="text-xs font-bold text-on-surface flex items-center gap-1.5">
+<span>Note de confidentialité : Chiffrement zéro-connaissance (ZKP)</span>
+</p>
+<p class="text-[11px] text-on-surface-variant mt-0.5">
+              Aucun accès au contenu privé des utilisateurs (tâches, agendas, notes chiffrées de bout en bout). Seules les métadonnées de facturation et de sessions sont visibles.
+            </p>
+</div>
+<span class="self-start sm:self-center shrink-0 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-variant text-on-surface-variant bg-slate-100">ISO/IEC 27001</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Canvas -->
+<div class="px-8 flex flex-col gap-8">
+<!-- 4 KPI Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+<!-- KPI 1 -->
+<div class="bg-surface rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Utilisateurs inscrits</span>
+<div class="w-8 h-8 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold tracking-tight text-on-surface">1 248</span>
+<span class="inline-flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +18%
+            </span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-1.5">Accélération sur le cohort d'acquisition Janvier</p>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Actifs (30 derniers jours)</span>
+<div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-bold tracking-tight text-on-surface">842</span>
+<span class="text-xs font-semibold text-primary">67,5% du total</span>
+</div>
+<div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+<div class="bg-emerald-500 h-1.5 rounded-full" style="width: 67.5%"></div>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">Répartition Formules</span>
+<div class="w-8 h-8 rounded-lg bg-purple-50 text-accent flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">donut_small</span>
+</div>
+</div>
+<div class="mt-3">
+<div class="flex items-baseline justify-between text-xs font-bold text-on-surface">
+<span>Free 72%</span>
+<span>Plus 19%</span>
+<span class="text-accent">Pro 9%</span>
+</div>
+<!-- Segmented Bar -->
+<div class="flex w-full h-2 rounded-full overflow-hidden mt-2 gap-0.5">
+<div class="bg-slate-300 h-full" style="width: 72%" title="Free: 898"></div>
+<div class="bg-primary h-full" style="width: 19%" title="Plus: 237"></div>
+<div class="bg-accent h-full" style="width: 9%" title="Pro: 113"></div>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant mt-2.5">
+<span>898 Free</span>
+<span>237 Plus</span>
+<span class="font-medium text-accent">113 Pro</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface rounded-xl p-5 shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-start justify-between">
+<span class="text-xs font-semibold tracking-wider text-on-surface-variant uppercase">MRR Récurrent</span>
+<div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">paid</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold tracking-tight text-on-surface">894 000</span>
+<span class="text-xs font-medium text-on-surface-variant">FCFA</span>
+<span class="inline-flex items-center text-xs font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded ml-auto">
+              +24%
+            </span>
+</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant mt-2">
+<span>Objectif Q1</span>
+<span class="font-semibold text-on-surface">1 000 000 FCFA (89,4%)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Analytics & Conversion Metrics Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Main Visual Chart (SVG dynamic presentation) -->
+<div class="lg:col-span-8 bg-surface rounded-xl p-6 shadow-sm flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4">
+<div>
+<h2 class="text-base font-bold text-on-surface">Évolution des inscriptions &amp; Conversions Free vers Premium</h2>
+<p class="text-xs text-on-surface-variant mt-0.5">Suivi de l'acquisition mensuelle et de l'activation des abonnements payants</p>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+<span class="text-on-surface-variant font-medium">Inscriptions Free</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant font-medium">Plus</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-accent"></span>
+<span class="text-on-surface-variant font-medium">Pro</span>
+</div>
+</div>
+</div>
+<!-- Inline Vector Chart -->
+<div class="w-full pt-4 pb-2">
+<svg class="w-full h-52 text-slate-200" fill="none" preserveaspectratio="none" viewbox="0 0 680 180">
+<!-- Grid Lines -->
+<line stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="680" y1="20" y2="20"></line>
+<line stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="680" y1="70" y2="70"></line>
+<line stroke="currentColor" stroke-dasharray="4 4" x1="0" x2="680" y1="120" y2="120"></line>
+<line stroke="currentColor" x1="0" x2="680" y1="170" y2="170"></line>
+<!-- Bars & Stacks -->
+<!-- Août -->
+<g transform="translate(45, 0)">
+<rect class="transition-all hover:opacity-80" fill="#CBD5E1" height="110" rx="4" width="28" x="0" y="60"></rect>
+<rect fill="#3B82F6" height="40" rx="4" width="28" x="0" y="130"></rect>
+<rect fill="#8B5CF6" height="15" rx="4" width="28" x="0" y="155"></rect>
+<text fill="#64748B" font-size="11" font-weight="500" text-anchor="middle" x="14" y="188">Août</text>
+</g>
+<!-- Septembre -->
+<g transform="translate(155, 0)">
+<rect fill="#CBD5E1" height="120" rx="4" width="28" x="0" y="50"></rect>
+<rect fill="#3B82F6" height="48" rx="4" width="28" x="0" y="122"></rect>
+<rect fill="#8B5CF6" height="18" rx="4" width="28" x="0" y="152"></rect>
+<text fill="#64748B" font-size="11" font-weight="500" text-anchor="middle" x="14" y="188">Sept</text>
+</g>
+<!-- Octobre -->
+<g transform="translate(265, 0)">
+<rect fill="#CBD5E1" height="128" rx="4" width="28" x="0" y="42"></rect>
+<rect fill="#3B82F6" height="58" rx="4" width="28" x="0" y="112"></rect>
+<rect fill="#8B5CF6" height="24" rx="4" width="28" x="0" y="146"></rect>
+<text fill="#64748B" font-size="11" font-weight="500" text-anchor="middle" x="14" y="188">Oct</text>
+</g>
+<!-- Novembre -->
+<g transform="translate(375, 0)">
+<rect fill="#CBD5E1" height="135" rx="4" width="28" x="0" y="35"></rect>
+<rect fill="#3B82F6" height="70" rx="4" width="28" x="0" y="100"></rect>
+<rect fill="#8B5CF6" height="30" rx="4" width="28" x="0" y="140"></rect>
+<text fill="#64748B" font-size="11" font-weight="500" text-anchor="middle" x="14" y="188">Nov</text>
+</g>
+<!-- Décembre -->
+<g transform="translate(485, 0)">
+<rect fill="#CBD5E1" height="146" rx="4" width="28" x="0" y="24"></rect>
+<rect fill="#3B82F6" height="80" rx="4" width="28" x="0" y="90"></rect>
+<rect fill="#8B5CF6" height="38" rx="4" width="28" x="0" y="132"></rect>
+<text fill="#64748B" font-size="11" font-weight="500" text-anchor="middle" x="14" y="188">Déc</text>
+</g>
+<!-- Janvier 2026 (En cours) -->
+<g transform="translate(595, 0)">
+<rect fill="#94A3B8" height="160" rx="4" width="28" x="0" y="10"></rect>
+<rect fill="#3B82F6" height="95" rx="4" width="28" x="0" y="75"></rect>
+<rect fill="#8B5CF6" height="48" rx="4" width="28" x="0" y="122"></rect>
+<text fill="#0B1026" font-size="11" font-weight="700" text-anchor="middle" x="14" y="188">Jan '26</text>
+</g>
+</svg>
+</div>
+<div class="pt-4 flex items-center justify-between text-xs text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-emerald-600">arrow_upward</span>
+<span>+32% de transformation vers la formule Pro depuis la v2.4</span>
+</div>
+<span class="font-mono text-[11px] text-slate-400">MAJ auto il y a 8 min</span>
+</div>
+</div>
+<!-- Conversion Micro-Cards Panel -->
+<div class="lg:col-span-4 bg-surface rounded-xl p-6 shadow-sm flex flex-col justify-between gap-5">
+<div>
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-on-surface">Indicateurs de conversion</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-light-blue-tint text-primary">Live SLA</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Métriques d'acquisition et rétention</p>
+</div>
+<div class="flex flex-col gap-3.5">
+<!-- Metric 1 -->
+<div class="p-3.5 rounded-lg bg-slate-50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">flash_auto</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">Taux de conversion global</p>
+<p class="text-[11px] text-on-surface-variant">Free ➔ Formule payante</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-bold text-on-surface">11.2%</span>
+<p class="text-[10px] text-emerald-600 font-semibold">+1.8 pt</p>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-3.5 rounded-lg bg-slate-50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">CAC moyen estimé</p>
+<p class="text-[11px] text-on-surface-variant">Coût d'acquisition client</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-bold text-on-surface">3 200 <span class="text-xs font-normal">FCFA</span></span>
+<p class="text-[10px] text-emerald-600 font-semibold">-8% d'optimisation</p>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-3.5 rounded-lg bg-slate-50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">Churn mensuel</p>
+<p class="text-[11px] text-on-surface-variant">Attrition des comptes Pro</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-bold text-on-surface">1.4%</span>
+<p class="text-[10px] text-emerald-600 font-semibold">Excellente rétention</p>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-3.5 rounded-lg bg-slate-50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-white shadow-sm flex items-center justify-center text-accent">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-on-surface">Délai avant upgrade</p>
+<p class="text-[11px] text-on-surface-variant">Temps d'incubation moyen</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-base font-bold text-on-surface">18 jours</span>
+<p class="text-[10px] text-primary font-semibold">J-3 vs 2025</p>
+</div>
+</div>
+</div>
+<div class="text-center">
+<a class="text-xs font-semibold text-primary hover:underline" href="#">Consulter les analyses de cohortes complètes →</a>
+</div>
+</div>
+</div>
+<!-- User Management Table Section -->
+<div class="bg-surface rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Section Title & Meta Header -->
+<div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2.5">
+<h2 class="text-base font-bold text-on-surface">Gestion des utilisateurs</h2>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-on-surface-variant">
+              1 248 comptes au total
+            </span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Supervisez l'état des profils, l'historique d'accès et les actions de conformité</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 text-on-surface text-xs font-medium hover:bg-slate-200 transition-colors" type="button">
+            Actions groupées
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 text-on-surface text-xs font-medium hover:bg-slate-200 transition-colors inline-flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">file_upload</span>
+            Exporter la sélection
+          </button>
+</div>
+</div>
+<!-- Table Filters & Search Toolbar -->
+<div class="px-6 pb-4 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
+<!-- Search -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full pl-9 pr-12 py-2 bg-slate-50 border-0 rounded-lg text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Rechercher par nom, email ou ID utilisateur... (⌘K)" type="text"/>
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white rounded shadow-xs">⌘K</kbd>
+</div>
+<!-- Filter pills -->
+<div class="flex flex-wrap items-center gap-3">
+<!-- Plan filter -->
+<div class="flex items-center bg-slate-50 p-1 rounded-lg">
+<span class="text-[11px] font-medium text-on-surface-variant px-2">Formule:</span>
+<button class="px-2.5 py-1 text-xs font-semibold rounded bg-white text-on-surface shadow-xs">Tous</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">Free</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">Plus</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">Pro</button>
+</div>
+<!-- Status filter -->
+<div class="flex items-center bg-slate-50 p-1 rounded-lg">
+<span class="text-[11px] font-medium text-on-surface-variant px-2">Statut:</span>
+<button class="px-2.5 py-1 text-xs font-semibold rounded bg-white text-on-surface shadow-xs">Tous</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">Actif</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">Suspendu</button>
+<button class="px-2.5 py-1 text-xs text-on-surface-variant hover:text-on-surface">En attente</button>
+</div>
+</div>
+</div>
+<!-- Table element -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-slate-50/70 text-on-surface-variant font-semibold uppercase tracking-wider text-[11px]">
+<th class="py-3 px-6 w-10">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</th>
+<th class="py-3 px-4">Utilisateur</th>
+<th class="py-3 px-4">Formule</th>
+<th class="py-3 px-4">Date d'inscription</th>
+<th class="py-3 px-4">Dernière activité</th>
+<th class="py-3 px-4">Statut</th>
+<th class="py-3 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-blue-100 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                    AR
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Alexandre R.</span>
+<span class="text-on-surface-variant text-[11px] truncate">alexandre.r@chroniva.tech</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-94821</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-accent/10 text-accent">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                  Pro
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">24 Jan 2026</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-medium text-on-surface">Il y a 12 min</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Actif
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-slate-100 transition-colors" title="Support direct" type="button">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-danger hover:bg-red-50 transition-colors" title="Suspendre" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/70 transition-colors bg-slate-50/20">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-purple-100 text-accent flex items-center justify-center font-bold text-xs shrink-0">
+                    SL
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Sarah Lim</span>
+<span class="text-on-surface-variant text-[11px] truncate">slim.studio@creative.fr</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-78190</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[13px]">star</span>
+                  Plus
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">21 Jan 2026</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-medium text-on-surface">Il y a 2h</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Actif
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-slate-100 transition-colors" title="Support direct" type="button">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-danger hover:bg-red-50 transition-colors" title="Suspendre" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    FD
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Fatou Diallo</span>
+<span class="text-on-surface-variant text-[11px] truncate">fdiallo@innov-dakar.sn</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-65412</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-accent/10 text-accent">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+                  Pro
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">18 Jan 2026</td>
+<td class="py-3.5 px-4">
+<span class="font-medium text-on-surface-variant">Hier, 19:40</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Actif
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-slate-100 transition-colors" title="Support direct" type="button">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-danger hover:bg-red-50 transition-colors" title="Suspendre" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/70 transition-colors bg-slate-50/20">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    MK
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Marc Kouamé</span>
+<span class="text-on-surface-variant text-[11px] truncate">marc.kouame@abidjan.ci</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-55209</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">
+                  Free
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">12 Jan 2026</td>
+<td class="py-3.5 px-4">
+<span class="font-medium text-on-surface-variant">Il y a 3 jours</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Inactif (3j)
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-slate-100 transition-colors" title="Support direct" type="button">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-danger hover:bg-red-50 transition-colors" title="Suspendre" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    AT
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Aïcha Traoré</span>
+<span class="text-on-surface-variant text-[11px] truncate">aicha.t@bamako-consult.org</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-43098</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-[13px]">star</span>
+                  Plus
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">05 Jan 2026</td>
+<td class="py-3.5 px-4">
+<span class="font-medium text-danger">Tentative rejetée</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700">
+<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                  Suspendu
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition-colors" title="Réactiver le compte" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Voir les logs de sécurité" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50/70 transition-colors bg-slate-50/20">
+<td class="py-3.5 px-6">
+<input class="rounded text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0">
+                    JD
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-semibold text-on-surface truncate">Julien Dupont</span>
+<span class="text-on-surface-variant text-[11px] truncate">j.dupont@hexagone.fr</span>
+<span class="font-mono text-[9px] text-slate-400 mt-0.5">UID-38910</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600">
+                  Free
+                </span>
+</td>
+<td class="py-3.5 px-4 font-medium text-on-surface-variant">02 Jan 2026</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-medium text-on-surface">Il y a 4h</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Actif
+                </span>
+</td>
+<td class="py-3.5 px-6 text-right">
+<div class="inline-flex items-center justify-end gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-slate-100 transition-colors" title="Support direct" type="button">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-danger hover:bg-red-50 transition-colors" title="Suspendre" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-slate-100 transition-colors" title="Options avancées" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<p class="text-xs text-on-surface-variant">
+          Affichage de <span class="font-semibold text-on-surface">1</span> à <span class="font-semibold text-on-surface">6</span> sur <span class="font-semibold text-on-surface">1 248</span> utilisateurs
+        </p>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 text-on-surface-variant text-xs font-semibold hover:bg-slate-200 transition-colors disabled:opacity-50" disabled="" type="button">
+            Précédent
+          </button>
+<button class="w-8 h-8 rounded-lg bg-primary text-white text-xs font-bold flex items-center justify-center" type="button">
+            1
+          </button>
+<button class="w-8 h-8 rounded-lg bg-slate-100 text-on-surface-variant hover:bg-slate-200 text-xs font-semibold flex items-center justify-center transition-colors" type="button">
+            2
+          </button>
+<button class="w-8 h-8 rounded-lg bg-slate-100 text-on-surface-variant hover:bg-slate-200 text-xs font-semibold flex items-center justify-center transition-colors" type="button">
+            3
+          </button>
+<span class="px-1 text-slate-400 text-xs">...</span>
+<button class="w-8 h-8 rounded-lg bg-slate-100 text-on-surface-variant hover:bg-slate-200 text-xs font-semibold flex items-center justify-center transition-colors" type="button">
+            208
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-slate-100 text-on-surface text-xs font-semibold hover:bg-slate-200 transition-colors" type="button">
+            Suivant
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const refreshBtn = document.getElementById('refresh-btn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', function() {
+        const icon = refreshBtn.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.classList.add('animate-spin');
+          setTimeout(() => {
+            icon.classList.remove('animate-spin');
+          }, 700);
+        }
+      });
+    }
+  })();
+</script></main></div></body></html>

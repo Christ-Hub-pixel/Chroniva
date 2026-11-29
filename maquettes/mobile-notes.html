@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chroniva Mobile — Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            primary: "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            foreground: "#1E293B",
+            muted: "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 h-14 bg-white/90 backdrop-blur-xl border-b border-border px-4 flex items-center justify-between">
+    <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-primary to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white text-[16px]">schedule</span></div><span class="font-bold text-base text-midnight">Mes Notes</span></div>
+    <a href="mobile-notifications.html" class="relative w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-slate-100"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span></a>
+  </header>
+  <main class="flex-1 p-4 pb-24 space-y-4">
+<div class="relative"><span class="material-symbols-outlined absolute left-3 top-2.5 text-muted text-[19px]">search</span><input type="text" placeholder="Rechercher dans vos notes..." class="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-border text-xs" /></div>
+<div class="flex gap-2 text-xs font-semibold overflow-x-auto">
+  <span class="px-3 py-1.5 rounded-full bg-primary text-white shrink-0">Toutes (14)</span>
+  <span class="px-3 py-1.5 rounded-full bg-white border border-border shrink-0">📌 Épinglées (3)</span>
+  <span class="px-3 py-1.5 rounded-full bg-white border border-border shrink-0">#Refonte Web</span>
+  <span class="px-3 py-1.5 rounded-full bg-white border border-border shrink-0">Archives</span>
+</div>
+<div class="space-y-3">
+  <div class="bg-white rounded-2xl border border-border p-4 space-y-1.5"><div class="flex justify-between text-[11px]"><span class="font-semibold text-primary">📌 #Refonte Web</span><span class="text-muted">Il y a 2h</span></div><h3 class="font-bold text-sm text-midnight">Spécifications Sync Hors-ligne</h3><p class="text-xs text-muted">Copie locale SQLite/Drift, file d'opérations et résolution explicite des conflits...</p></div>
+  <div class="bg-white rounded-2xl border border-border p-4 space-y-1.5"><div class="flex justify-between text-[11px]"><span class="font-semibold text-accent-violet">📌 #Idées Produit</span><span class="text-muted">Hier</span></div><h3 class="font-bold text-sm text-midnight">Améliorations Assistant IA Pro</h3><p class="text-xs text-muted">Proposer un résumé vocal chaque matin à 08:00 avec confirmation des déplacements...</p></div>
+  <div class="bg-white rounded-2xl border border-border p-4 space-y-1.5"><div class="flex justify-between text-[11px]"><span class="font-semibold text-success">#Réunion Client</span><span class="text-muted">26 janv.</span></div><h3 class="font-bold text-sm text-midnight">Compte-rendu Pulse Tech</h3><p class="text-xs text-muted">Livraison MVP confirmée pour fin février, export PDF demandé...</p></div>
+</div>
+<button class="fixed bottom-20 right-4 w-13 h-13 p-3.5 rounded-full bg-primary text-white shadow-lg shadow-primary/35 flex items-center justify-center"><span class="material-symbols-outlined">edit</span></button>
+</main>
+  <nav class="fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-xl border-t border-border grid grid-cols-5 z-50"><a href="mobile-accueil.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">home</span><span>Accueil</span></a><a href="mobile-planning.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span>Planning</span></a><a href="mobile-taches.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-primary font-semibold"><span class="material-symbols-outlined text-[22px]">check_circle</span><span>Tâches</span></a><a href="mobile-statistiques.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">bar_chart</span><span>Stats</span></a><a href="mobile-profil-parametres.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">person</span><span>Profil</span></a></nav>
+</body></html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{midnight:"#0B1026","primary-blue":"#3B82F6","accent-violet":"#8B5CF6","light-blue-tint":"#E8F1FF",background:"#F8FAFC",surface:"#FFFFFF","foreground-text":"#1E293B","muted-text":"#64748B",border:"#E2E8F0",success:"#16A34A",warning:"#F59E0B",danger:"#DC2626"},fontFamily:{sans:["Inter","sans-serif"]}}}}</script></head><body class="bg-background font-sans text-foreground-text antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-midnight z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.15)]"><div class="flex flex-col h-full overflow-hidden"><div class="h-16 flex items-center justify-between px-5 shrink-0"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-blue via-sky-400 to-accent-violet flex items-center justify-center shadow-md shadow-primary-blue/20"><span class="material-symbols-outlined text-white text-[20px]">schedule</span></div><div class="flex flex-col"><span class="font-bold text-white text-base tracking-tight leading-tight">Chroniva</span><span class="text-[10px] text-slate-400 font-medium leading-none">Productivité</span></div></div><span class="px-1.5 py-0.5 text-[10px] font-semibold bg-accent-violet/20 text-accent-violet rounded border border-accent-violet/30">PRO</span></div><div class="flex-1 overflow-y-auto px-3 py-2 space-y-1"><nav class="space-y-1" data-active-classes="bg-primary-blue text-white font-medium shadow-sm"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="accueil" href="#"><span>Accueil</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="planning" href="#"><span>Planning</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-primary-blue text-white font-medium shadow-sm transition-colors" data-path="taches" href="#"><span>Tâches</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="projets" href="#"><span>Projets</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="objectifs" href="#"><span>Objectifs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="habitudes" href="#"><span>Habitudes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="notes" href="#"><span>Notes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="focus" href="#"><span>Focus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="statistiques" href="#"><span>Statistiques</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors group" data-path="assistant-ia" href="#"><span>Assistant IA</span><span class="px-1.5 py-0.5 text-[9px] font-bold bg-accent-violet text-white rounded shadow-sm">PRO</span></a></nav></div><div class="p-3 mt-auto shrink-0 bg-black/20"><nav class="mb-3" data-active-classes="bg-primary-blue text-white font-medium"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="parametres" href="#"><span>Paramètres</span></a></nav><div class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"><div class="relative"><div class="w-8 h-8 rounded-full bg-primary-blue flex items-center justify-center ring-2 ring-white/10"><span class="material-symbols-outlined text-white text-[18px]">person</span></div><div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-success rounded-full ring-2 ring-midnight"></div></div><div class="flex flex-col min-w-0 flex-1"><span class="text-xs font-semibold text-white truncate">Alexandre R.</span><span class="text-[11px] text-slate-400 truncate">Chroniva Pro</span></div><span class="material-symbols-outlined text-slate-400 text-[18px]">unfold_more</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between gap-4"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-muted-text text-[20px]">search</span><input class="w-full h-9 pl-9 pr-14 bg-background text-foreground-text text-xs rounded-lg border-0 ring-1 ring-inset ring-border focus:ring-2 focus:ring-primary-blue outline-none transition-all placeholder:text-muted-text" placeholder="Rechercher ou lancer une commande... (Cmd+K)" type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-medium text-muted-text bg-surface rounded border border-border">⌘K</kbd></div></div><div class="flex items-center gap-3 shrink-0"><button class="relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-foreground-text hover:bg-background transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 bg-primary-blue rounded-full ring-2 ring-surface"></span></button><button class="h-9 px-3.5 rounded-lg text-xs font-medium text-foreground-text bg-surface ring-1 ring-inset ring-border hover:bg-background transition-all flex items-center gap-1.5 shadow-sm" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Nouvelle tâche</span></button><button class="h-9 px-3.5 rounded-lg text-xs font-medium text-white bg-primary-blue hover:bg-blue-600 transition-all flex items-center gap-1.5 shadow-sm shadow-primary-blue/20" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Nouveau planning</span></button><div class="w-8 h-8 rounded-full bg-primary-blue flex items-center justify-center ml-1"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="px-6 py-6 lg:px-8 max-w-[1680px] mx-auto w-full">
+<!-- Master Grid Layout (62% - 38%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+<!-- ========================================== -->
+<!-- LEFT COLUMN : TASK MANAGEMENT & LIST VIEW  -->
+<!-- ========================================== -->
+<section class="xl:col-span-7 flex flex-col gap-6">
+<!-- Header Section -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="text-2xl lg:text-3xl font-bold tracking-tight text-foreground-text">Mes tâches</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-light-blue-tint text-primary-blue">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue animate-pulse"></span>
+                14 actives • 5 terminées
+              </span>
+</div>
+<p class="text-xs text-muted-text font-normal">Organisez, priorisez et suivez l'avancement de vos livrables quotidiens.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-primary-blue rounded-lg shadow-sm shadow-primary-blue/30 hover:bg-blue-600 transition-all focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Nouvelle tâche</span>
+</button>
+</div>
+</div>
+<!-- Toolbar & Filter Center -->
+<div class="bg-surface rounded-xl p-3 shadow-sm flex flex-col gap-3">
+<!-- Search & Views toggle -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-muted-text text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-12 text-xs text-foreground-text bg-background rounded-lg outline-none focus:bg-surface focus:ring-1 focus:ring-primary-blue placeholder:text-muted-text transition-all" placeholder="Rechercher une tâche, un projet, une échéance..." type="text"/>
+<kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[10px] font-mono text-muted-text bg-surface rounded shadow-xs">⌘F</kbd>
+</div>
+<!-- View Switcher & Sort -->
+<div class="flex items-center gap-1.5 shrink-0 self-end md:self-auto">
+<div class="inline-flex p-0.5 bg-background rounded-lg">
+<button class="px-2.5 py-1 text-xs font-medium text-foreground-text bg-surface rounded-md shadow-xs flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-blue">format_list_bulleted</span>
+<span class="hidden sm:inline">Liste</span>
+</button>
+<button class="px-2.5 py-1 text-xs font-medium text-muted-text hover:text-foreground-text rounded-md transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">view_kanban</span>
+<span class="hidden sm:inline">Tableau</span>
+</button>
+</div>
+<button class="h-9 px-2.5 text-xs text-muted-text hover:text-foreground-text bg-background hover:bg-surface rounded-lg transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span class="hidden md:inline">Échéance la plus proche</span>
+</button>
+</div>
+</div>
+<!-- Quick Filters Pills -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-background">
+<div class="flex flex-wrap items-center gap-1.5">
+<button class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-blue text-white shadow-xs flex items-center gap-1.5 transition-all" type="button">
+<span>Toutes</span>
+<span class="px-1.5 py-0.2 bg-white/20 rounded-full text-[10px]">19</span>
+</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium text-muted-text bg-background hover:text-foreground-text hover:bg-slate-100 flex items-center gap-1.5 transition-all" type="button">
+<span>Aujourd'hui</span>
+<span class="px-1.5 py-0.2 bg-slate-200/80 text-foreground-text rounded-full text-[10px] font-semibold">4</span>
+</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium text-danger bg-red-50 hover:bg-red-100 flex items-center gap-1.5 transition-all" type="button">
+<span>En retard</span>
+<span class="px-1.5 py-0.2 bg-danger text-white rounded-full text-[10px] font-bold">2</span>
+</button>
+<button class="px-3 py-1 rounded-full text-xs font-medium text-muted-text bg-background hover:text-foreground-text hover:bg-slate-100 flex items-center gap-1.5 transition-all" type="button">
+<span>Terminées</span>
+<span class="px-1.5 py-0.2 bg-slate-200/80 text-foreground-text rounded-full text-[10px] font-semibold">5</span>
+</button>
+</div>
+<!-- Dropdown Filter Pills -->
+<div class="flex items-center gap-2">
+<button class="h-7 px-2.5 rounded-lg text-xs text-muted-text bg-background hover:bg-slate-100 transition-colors flex items-center gap-1" type="button">
+<span>Priorité : Toutes</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+<button class="h-7 px-2.5 rounded-lg text-xs text-muted-text bg-background hover:bg-slate-100 transition-colors flex items-center gap-1" type="button">
+<span>Projet : Tous</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Task Groups Container -->
+<div class="flex flex-col gap-6">
+<!-- GROUP 1: À FAIRE (5) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-muted-text">arrow_drop_down</span>
+<h2 class="text-xs font-bold tracking-wider uppercase text-muted-text">À faire</h2>
+<span class="w-5 h-5 flex items-center justify-center rounded-full bg-slate-200 text-foreground-text text-[11px] font-bold">5</span>
+</div>
+<button class="text-muted-text hover:text-foreground-text text-xs flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span class="text-[11px] font-medium">Ajouter</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 1 (ACTIVE / SELECTED) -->
+<div class="group relative bg-surface p-3.5 rounded-xl shadow-md ring-2 ring-primary-blue flex items-start gap-3.5 cursor-pointer transition-all">
+<div class="pt-0.5">
+<button class="w-4 h-4 rounded border-2 border-slate-300 hover:border-primary-blue flex items-center justify-center transition-colors group-hover:shadow-xs" type="button">
+<!-- Unchecked -->
+</button>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="text-sm font-semibold text-foreground-text leading-snug truncate">
+                      Finaliser la maquette Dashboard Chroniva
+                    </span>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-warning">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+                      Haute
+                    </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center gap-1 font-medium text-primary-blue bg-light-blue-tint px-2 py-0.5 rounded-md text-[11px]">
+                      #Refonte Web
+                    </span>
+<div class="inline-flex items-center gap-1 text-foreground-text font-medium">
+<span class="material-symbols-outlined text-[15px] text-primary-blue">event</span>
+<span>Aujourd'hui, 17:00</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>1h 30m</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span class="font-medium text-foreground-text">2/4</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-muted-text hover:text-foreground-text text-[18px]">drag_indicator</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group relative bg-surface p-3.5 rounded-xl shadow-xs hover:shadow-md transition-all flex items-start gap-3.5 cursor-pointer">
+<div class="pt-0.5">
+<button class="w-4 h-4 rounded border-2 border-slate-300 hover:border-danger flex items-center justify-center transition-colors" type="button">
+</button>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="text-sm font-medium text-foreground-text leading-snug truncate">
+                      Préparer la présentation pour le comité de direction
+                    </span>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-50 text-danger">
+<span class="w-1.5 h-1.5 rounded-full bg-danger"></span>
+                      Urgente
+                    </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center gap-1 font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md text-[11px]">
+                      #Stratégie
+                    </span>
+<div class="inline-flex items-center gap-1 font-semibold text-danger">
+<span class="material-symbols-outlined text-[15px]">warning</span>
+<span>En retard (Hier)</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>45m</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span>1/2</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-muted-text hover:text-foreground-text text-[18px]">drag_indicator</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group relative bg-surface p-3.5 rounded-xl shadow-xs hover:shadow-md transition-all flex items-start gap-3.5 cursor-pointer">
+<div class="pt-0.5">
+<button class="w-4 h-4 rounded border-2 border-slate-300 hover:border-primary-blue flex items-center justify-center transition-colors" type="button">
+</button>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="text-sm font-medium text-foreground-text leading-snug truncate">
+                      Rédiger la documentation de l'API de synchronisation
+                    </span>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-primary-blue">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue"></span>
+                      Normale
+                    </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center gap-1 font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md text-[11px]">
+                      #Dev Backend
+                    </span>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>Demain, 11:30</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>2h</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span>0/3</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-muted-text hover:text-foreground-text text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP 2: EN COURS (3) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-muted-text">arrow_drop_down</span>
+<h2 class="text-xs font-bold tracking-wider uppercase text-muted-text">En cours</h2>
+<span class="w-5 h-5 flex items-center justify-center rounded-full bg-blue-100 text-primary-blue text-[11px] font-bold">3</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Item 4 -->
+<div class="group relative bg-surface p-3.5 rounded-xl shadow-xs hover:shadow-md transition-all flex items-start gap-3.5 cursor-pointer">
+<div class="pt-0.5">
+<button class="w-4 h-4 rounded border-2 border-primary-blue flex items-center justify-center bg-blue-50/50" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue"></span>
+</button>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="text-sm font-medium text-foreground-text leading-snug truncate">
+                        Intégration des composants UI du Design System
+                      </span>
+<span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
+<span class="w-1 h-1 rounded-full bg-emerald-500 animate-ping"></span>
+                        En session
+                      </span>
+</div>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-warning">
+<span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+                      Haute
+                    </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center gap-1 font-medium text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md text-[11px]">
+                      #Design System
+                    </span>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>30 janv.</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>3h 15m</span>
+</div>
+<div class="inline-flex items-center gap-1 text-primary-blue font-medium">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span>4/6</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-muted-text hover:text-foreground-text text-[18px]">drag_indicator</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="group relative bg-surface p-3.5 rounded-xl shadow-xs hover:shadow-md transition-all flex items-start gap-3.5 cursor-pointer">
+<div class="pt-0.5">
+<button class="w-4 h-4 rounded border-2 border-primary-blue flex items-center justify-center bg-blue-50/50" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue"></span>
+</button>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<span class="text-sm font-medium text-foreground-text leading-snug truncate">
+                      Revue de code du module d'ordonnancement IA
+                    </span>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-primary-blue">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue"></span>
+                      Normale
+                    </span>
+</div>
+<div class="flex flex-wrap items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center gap-1 font-medium text-accent-violet bg-purple-50 px-2 py-0.5 rounded-md text-[11px]">
+                      #IA &amp; Algorithmes
+                    </span>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">event</span>
+<span>31 janv.</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>1h</span>
+</div>
+<div class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span>2/3</span>
+</div>
+</div>
+</div>
+<div class="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-muted-text hover:text-foreground-text text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP 3: TERMINÉES (5) -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2 cursor-pointer select-none">
+<span class="material-symbols-outlined text-[18px] text-muted-text">chevron_right</span>
+<h2 class="text-xs font-bold tracking-wider uppercase text-muted-text">Terminées</h2>
+<span class="w-5 h-5 flex items-center justify-center rounded-full bg-slate-200 text-muted-text text-[11px] font-bold">5</span>
+</div>
+<button class="text-[11px] font-medium text-muted-text hover:text-foreground-text" type="button">Masquer</button>
+</div>
+<div class="flex flex-col gap-2 opacity-65 hover:opacity-90 transition-opacity">
+<!-- Item 6 (Checked) -->
+<div class="bg-surface p-3 rounded-xl shadow-xs flex items-start gap-3.5">
+<div class="pt-0.5">
+<div class="w-4 h-4 rounded bg-success flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-normal text-muted-text line-through truncate">
+                      Définir les palettes de couleurs Midnight &amp; Slate
+                    </span>
+<span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-muted-text">
+                      Basse
+                    </span>
+</div>
+<div class="flex items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center font-medium text-slate-500 text-[11px]">#Design System</span>
+<span class="text-[11px]">Terminé ce matin</span>
+</div>
+</div>
+</div>
+<!-- Item 7 (Checked) -->
+<div class="bg-surface p-3 rounded-xl shadow-xs flex items-start gap-3.5">
+<div class="pt-0.5">
+<div class="w-4 h-4 rounded bg-success flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-normal text-muted-text line-through truncate">
+                      Synchronisation initiale du calendrier Google
+                    </span>
+</div>
+<div class="flex items-center gap-3 text-xs text-muted-text">
+<span class="inline-flex items-center font-medium text-slate-500 text-[11px]">#Intégrations</span>
+<span class="text-[11px]">Hier</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- RIGHT COLUMN : TASK DETAIL PANEL (OPEN)   -->
+<!-- ========================================== -->
+<aside class="xl:col-span-5 sticky top-20 bg-surface rounded-2xl p-6 shadow-md flex flex-col gap-6">
+<!-- Top Toolbar Actions -->
+<div class="flex items-center justify-between gap-3">
+<div class="relative">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-light-blue-tint text-primary-blue hover:bg-blue-100 transition-colors" type="button">
+<span class="w-2 h-2 rounded-full bg-primary-blue"></span>
+<span>À faire</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-muted-text">
+<button class="w-8 h-8 rounded-lg hover:bg-background hover:text-foreground-text flex items-center justify-center transition-colors" title="Partager" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-background hover:text-foreground-text flex items-center justify-center transition-colors" title="Dupliquer" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-background hover:text-foreground-text flex items-center justify-center transition-colors" title="Autres options" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<button class="w-8 h-8 rounded-lg hover:bg-background hover:text-foreground-text flex items-center justify-center transition-colors ml-1" title="Fermer le volet" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Task Title (Editable) -->
+<div class="flex flex-col gap-1">
+<h2 class="text-xl font-bold tracking-tight text-foreground-text leading-tight outline-none focus:ring-1 focus:ring-primary-blue rounded p-1 -m-1" contenteditable="true">
+            Finaliser la maquette Dashboard Chroniva
+          </h2>
+<span class="text-[11px] text-muted-text font-mono">ID: TSK-8942 • Créée il y a 2 jours</span>
+</div>
+<!-- Key-Value Metadata Grid -->
+<div class="bg-background rounded-xl p-3.5 flex flex-col gap-2.5 text-xs">
+<!-- Row: Échéance -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">event</span>
+              Échéance
+            </span>
+<button class="inline-flex items-center gap-1.5 font-medium text-foreground-text bg-surface px-2.5 py-1 rounded-md shadow-2xs hover:bg-slate-50 transition-colors" type="button">
+<span class="text-primary-blue font-semibold">Aujourd'hui, 17:00</span>
+<span class="material-symbols-outlined text-[14px] text-muted-text">calendar_month</span>
+</button>
+</div>
+<!-- Row: Priorité -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">flag</span>
+              Priorité
+            </span>
+<button class="inline-flex items-center gap-1.5 font-semibold text-warning bg-amber-50 px-2.5 py-1 rounded-md shadow-2xs hover:bg-amber-100 transition-colors" type="button">
+<span class="w-2 h-2 rounded-full bg-warning"></span>
+<span>Haute</span>
+</button>
+</div>
+<!-- Row: Projet -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">folder_open</span>
+              Projet
+            </span>
+<button class="inline-flex items-center gap-1.5 font-semibold text-primary-blue bg-light-blue-tint px-2.5 py-1 rounded-md shadow-2xs hover:bg-blue-100 transition-colors" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-blue"></span>
+<span>#Refonte Web</span>
+</button>
+</div>
+<!-- Row: Rappel -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">notifications_active</span>
+              Rappel
+            </span>
+<button class="inline-flex items-center gap-1.5 text-foreground-text bg-surface px-2.5 py-1 rounded-md shadow-2xs hover:bg-slate-50 transition-colors" type="button">
+<span>30 minutes avant</span>
+</button>
+</div>
+<!-- Row: Répétition -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+              Répétition
+            </span>
+<button class="inline-flex items-center gap-1.5 text-muted-text bg-surface px-2.5 py-1 rounded-md shadow-2xs hover:bg-slate-50 transition-colors" type="button">
+<span>Ne pas répéter</span>
+</button>
+</div>
+<!-- Row: Responsable -->
+<div class="flex items-center justify-between py-1">
+<span class="text-muted-text flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">person</span>
+              Responsable
+            </span>
+<div class="flex items-center gap-2 bg-surface px-2.5 py-1 rounded-md shadow-2xs">
+<div class="w-5 h-5 rounded-full bg-primary-blue flex items-center justify-center text-white text-[10px] font-bold">
+                AR
+              </div>
+<span class="font-medium text-foreground-text">Alexandre R.</span>
+</div>
+</div>
+</div>
+<!-- Description Block -->
+<div class="flex flex-col gap-2">
+<label class="text-xs font-semibold text-muted-text uppercase tracking-wider">Description</label>
+<div class="p-3.5 rounded-xl bg-background text-xs leading-relaxed text-foreground-text font-normal">
+            Finaliser l'ensemble des écrans du dashboard Chroniva en respectant les tokens du design system, la charte graphique Midnight et les composants interactifs (widgets métriques, planning dynamique, sessions focus).
+          </div>
+</div>
+<!-- Subtasks Block with Progress Bar -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-muted-text uppercase tracking-wider">Sous-tâches</span>
+<span class="text-xs font-bold text-primary-blue">2/4</span>
+</div>
+<span class="text-xs font-semibold text-muted-text">50%</span>
+</div>
+<!-- Subtle Progress Bar -->
+<div class="w-full h-1.5 bg-background rounded-full overflow-hidden">
+<div class="h-full bg-primary-blue rounded-full transition-all duration-300" style="width: 50%;"></div>
+</div>
+<!-- Subtasks List -->
+<div class="flex flex-col gap-1.5 pt-1">
+<!-- Subtask 1 -->
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-background cursor-pointer transition-colors group">
+<input checked="" class="w-4 h-4 rounded text-primary-blue focus:ring-primary-blue accent-primary-blue cursor-pointer" type="checkbox"/>
+<span class="text-xs text-muted-text line-through flex-1">Structurer les blocs de statistiques clés</span>
+</label>
+<!-- Subtask 2 -->
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-background cursor-pointer transition-colors group">
+<input checked="" class="w-4 h-4 rounded text-primary-blue focus:ring-primary-blue accent-primary-blue cursor-pointer" type="checkbox"/>
+<span class="text-xs text-muted-text line-through flex-1">Intégrer les filtres d'agenda par tags</span>
+</label>
+<!-- Subtask 3 -->
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-background cursor-pointer transition-colors group">
+<input class="w-4 h-4 rounded text-primary-blue focus:ring-primary-blue accent-primary-blue cursor-pointer" type="checkbox"/>
+<span class="text-xs text-foreground-text font-medium flex-1">Designer le volet latéral de détail de tâche</span>
+</label>
+<!-- Subtask 4 -->
+<label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-background cursor-pointer transition-colors group">
+<input class="w-4 h-4 rounded text-primary-blue focus:ring-primary-blue accent-primary-blue cursor-pointer" type="checkbox"/>
+<span class="text-xs text-foreground-text font-medium flex-1">Tester les contrastes d'accessibilité WCAG AAA</span>
+</label>
+</div>
+<button class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-blue hover:text-blue-700 py-1 self-start transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Ajouter une sous-tâche</span>
+</button>
+</div>
+<!-- Files & Attachments -->
+<div class="flex flex-col gap-2.5">
+<label class="text-xs font-semibold text-muted-text uppercase tracking-wider">Fichiers &amp; Pièces jointes (2)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<!-- Figma file -->
+<div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-background hover:bg-slate-100 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded-lg bg-purple-100 text-accent-violet flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">draw</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-medium text-foreground-text truncate group-hover:text-primary-blue">wireframes_v2.fig</span>
+<span class="text-[10px] text-muted-text">Figma • 4.2 Mo</span>
+</div>
+</div>
+<!-- PDF file -->
+<div class="flex items-center gap-2.5 p-2.5 rounded-xl bg-background hover:bg-slate-100 transition-colors cursor-pointer group">
+<div class="w-8 h-8 rounded-lg bg-red-100 text-danger flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">description</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="text-xs font-medium text-foreground-text truncate group-hover:text-primary-blue">brief_produit.pdf</span>
+<span class="text-[10px] text-muted-text">PDF • 1.1 Mo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Focus Session Callout Action (Chroniva AI) -->
+<div class="mt-2 pt-4 border-t border-background flex flex-col gap-2">
+<button class="w-full py-3 px-4 rounded-xl bg-accent-violet hover:bg-purple-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md shadow-accent-violet/25 transition-all transform active:scale-[0.99]" type="button">
+<span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+<span>Lancer une session Focus (25 min)</span>
+<span class="material-symbols-outlined text-[16px] text-purple-200">bolt</span>
+</button>
+<div class="flex items-start gap-2 px-1">
+<span class="material-symbols-outlined text-accent-violet text-[16px] shrink-0 mt-0.5">auto_awesome</span>
+<p class="text-[11px] leading-tight text-muted-text">
+<strong class="font-semibold text-foreground-text">Chroniva IA :</strong> bloquera automatiquement vos notifications et calera cet intervalle dans votre planning du jour.
+            </p>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</div></main></div></body></html>

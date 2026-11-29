@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Inscription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased min-h-screen grid grid-cols-1 lg:grid-cols-2">
+  <div class="bg-midnight text-white p-12 flex flex-col justify-between relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-blue/20 blur-3xl rounded-full"></div>
+    <div class="flex items-center gap-2.5 relative z-10"><div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-blue to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white">schedule</span></div><span class="font-bold text-xl">Chroniva</span></div>
+    <div class="space-y-6 relative z-10 max-w-md">
+      <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-sky-300">OFFRE FREE À VIE · SANS CARTE</span>
+      <h1 class="text-4xl font-extrabold leading-tight">Démarrez en moins de 60 secondes.</h1>
+      <p class="text-slate-300 text-sm leading-relaxed">Créez votre espace privé, synchronisez votre planning Web & Mobile et lancez votre première journée organisée.</p>
+      <div class="space-y-2.5 text-sm text-slate-200">
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>Dashboard, tâches, planning & 3 projets gratuits</div>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>Isolation stricte des données (PostgreSQL RLS)</div>
+        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>Export et suppression du compte à tout moment</div>
+      </div>
+    </div>
+    <div class="text-xs text-slate-400 relative z-10">Planifiez. Organisez. Avancez.</div>
+  </div>
+  <div class="bg-white p-8 md:p-14 flex items-center justify-center">
+    <div class="w-full max-w-md space-y-6">
+      <div><h2 class="text-2xl font-bold text-midnight">Créer un compte Chroniva</h2><p class="text-sm text-muted-text mt-1">Déjà inscrit ? <a href="web-auth-onboarding.html" class="text-primary-blue font-semibold">Se connecter</a></p></div>
+      <button class="w-full h-11 rounded-xl border border-border bg-white hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-2.5"><span class="w-5 h-5 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center text-primary-blue">G</span>S'inscrire avec Google</button>
+      <div class="relative text-center"><hr class="border-border" /><span class="bg-white px-3 text-xs text-muted-text relative -top-2.5">ou par e-mail</span></div>
+      <div class="space-y-4">
+        <div><label class="text-xs font-semibold">Nom complet</label><input type="text" value="Alexandre Koné" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" /></div>
+        <div><label class="text-xs font-semibold">Adresse e-mail</label><input type="email" value="alexandre@chroniva.app" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" /></div>
+        <div>
+          <label class="text-xs font-semibold">Mot de passe</label>
+          <input type="password" value="••••••••••••" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" />
+          <div class="flex gap-1.5 mt-2"><div class="h-1 flex-1 rounded bg-success"></div><div class="h-1 flex-1 rounded bg-success"></div><div class="h-1 flex-1 rounded bg-success"></div><div class="h-1 flex-1 rounded bg-slate-200"></div></div>
+          <p class="text-[11px] text-success mt-1">Mot de passe fort (12 caractères, majuscules et chiffres)</p>
+        </div>
+        <label class="flex items-start gap-2 text-xs text-muted-text"><input type="checkbox" checked class="mt-0.5 rounded" />J'accepte les Conditions d'utilisation et la Politique de confidentialité (RGPD).</label>
+        <a href="web-onboarding-wizard.html" class="block w-full text-center py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-semibold text-sm shadow-md">Créer mon compte →</a>
+      </div>
+    </div>
+  </div>
+</body></html>

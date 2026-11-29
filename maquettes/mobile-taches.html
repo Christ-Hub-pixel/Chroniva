@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-[#F8FAFC]" lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { theme: { extend: { colors: { midnight: '#0B1026', primary: '#3B82F6', 'primary-hover': '#2563EB', 'on-primary': '#FFFFFF', 'accent-violet': '#8B5CF6', 'light-blue-tint': '#E8F1FF', background: '#F8FAFC', surface: '#FFFFFF', 'foreground-text': '#1E293B', 'muted-text': '#64748B', border: '#E2E8F0', success: '#16A34A', warning: '#F59E0B', danger: '#DC2626' }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } };</script><style>@layer base { html, body { width: 100%; min-height: 100%; margin: 0; padding: 0; background-color: #F8FAFC; color: #1E293B; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; } .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="min-h-full flex flex-col bg-background font-sans text-foreground-text antialiased selection:bg-light-blue-tint selection:text-primary"><header class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-14 px-4 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary via-accent-violet to-light-blue-tint flex items-center justify-center shadow-[0_2px_8px_rgba(59,130,246,0.25)]"><span class="material-symbols-outlined text-white text-[18px]">schedule</span></div><h1 class="text-base font-semibold text-foreground-text tracking-tight">Planning</h1></div><div class="flex items-center gap-2"><button class="w-10 h-10 flex items-center justify-center rounded-xl text-muted-text hover:text-foreground-text hover:bg-light-blue-tint transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_6px_rgba(59,130,246,0.3)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-24 px-4 bg-background min-h-screen"><div class="flex flex-col w-full gap-4">
+<!-- En-tête de section & Barre de recherche -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-foreground-text tracking-tight">Mes tâches</h2>
+<span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-light-blue-tint text-primary">4</span>
+</div>
+<button aria-label="Filtrer les tâches" class="w-9 h-9 flex items-center justify-center rounded-xl bg-surface text-muted-text hover:text-primary shadow-sm transition-all active:scale-95" id="filter-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3.5 text-muted-text text-[20px] pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface text-sm text-foreground-text placeholder:text-muted-text rounded-full shadow-sm focus:outline-none focus:ring-0 transition-shadow focus:shadow-md" id="task-search" placeholder="Rechercher une tâche..." type="text"/>
+</div>
+</div>
+<!-- Puces de filtre horizontales scrollables -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1" id="filter-chips">
+<button class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary shadow-sm transition-all active:scale-95" data-filter="all" type="button">
+      Toutes
+    </button>
+<button class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-medium bg-surface text-muted-text hover:text-foreground-text shadow-sm transition-all active:scale-95" data-filter="today" type="button">
+      Aujourd'hui
+    </button>
+<button class="filter-chip shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium bg-surface text-muted-text hover:text-foreground-text shadow-sm transition-all active:scale-95" data-filter="overdue" type="button">
+<span>En retard</span>
+<span class="px-1.5 py-0.5 text-[10px] font-bold leading-none rounded-full bg-danger text-on-primary">2</span>
+</button>
+<button class="filter-chip shrink-0 px-4 py-1.5 rounded-full text-xs font-medium bg-surface text-muted-text hover:text-foreground-text shadow-sm transition-all active:scale-95" data-filter="projects" type="button">
+      Projets
+    </button>
+</div>
+<!-- Mini bandeau Projets actifs -->
+<div class="flex flex-col gap-2 p-3.5 rounded-xl bg-surface shadow-sm">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]">folder_special</span>
+<span class="text-xs font-semibold text-foreground-text truncate">Projets actifs (3/3 Free)</span>
+</div>
+<a class="shrink-0 text-[11px] font-semibold text-primary hover:text-primary-hover bg-light-blue-tint px-2.5 py-1 rounded-full transition-colors" href="#">
+        Passer à Pro
+      </a>
+</div>
+<div class="w-full h-1.5 bg-light-blue-tint rounded-full overflow-hidden">
+<div class="h-full w-full bg-gradient-to-r from-primary to-accent-violet rounded-full"></div>
+</div>
+</div>
+<!-- Liste verticale des tâches -->
+<div class="flex flex-col gap-3" id="task-list">
+<!-- Tâche 1 -->
+<div class="task-card group flex items-start gap-3 p-4 rounded-xl bg-surface shadow-[0_2px_10px_rgba(11,16,38,0.04)] transition-all duration-200 hover:shadow-md" data-category="today" data-title="finaliser la maquette dashboard chroniva">
+<button aria-label="Marquer comme terminée" class="task-checkbox mt-0.5 shrink-0 w-5 h-5 rounded-full bg-light-blue-tint/60 flex items-center justify-center text-transparent hover:bg-light-blue-tint transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</button>
+<div class="flex flex-col flex-1 min-w-0 gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title text-sm font-semibold text-foreground-text leading-snug">Finaliser la maquette Dashboard Chroniva</h3>
+<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-warning/15 text-warning">Haute</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-text">
+<span class="font-medium text-primary bg-light-blue-tint/70 px-2 py-0.5 rounded-md">#Refonte Web</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+            Aujourd'hui, 17:00
+          </span>
+<span class="flex items-center gap-1 ml-auto font-medium text-foreground-text">
+<span class="material-symbols-outlined text-[14px] text-muted-text">checklist</span>
+            2/4
+          </span>
+</div>
+</div>
+</div>
+<!-- Tâche 2 -->
+<div class="task-card group flex items-start gap-3 p-4 rounded-xl bg-surface shadow-[0_2px_10px_rgba(11,16,38,0.04)] transition-all duration-200 hover:shadow-md" data-category="overdue" data-title="préparer la présentation comité de direction">
+<button aria-label="Marquer comme terminée" class="task-checkbox mt-0.5 shrink-0 w-5 h-5 rounded-full bg-light-blue-tint/60 flex items-center justify-center text-transparent hover:bg-light-blue-tint transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</button>
+<div class="flex flex-col flex-1 min-w-0 gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title text-sm font-semibold text-foreground-text leading-snug">Préparer la présentation comité de direction</h3>
+<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-danger/15 text-danger">Urgente</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-text">
+<span class="font-medium text-accent-violet bg-accent-violet/10 px-2 py-0.5 rounded-md">#Stratégie</span>
+<span class="flex items-center gap-1 text-danger font-medium">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+            En retard (Hier)
+          </span>
+<span class="flex items-center gap-1 ml-auto font-medium text-foreground-text">
+<span class="material-symbols-outlined text-[14px] text-muted-text">checklist</span>
+            1/2
+          </span>
+</div>
+</div>
+</div>
+<!-- Tâche 3 -->
+<div class="task-card group flex items-start gap-3 p-4 rounded-xl bg-surface shadow-[0_2px_10px_rgba(11,16,38,0.04)] transition-all duration-200 hover:shadow-md" data-category="projects" data-title="rédiger la documentation api synchronisation">
+<button aria-label="Marquer comme terminée" class="task-checkbox mt-0.5 shrink-0 w-5 h-5 rounded-full bg-light-blue-tint/60 flex items-center justify-center text-transparent hover:bg-light-blue-tint transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</button>
+<div class="flex flex-col flex-1 min-w-0 gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title text-sm font-semibold text-foreground-text leading-snug">Rédiger la documentation API synchronisation</h3>
+<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary/15 text-primary">Normale</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-text">
+<span class="font-medium text-primary bg-light-blue-tint/70 px-2 py-0.5 rounded-md">#Dev Backend</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event</span>
+            Demain, 11:30
+          </span>
+<span class="flex items-center gap-1 ml-auto font-medium text-foreground-text">
+<span class="material-symbols-outlined text-[14px] text-muted-text">checklist</span>
+            0/3
+          </span>
+</div>
+</div>
+</div>
+<!-- Tâche 4 -->
+<div class="task-card group flex items-start gap-3 p-4 rounded-xl bg-surface shadow-[0_2px_10px_rgba(11,16,38,0.04)] transition-all duration-200 hover:shadow-md" data-category="projects" data-title="intégration des composants ui design system">
+<button aria-label="Marquer comme terminée" class="task-checkbox mt-0.5 shrink-0 w-5 h-5 rounded-full bg-light-blue-tint/60 flex items-center justify-center text-transparent hover:bg-light-blue-tint transition-all active:scale-90" type="button">
+<span class="material-symbols-outlined text-[14px] font-bold">check</span>
+</button>
+<div class="flex flex-col flex-1 min-w-0 gap-2">
+<div class="flex items-start justify-between gap-2">
+<h3 class="task-title text-sm font-semibold text-foreground-text leading-snug">Intégration des composants UI Design System</h3>
+<span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-warning/15 text-warning">Haute</span>
+</div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-text">
+<span class="font-medium text-accent-violet bg-accent-violet/10 px-2 py-0.5 rounded-md">#Design</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+            30 janv.
+          </span>
+<span class="flex items-center gap-1 ml-auto font-medium text-foreground-text">
+<span class="material-symbols-outlined text-[14px] text-muted-text">checklist</span>
+            4/6
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bouton flottant (FAB) -->
+<button aria-label="Ajouter une tâche" class="fixed bottom-20 right-4 z-40 w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_8px_20px_rgba(59,130,246,0.4)] flex items-center justify-center hover:bg-primary-hover transition-all active:scale-90" id="fab-add-task" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<script>
+  (function () {
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.task-card');
+    const searchInput = document.getElementById('task-search');
+    const checkboxes = document.querySelectorAll('.task-checkbox');
+    let currentFilter = 'all';
+
+    function applyFilters() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+      cards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const title = card.getAttribute('data-title') || '';
+        const matchesFilter = currentFilter === 'all' || category === currentFilter;
+        const matchesSearch = !query || title.includes(query);
+        card.style.display = matchesFilter && matchesSearch ? 'flex' : 'none';
+      });
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.getAttribute('data-filter');
+        chips.forEach((c) => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+          c.classList.add('bg-surface', 'text-muted-text', 'font-medium');
+        });
+        chip.classList.remove('bg-surface', 'text-muted-text', 'font-medium');
+        chip.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+
+    checkboxes.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.task-card');
+        const title = card.querySelector('.task-title');
+        const isDone = btn.classList.toggle('bg-success');
+        if (isDone) {
+          btn.classList.remove('bg-light-blue-tint/60', 'text-transparent');
+          btn.classList.add('text-on-primary');
+          title.classList.add('line-through', 'text-muted-text');
+          card.classList.add('opacity-70');
+        } else {
+          btn.classList.add('bg-light-blue-tint/60', 'text-transparent');
+          btn.classList.remove('text-on-primary');
+          title.classList.remove('line-through', 'text-muted-text');
+          card.classList.remove('opacity-70');
+        }
+      });
+    });
+  })();
+</script></main><nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/85 backdrop-blur-xl shadow-[0_-4px_16px_rgba(11,16,38,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-2 max-w-md mx-auto"><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] py-1 text-muted-text transition-all duration-200 hover:text-foreground-text" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="text-[11px] font-medium tracking-tight">Accueil</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] py-1 text-muted-text transition-all duration-200 hover:text-foreground-text" data-path="planning" href="#"><span class="material-symbols-outlined text-[22px]">calendar_month</span><span class="text-[11px] font-medium tracking-tight">Planning</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] py-1 text-muted-text transition-all duration-200 hover:text-foreground-text" data-path="taches" href="#"><span class="material-symbols-outlined text-[22px]">check_circle</span><span class="text-[11px] font-medium tracking-tight">Tâches</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] py-1 text-muted-text transition-all duration-200 hover:text-foreground-text" data-path="statistiques" href="#"><span class="material-symbols-outlined text-[22px]">bar_chart</span><span class="text-[11px] font-medium tracking-tight">Stats</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[56px] min-h-[44px] py-1 text-muted-text transition-all duration-200 hover:text-foreground-text" data-path="profil" href="#"><span class="material-symbols-outlined text-[22px]">person</span><span class="text-[11px] font-medium tracking-tight">Profil</span></a></div></nav></body></html>

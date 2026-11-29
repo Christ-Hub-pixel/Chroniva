@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Espace connecté</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background dark:bg-slate-950 font-sans text-foreground-text dark:text-slate-100 antialiased">
+
+  <!-- Sidebar Midnight -->
+  <aside class="fixed left-0 top-0 bottom-0 w-64 bg-midnight text-white flex flex-col justify-between z-40 shadow-xl">
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-white/10">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" />
+          <div>
+            <div class="font-bold text-sm leading-tight">Chroniva</div>
+            <div class="text-[10px] text-slate-400">Espace connecté</div>
+          </div>
+        </a>
+        <span class="px-1.5 py-0.5 text-[10px] font-bold bg-accent-violet/25 text-violet-300 border border-accent-violet/40 rounded">PRO</span>
+      </div>
+      <nav id="sidebarNav" class="p-3 space-y-1"></nav>
+    </div>
+
+    <div class="p-3 border-t border-white/10 bg-black/20 space-y-1">
+      <button onclick="navigate('parametres')" class="nav-link w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-300 hover:bg-white/5 hover:text-white" data-view="parametres">
+        <span class="material-symbols-outlined text-[19px]">settings</span><span>Paramètres</span>
+      </button>
+      <a href="admin.html" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:bg-white/5 hover:text-white">
+        <span class="material-symbols-outlined text-[19px]">admin_panel_settings</span><span>Administration</span>
+      </a>
+      <div class="flex items-center gap-3 px-2 pt-2">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-blue to-accent-violet flex items-center justify-center text-xs font-bold">AR</div>
+        <div class="min-w-0 flex-1">
+          <div id="userNameLabel" class="text-xs font-semibold truncate">Alexandre R.</div>
+          <div id="userPlanLabel" class="text-[11px] text-slate-400 truncate">Chroniva Pro</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="pl-64 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 h-16 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-b border-border dark:border-slate-800 px-6 flex items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-md">
+        <span class="material-symbols-outlined absolute left-3 top-2 text-muted-text text-[20px]">search</span>
+        <input id="globalSearch" oninput="render()" type="text" placeholder="Rechercher tâches, projets, notes..." class="w-full h-9 pl-10 pr-4 rounded-xl bg-background dark:bg-slate-800 border border-border dark:border-slate-700 text-xs outline-none focus:ring-2 focus:ring-primary-blue" />
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleTheme()" class="w-9 h-9 rounded-xl border border-border dark:border-slate-700 flex items-center justify-center text-muted-text hover:text-primary-blue" title="Mode clair/sombre">
+          <span class="material-symbols-outlined text-[19px]">contrast</span>
+        </button>
+        <button onclick="openTaskModal()" class="h-9 px-3.5 rounded-xl text-xs font-semibold border border-border dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50">+ Nouvelle tâche</button>
+        <button onclick="openEventModal()" class="h-9 px-3.5 rounded-xl text-xs font-semibold bg-primary-blue hover:bg-blue-600 text-white">+ Nouvel événement</button>
+      </div>
+    </header>
+
+    <main id="appView" class="p-6 md:p-8 max-w-[1400px] w-full mx-auto flex-1"></main>
+  </div>
+
+  <!-- Modal Nouvelle Tâche -->
+  <div id="taskModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <form onsubmit="submitTask(event)" class="bg-white dark:bg-slate-900 rounded-2xl border border-border dark:border-slate-700 max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-lg">Nouvelle tâche</h3><button type="button" onclick="closeModals()" class="text-muted-text">✕</button></div>
+      <input id="newTaskTitle" required type="text" placeholder="Ex : Finaliser l'API Supabase" class="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+      <div class="grid grid-cols-2 gap-3">
+        <select id="newTaskPriority" class="h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm">
+          <option value="haute">Priorité Haute</option>
+          <option value="urgente">Priorité Urgente</option>
+          <option value="normale" selected>Priorité Normale</option>
+          <option value="basse">Priorité Basse</option>
+        </select>
+        <select id="newTaskProject" class="h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm">
+          <option>#Refonte Web</option>
+          <option>#App Flutter</option>
+          <option>#Stratégie</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-primary-blue text-white font-semibold text-sm">Créer la tâche</button>
+    </form>
+  </div>
+
+  <!-- Modal Nouvel Événement -->
+  <div id="eventModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <form onsubmit="submitEvent(event)" class="bg-white dark:bg-slate-900 rounded-2xl border border-border dark:border-slate-700 max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center"><h3 class="font-bold text-lg">Nouvel événement</h3><button type="button" onclick="closeModals()" class="text-muted-text">✕</button></div>
+      <input id="newEventTitle" required type="text" placeholder="Ex : Session Deep Work" class="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+      <div class="grid grid-cols-3 gap-2">
+        <select id="newEventDay" class="h-10 px-2 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-xs"><option>Mar 28</option><option>Mer 29</option><option>Jeu 30</option><option>Ven 31</option></select>
+        <input id="newEventStart" type="time" value="16:00" class="h-10 px-2 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-xs" />
+        <input id="newEventEnd" type="time" value="17:00" class="h-10 px-2 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-xs" />
+      </div>
+      <select id="newEventCat" class="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm">
+        <option>Focus</option><option>Projet</option><option>Réunion</option><option>Personnel</option>
+      </select>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-primary-blue text-white font-semibold text-sm">Ajouter au planning</button>
+    </form>
+  </div>
+
+  <script>
+    const MENU = [
+      { id: 'accueil', label: 'Accueil', icon: 'home' },
+      { id: 'planning', label: 'Planning', icon: 'calendar_today' },
+      { id: 'taches', label: 'Tâches', icon: 'check_circle' },
+      { id: 'projets', label: 'Projets & Objectifs', icon: 'folder' },
+      { id: 'habitudes', label: 'Habitudes', icon: 'local_fire_department' },
+      { id: 'notes', label: 'Notes', icon: 'edit_note' },
+      { id: 'focus', label: 'Focus & Stats', icon: 'hourglass_top' },
+      { id: 'ia', label: 'Assistant IA', icon: 'auto_awesome', badge: 'PRO' }
+    ];
+
+    const DEFAULT_STATE = {
+      view: 'accueil',
+      taskFilter: 'Toutes',
+      selectedTaskId: null,
+      plan: 'Chroniva Free · 0 FCFA',
+      focusMinutesToday: 0,
+      aiApplied: false,
+      tasks: [],
+      events: [],
+      habits: [],
+      notes: []
+    };
+
+    let state = (() => {
+      try { return Object.assign({}, DEFAULT_STATE, JSON.parse(localStorage.getItem('chroniva_html_state_v2') || '{}')); }
+      catch { return structuredClone(DEFAULT_STATE); }
+    })();
+
+    let focusSeconds = 25 * 60;
+    let focusInterval = null;
+
+    function save() {
+      localStorage.setItem('chroniva_html_state_v2', JSON.stringify(state));
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function navigate(view) {
+      state.view = view;
+      save();
+      render();
+    }
+
+    function prioBadge(p) {
+      const m = { urgente: 'bg-red-100 text-danger', haute: 'bg-amber-100 text-amber-800', normale: 'bg-light-blue-tint text-primary-blue', basse: 'bg-slate-100 text-muted-text' };
+      return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold capitalize ${m[p] || m.normale}">${p}</span>`;
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      save(); render();
+    }
+
+    function toggleSub(tid, sid) {
+      const t = state.tasks.find(x => x.id === tid);
+      const s = t?.subtasks.find(x => x.id === sid);
+      if (s) s.d = !s.d;
+      save(); render();
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (h) { h.done = !h.done; h.streak += h.done ? 1 : -1; }
+      save(); render();
+    }
+
+    function resolveConflicts() {
+      state.events = state.events.map(e => e.id === 'e4' ? { ...e, start: '15:00', end: '16:00', conflict: false } : { ...e, conflict: false });
+      state.aiApplied = true;
+      save(); render();
+    }
+
+    function addNoteQuick(e) {
+      e.preventDefault();
+      const title = document.getElementById('noteTitle').value.trim();
+      const content = document.getElementById('noteBody').value.trim();
+      if (!title) return;
+      state.notes.unshift({ id: 'n_' + Date.now(), title, content: content || 'Note rapide Chroniva.', project: '#Refonte Web', updated: "À l'instant", pinned: false });
+      save(); render();
+    }
+
+    function togglePin(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (n) n.pinned = !n.pinned;
+      save(); render();
+    }
+
+    function toggleFocus() {
+      if (focusInterval) { clearInterval(focusInterval); focusInterval = null; render(); return; }
+      focusInterval = setInterval(() => {
+        if (focusSeconds <= 1) { finishFocus(); }
+        else { focusSeconds--; const el = document.getElementById('timerText'); if (el) el.textContent = fmtTimer(); }
+      }, 1000);
+      render();
+    }
+    function resetFocus() { clearInterval(focusInterval); focusInterval = null; focusSeconds = 25 * 60; render(); }
+    function finishFocus() {
+      clearInterval(focusInterval); focusInterval = null;
+      const mins = Math.max(1, Math.ceil((25 * 60 - focusSeconds) / 60));
+      state.focusMinutesToday += mins;
+      focusSeconds = 25 * 60;
+      save(); render();
+    }
+    function fmtTimer() {
+      return String(Math.floor(focusSeconds / 60)).padStart(2, '0') + ':' + String(focusSeconds % 60).padStart(2, '0');
+    }
+    function fmtHours(m) { return `${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`; }
+
+    function openTaskModal() { document.getElementById('taskModal').classList.replace('hidden','flex'); }
+    function openEventModal() { document.getElementById('eventModal').classList.replace('hidden','flex'); }
+    function closeModals() {
+      document.getElementById('taskModal').classList.replace('flex','hidden');
+      document.getElementById('eventModal').classList.replace('flex','hidden');
+    }
+    function submitTask(e) {
+      e.preventDefault();
+      state.tasks.unshift({
+        id: 't_' + Date.now(),
+        title: document.getElementById('newTaskTitle').value.trim(),
+        priority: document.getElementById('newTaskPriority').value,
+        project: document.getElementById('newTaskProject').value,
+        due: "Aujourd'hui, 18:00", done: false, subtasks: []
+      });
+      document.getElementById('newTaskTitle').value = '';
+      closeModals(); save(); render();
+    }
+    function submitEvent(e) {
+      e.preventDefault();
+      state.events.push({
+        id: 'e_' + Date.now(),
+        title: document.getElementById('newEventTitle').value.trim(),
+        day: document.getElementById('newEventDay').value,
+        start: document.getElementById('newEventStart').value,
+        end: document.getElementById('newEventEnd').value,
+        cat: document.getElementById('newEventCat').value
+      });
+      document.getElementById('newEventTitle').value = '';
+      closeModals(); save(); render();
+    }
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'chroniva-export-rgpd.json';
+      a.click();
+    }
+
+    function renderSidebar() {
+      document.getElementById('sidebarNav').innerHTML = MENU.map(m => {
+        const active = state.view === m.id;
+        return `<button onclick="navigate('${m.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition ${active ? 'bg-primary-blue text-white font-semibold shadow-sm' : 'text-slate-300 hover:bg-white/5 hover:text-white'}">
+          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px] ${m.badge && !active ? 'text-accent-violet' : ''}">${m.icon}</span><span>${m.label}</span></span>
+          ${m.badge ? `<span class="px-1.5 py-0.5 text-[9px] font-bold bg-accent-violet text-white rounded">${m.badge}</span>` : ''}
+        </button>`;
+      }).join('');
+    }
+
+    function render() {
+      renderSidebar();
+      const q = (document.getElementById('globalSearch')?.value || '').toLowerCase();
+      const doneCount = state.tasks.filter(t => t.done).length;
+      const pct = state.tasks.length ? Math.round((doneCount / state.tasks.length) * 100) : 0;
+      const hasConflict = state.events.some(e => e.conflict);
+      const root = document.getElementById('appView');
+
+      if (state.view === 'accueil') {
+        root.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap justify-between items-end gap-4">
+              <div><h1 class="text-3xl font-extrabold">Bonjour Alex, <span class="font-normal text-muted-text">mardi 28 janvier</span></h1><p class="text-sm text-muted-text mt-1">Progression du jour : <strong>${pct}%</strong> · ${doneCount}/${state.tasks.length} tâches terminées · ${fmtHours(state.focusMinutesToday)} Focus</p></div>
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-success text-xs font-semibold border border-emerald-200">● Synchronisé (localStorage)</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div style="width:${Math.max(5,pct)}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet transition-all"></div></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800"><div class="text-xs text-muted-text">Tâches terminées</div><div class="text-2xl font-extrabold text-primary-blue mt-1">${doneCount} / ${state.tasks.length}</div></div>
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800"><div class="text-xs text-muted-text">Temps Focus aujourd'hui</div><div class="text-2xl font-extrabold text-accent-violet mt-1">${fmtHours(state.focusMinutesToday)}</div></div>
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800"><div class="text-xs text-muted-text">Habitudes validées</div><div class="text-2xl font-extrabold text-warning mt-1 flex items-center gap-1.5"><span class="material-symbols-outlined text-[22px]">local_fire_department</span>${state.habits.filter(h=>h.done).length}/${state.habits.length}</div></div>
+              <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800"><div class="text-xs text-muted-text">Projets actifs</div><div class="text-2xl font-extrabold text-success mt-1">3 en cours</div></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3">
+                <div class="flex justify-between items-center"><h2 class="font-bold text-base">Tâches prioritaires</h2><button onclick="navigate('taches')" class="text-xs text-primary-blue font-semibold">Tout voir →</button></div>
+                ${state.tasks.filter(t => !q || t.title.toLowerCase().includes(q)).map(t => `
+                  <div class="p-3.5 rounded-xl border border-border dark:border-slate-800 flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')" class="w-4 h-4 accent-primary-blue" /><div><div class="text-sm font-semibold ${t.done?'line-through text-muted-text':''}">${t.title}</div><div class="text-xs text-muted-text">${t.project} · ${t.due}</div></div></label>
+                    ${prioBadge(t.priority)}
+                  </div>`).join('')}
+              </div>
+              <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3">
+                  <div class="flex justify-between items-center"><h2 class="font-bold text-base">Planning aujourd'hui</h2><button onclick="navigate('planning')" class="text-xs text-primary-blue font-semibold">Semaine →</button></div>
+                  ${state.events.filter(e=>e.day==='Mar 28').map(e=>`<div class="p-3 rounded-xl border-l-4 ${e.conflict?'bg-amber-50 dark:bg-amber-950/30 border-warning':'bg-light-blue-tint/50 dark:bg-slate-800 border-primary-blue'}"><div class="text-[11px] font-bold text-primary-blue">${e.start} – ${e.end}</div><div class="text-sm font-semibold">${e.title}</div></div>`).join('')}
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-violet-200 dark:border-violet-800 space-y-3">
+                  <div class="font-bold text-sm text-accent-violet flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_awesome</span>Suggestion Assistant IA Pro</div>
+                  <p class="text-xs text-muted-text">${hasConflict ? 'Chevauchement détecté à 14h30 entre Réunion client et Sync Design. Décaler Sync Design à 15h00 ?' : 'Votre planning du jour est équilibré et sans conflit.'}</p>
+                  ${hasConflict ? `<button onclick="resolveConflicts()" class="px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Confirmer et appliquer</button>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === 'planning') {
+        root.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex justify-between items-center"><div><h1 class="text-2xl font-extrabold">Planning intelligent</h1><p class="text-xs text-muted-text">Semaine du 27 janv. – 2 fév. 2026 · UTC+0</p></div><button onclick="openEventModal()" class="px-4 py-2 rounded-xl bg-primary-blue text-white text-xs font-semibold">+ Nouvel événement</button></div>
+            ${hasConflict ? `<div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 flex justify-between items-center text-xs font-semibold"><span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-warning">warning</span>1 chevauchement détecté mardi à 14h30 (Réunion client — Sync Design)</span><button onclick="resolveConflicts()" class="px-3 py-1.5 rounded-lg bg-warning text-white">Résoudre automatiquement</button></div>` : `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-success text-xs font-semibold flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">check_circle</span>Aucun conflit horaire cette semaine.</div>`}
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              ${['Mar 28','Mer 29','Jeu 30','Ven 31'].map(day => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-border dark:border-slate-800 p-4 space-y-3">
+                  <div class="font-bold text-sm border-b border-border dark:border-slate-800 pb-2 ${day==='Mar 28'?'text-primary-blue':''}">${day} ${day==='Mar 28'?'· Auj.':''}</div>
+                  ${state.events.filter(e=>e.day===day).map(e=>`<div class="p-3 rounded-xl border-l-4 ${e.cat==='Focus'?'bg-violet-50 dark:bg-violet-950/30 border-accent-violet':e.conflict?'bg-amber-50 border-warning':'bg-light-blue-tint/50 dark:bg-slate-800 border-primary-blue'}"><div class="text-[11px] font-bold">${e.start} – ${e.end}</div><div class="text-xs font-bold mt-0.5">${e.title}</div><div class="text-[10px] text-muted-text mt-1">${e.cat}</div></div>`).join('') || '<div class="text-xs text-muted-text py-4 text-center">Aucun événement</div>'}
+                </div>`).join('')}
+            </div>
+          </div>`;
+      } else if (state.view === 'taches') {
+        const filtered = state.tasks.filter(t => (!q || t.title.toLowerCase().includes(q)) && (state.taskFilter==='Toutes' || (state.taskFilter==='Terminées'?t.done:state.taskFilter==='En retard'?t.overdue&&!t.done:!t.done)));
+        const sel = state.tasks.find(t=>t.id===state.selectedTaskId) || state.tasks[0];
+        root.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex justify-between items-center"><h1 class="text-2xl font-extrabold">Mes tâches (${state.tasks.length})</h1><button onclick="openTaskModal()" class="px-4 py-2 rounded-xl bg-primary-blue text-white text-xs font-semibold">+ Nouvelle tâche</button></div>
+              <div class="flex gap-2 text-xs font-semibold">
+                ${['Toutes','À faire','En retard','Terminées'].map(f=>`<button onclick="state.taskFilter='${f}';render()" class="px-3 py-1.5 rounded-full ${state.taskFilter===f?'bg-primary-blue text-white':'bg-white dark:bg-slate-900 border border-border dark:border-slate-700'}">${f}</button>`).join('')}
+              </div>
+              <div class="space-y-2.5">
+                ${filtered.map(t=>`
+                  <div onclick="state.selectedTaskId='${t.id}';render()" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border ${sel?.id===t.id?'border-primary-blue ring-1 ring-primary-blue':'border-border dark:border-slate-800'} flex items-center justify-between gap-3 cursor-pointer">
+                    <div class="flex items-center gap-3"><input type="checkbox" ${t.done?'checked':''} onclick="event.stopPropagation();toggleTask('${t.id}')" class="w-4 h-4 accent-primary-blue" /><div><div class="text-sm font-semibold ${t.done?'line-through text-muted-text':''}">${t.title}</div><div class="text-xs text-muted-text">${t.project} · ${t.due}</div></div></div>
+                    ${prioBadge(t.priority)}
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-border dark:border-slate-800 p-6 space-y-4 h-fit">
+              ${sel ? `
+                <div class="flex justify-between">${prioBadge(sel.priority)}<span class="text-xs font-semibold text-primary-blue">${sel.project}</span></div>
+                <h2 class="text-xl font-bold">${sel.title}</h2>
+                <div class="text-xs text-muted-text">Échéance : <strong>${sel.due}</strong></div>
+                <div class="pt-2 space-y-2"><div class="text-xs font-bold">Sous-tâches (${sel.subtasks.filter(s=>s.d).length}/${sel.subtasks.length})</div>
+                  ${sel.subtasks.map(s=>`<label class="flex items-center gap-2.5 text-sm cursor-pointer"><input type="checkbox" ${s.d?'checked':''} onchange="toggleSub('${sel.id}','${s.id}')" class="accent-success" /><span class="${s.d?'line-through text-muted-text':''}">${s.t}</span></label>`).join('') || '<p class="text-xs text-muted-text">Aucune sous-tâche.</p>'}
+                </div>
+                <button onclick="navigate('focus')" class="w-full py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">▶ Lancer une session Focus (25 min)</button>
+              ` : ''}
+            </div>
+          </div>`;
+      } else if (state.view === 'projets') {
+        const projs = [
+          { name: 'Refonte Web Chroniva', tag: '#Refonte Web', due: '15 fév.', base: 11, total: 15 },
+          { name: 'App Mobile Flutter', tag: '#App Flutter', due: '28 fév.', base: 8, total: 16 },
+          { name: 'Lancement 100 utilisateurs', tag: '#Stratégie', due: '20 mars', base: 5, total: 10 }
+        ];
+        root.innerHTML = `
+          <div class="space-y-6">
+            <h1 class="text-2xl font-extrabold">Projets & Objectifs</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              ${projs.map(p => {
+                const extraD = state.tasks.filter(t=>t.project===p.tag && t.done).length;
+                const extraT = state.tasks.filter(t=>t.project===p.tag).length;
+                const ratio = Math.round(((p.base+extraD)/(p.total+extraT))*100);
+                return `<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3"><div class="flex justify-between text-xs"><span class="font-bold text-primary-blue">${p.tag}</span><span class="text-muted-text">Échéance ${p.due}</span></div><h3 class="font-bold text-lg">${p.name}</h3><div class="flex justify-between text-xs font-semibold"><span>${p.base+extraD}/${p.total+extraT} tâches</span><span>${ratio}%</span></div><div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div style="width:${ratio}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet"></div></div></div>`;
+              }).join('')}
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-4">
+              <h2 class="font-bold text-lg">Objectifs Q1 2026</h2>
+              <div class="space-y-3 text-sm">
+                <div><div class="flex justify-between font-semibold mb-1"><span>Recruter les 100 premiers utilisateurs</span><span class="text-primary-blue">64 / 100 (64%)</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-[64%] rounded-full bg-primary-blue"></div></div></div>
+                <div><div class="flex justify-between font-semibold mb-1"><span>40h de Focus ce mois</span><span class="text-accent-violet">28h / 40h (70%)</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-[70%] rounded-full bg-accent-violet"></div></div></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === 'habitudes') {
+        root.innerHTML = `
+          <div class="space-y-5 max-w-3xl">
+            <h1 class="text-2xl font-extrabold">Mes habitudes quotidiennes</h1>
+            <div class="space-y-3">
+              ${state.habits.map(h=>`<div onclick="toggleHabit('${h.id}')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border ${h.done?'border-success bg-emerald-50/40 dark:bg-emerald-950/20':'border-border dark:border-slate-800'} flex items-center justify-between cursor-pointer"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl ${h.done?'bg-emerald-100 text-success':'bg-light-blue-tint text-primary-blue'} flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">${h.icon || 'bolt'}</span></span><div><div class="font-bold text-sm">${h.title}</div><div class="text-xs text-muted-text">${h.sched} · Série ${h.streak} jours</div></div></div><span class="px-3 py-1 rounded-full text-xs font-bold ${h.done?'bg-success text-white':'bg-slate-100 dark:bg-slate-800 text-muted-text'}">${h.done?'Validée':'Valider'}</span></div>`).join('')}
+            </div>
+          </div>`;
+      } else if (state.view === 'notes') {
+        root.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form onsubmit="addNoteQuick(event)" class="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3 h-fit">
+              <h2 class="font-bold text-base">Nouvelle note</h2>
+              <input id="noteTitle" required type="text" placeholder="Titre de la note" class="w-full h-10 px-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+              <textarea id="noteBody" rows="4" placeholder="Écrivez vos idées..." class="w-full p-3 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm"></textarea>
+              <button class="w-full py-2.5 rounded-xl bg-primary-blue text-white font-semibold text-sm">Enregistrer</button>
+            </form>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${state.notes.map(n=>`<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800 space-y-2"><div class="flex justify-between text-xs"><span class="font-bold text-primary-blue">${n.project}</span><button onclick="togglePin('${n.id}')" class="${n.pinned?'text-warning':'text-muted-text'}"><span class="material-symbols-outlined text-[18px]">push_pin</span></button></div><h3 class="font-bold">${n.title}</h3><p class="text-xs text-muted-text leading-relaxed">${n.content}</p><div class="text-[11px] text-muted-text pt-2">${n.updated}</div></div>`).join('')}
+            </div>
+          </div>`;
+      } else if (state.view === 'focus') {
+        root.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-midnight text-white p-8 rounded-3xl text-center space-y-5">
+              <div class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Mode Focus Pomodoro</div>
+              <div id="timerText" class="text-6xl font-extrabold tracking-tight">${fmtTimer()}</div>
+              <div class="text-xs text-slate-300">Temps Focus cumulé aujourd'hui : <strong>${fmtHours(state.focusMinutesToday)}</strong></div>
+              <div class="flex justify-center gap-3 pt-2">
+                <button onclick="toggleFocus()" class="px-5 py-2.5 rounded-xl bg-primary-blue font-bold text-sm">${focusInterval?'Pause':'Démarrer'}</button>
+                <button onclick="resetFocus()" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold">Reset</button>
+                <button onclick="finishFocus()" class="px-4 py-2.5 rounded-xl bg-success text-sm font-bold">Terminer</button>
+              </div>
+            </div>
+            <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-5">
+              <h2 class="font-bold text-lg">Statistiques de la semaine</h2>
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="p-4 rounded-xl bg-background dark:bg-slate-800"><div class="text-2xl font-extrabold text-primary-blue">${30+doneCount}</div><div class="text-xs text-muted-text">Tâches réalisées</div></div>
+                <div class="p-4 rounded-xl bg-background dark:bg-slate-800"><div class="text-2xl font-extrabold text-accent-violet">${fmtHours(state.focusMinutesToday)}</div><div class="text-xs text-muted-text">Focus du jour</div></div>
+                <div class="p-4 rounded-xl bg-background dark:bg-slate-800"><div class="text-2xl font-extrabold text-success">91%</div><div class="text-xs text-muted-text">Habitudes</div></div>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                <div class="font-bold">Répartition par projet</div>
+                <div><div class="flex justify-between mb-1"><span>Refonte Web</span><span>42%</span></div><div class="h-2 rounded bg-slate-100"><div class="h-full w-[42%] bg-primary-blue rounded"></div></div></div>
+                <div><div class="flex justify-between mb-1"><span>App Flutter</span><span>31%</span></div><div class="h-2 rounded bg-slate-100"><div class="h-full w-[31%] bg-accent-violet rounded"></div></div></div>
+                <div><div class="flex justify-between mb-1"><span>Stratégie</span><span>27%</span></div><div class="h-2 rounded bg-slate-100"><div class="h-full w-[27%] bg-success rounded"></div></div></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (state.view === 'ia') {
+        root.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-4">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-violet">auto_awesome</span><h1 class="text-xl font-extrabold">Assistant IA Chroniva Pro</h1></div>
+              <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">« Analyse ma journée de mardi et propose un réaménagement sans surcharge. »</div>
+              <div class="p-4 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 text-sm space-y-2">
+                <div class="font-bold text-accent-violet">Diagnostic Chroniva Copilot</div>
+                <p class="text-xs text-muted-text leading-relaxed">${hasConflict ? 'Un chevauchement est détecté à 14h30 entre Réunion client Pulse Tech et Sync Équipe Design. Je recommande de décaler Sync Équipe Design à 15h00.' : '✓ Réorganisation appliquée : votre journée est fluide, aucun conflit détecté.'}</p>
+              </div>
+            </div>
+            <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-violet-200 dark:border-violet-800 space-y-4">
+              <div class="flex justify-between items-center"><h2 class="font-bold text-base">Proposition Avant / Après</h2><span class="px-2.5 py-1 rounded-full bg-violet-100 text-accent-violet text-xs font-bold">Confirmation obligatoire</span></div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 space-y-1"><div class="font-bold text-amber-800">Avant</div><div>14:00 – 15:00 Réunion client</div><div>14:30 – 15:30 Sync Design (⚠️ Conflit)</div></div>
+                <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 space-y-1"><div class="font-bold text-success">Après</div><div>14:00 – 15:00 Réunion client</div><div>15:00 – 16:00 Sync Design (✓ Libre)</div></div>
+              </div>
+              ${hasConflict ? `<button onclick="resolveConflicts()" class="w-full py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">Confirmer et appliquer au planning</button>` : `<div class="p-3 rounded-xl bg-emerald-50 text-success text-xs font-bold text-center">✓ Modification confirmée et appliquée</div>`}
+            </div>
+          </div>`;
+      } else {
+        root.innerHTML = `
+          <div class="max-w-3xl space-y-5">
+            <h1 class="text-2xl font-extrabold">Paramètres & Abonnement</h1>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">
+              <div><div class="text-xs text-muted-text">Formule active</div><div class="text-lg font-extrabold text-accent-violet">${state.plan}</div><div class="text-xs text-muted-text mt-1">L'annulation ne supprime jamais vos données.</div></div>
+              <div class="flex gap-2">
+                <button onclick="state.plan='Chroniva Free · 0 FCFA';save();render()" class="px-3 py-2 rounded-xl border border-border text-xs font-semibold">Free</button>
+                <button onclick="state.plan='Chroniva Plus · 2 000 FCFA/mois';save();render()" class="px-3 py-2 rounded-xl border border-primary-blue text-primary-blue text-xs font-semibold">Plus</button>
+                <button onclick="state.plan='Chroniva Pro · 4 000 FCFA/mois';save();render()" class="px-3 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Pro</button>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">
+              <div><div class="font-bold text-sm">Confidentialité & Export RGPD</div><div class="text-xs text-muted-text">Téléchargez une copie JSON complète de vos tâches, plannings, habitudes et notes.</div></div>
+              <button onclick="exportData()" class="px-4 py-2.5 rounded-xl bg-midnight text-white text-xs font-bold">Exporter mes données (.json)</button>
+            </div>
+          </div>`;
+      }
+      document.getElementById('userPlanLabel').textContent = state.plan.split('·')[0].trim();
+    }
+
+    try {
+      const u = JSON.parse(localStorage.getItem('chroniva_user') || 'null');
+      if (u?.name) document.getElementById('userNameLabel').textContent = u.name;
+    } catch {}
+    if (window.location.hash === '#ia') state.view = 'ia';
+    render();
+  </script>
+</body>
+</html>

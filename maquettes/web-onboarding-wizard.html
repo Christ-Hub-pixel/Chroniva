@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Onboarding guidé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased min-h-screen flex flex-col">
+  <header class="h-16 bg-white border-b border-border px-8 flex items-center justify-between">
+    <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-midnight flex items-center justify-center"><span class="material-symbols-outlined text-sky-400 text-[18px]">schedule</span></div><span class="font-bold text-midnight">Chroniva</span></div>
+    <div class="flex items-center gap-2 text-xs font-semibold"><span class="px-2.5 py-1 rounded-full bg-success/10 text-success">1. Profil ✓</span><span class="px-2.5 py-1 rounded-full bg-primary-blue text-white">2. Objectifs & Disponibilités</span><span class="px-2.5 py-1 rounded-full bg-slate-100 text-muted-text">3. Notifications</span></div>
+    <a href="web-dashboard.html" class="text-xs font-medium text-muted-text hover:text-midnight">Ignorer cette étape →</a>
+  </header>
+  <main class="flex-1 flex items-center justify-center p-6">
+    <div class="bg-white max-w-2xl w-full rounded-2xl border border-border shadow-sm p-8 space-y-6">
+      <div><h1 class="text-2xl font-bold text-midnight">Personnalisez votre espace Chroniva</h1><p class="text-sm text-muted-text mt-1">Ces réglages préparent votre planning et vos rappels. Toutes les étapes facultatives sont ignorables.</p></div>
+      <div class="space-y-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-text">Votre profil principal</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm font-medium">
+          <div class="p-3.5 rounded-xl border-2 border-primary-blue bg-light-blue-tint/50 text-primary-blue text-center">Entrepreneur</div>
+          <div class="p-3.5 rounded-xl border border-border text-center hover:bg-slate-50">Étudiant</div>
+          <div class="p-3.5 rounded-xl border border-border text-center hover:bg-slate-50">Freelance</div>
+          <div class="p-3.5 rounded-xl border border-border text-center hover:bg-slate-50">Salarié</div>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-text">Vos objectifs prioritaires</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <label class="p-3.5 rounded-xl border-2 border-primary-blue bg-light-blue-tint/40 flex items-center gap-2.5"><input type="checkbox" checked />Planifier mes journées sans oublis</label>
+          <label class="p-3.5 rounded-xl border-2 border-primary-blue bg-light-blue-tint/40 flex items-center gap-2.5"><input type="checkbox" checked />Suivre mes projets et échéances</label>
+          <label class="p-3.5 rounded-xl border border-border flex items-center gap-2.5"><input type="checkbox" />Construire des habitudes solides</label>
+          <label class="p-3.5 rounded-xl border border-border flex items-center gap-2.5"><input type="checkbox" />Mesurer mon temps Focus</label>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="text-xs font-semibold">Début de journée</label><input type="time" value="08:30" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" /></div>
+        <div><label class="text-xs font-semibold">Fin de journée</label><input type="time" value="18:00" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" /></div>
+      </div>
+      <div class="flex justify-between items-center pt-2">
+        <a href="web-dashboard.html" class="text-sm text-muted-text hover:text-midnight">Passer directement au Dashboard</a>
+        <a href="web-dashboard.html" class="px-6 py-2.5 rounded-xl bg-primary-blue text-white font-semibold text-sm hover:bg-blue-600">Continuer →</a>
+      </div>
+    </div>
+  </main>
+</body></html>

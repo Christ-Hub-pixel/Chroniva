@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Connexion & Inscription</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            background: "#F8FAFC",
+            border: "#E2E8F0",
+            "muted-text": "#64748B",
+            success: "#16A34A"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans antialiased min-h-screen grid grid-cols-1 lg:grid-cols-2">
+  <div class="bg-midnight text-white p-10 md:p-14 flex flex-col justify-between relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-blue/25 blur-3xl rounded-full"></div>
+    <a href="index.html" class="flex items-center gap-2.5 relative z-10">
+      <img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl" />
+      <span class="font-extrabold text-xl">Chroniva</span>
+    </a>
+    <div class="space-y-5 relative z-10 max-w-md my-12">
+      <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-sky-300">ESPACE PERSONNEL SÉCURISÉ</span>
+      <h1 class="text-4xl font-extrabold leading-tight">Planifiez.<br />Organisez.<br /><span class="text-sky-400">Avancez.</span></h1>
+      <p class="text-slate-300 text-sm leading-relaxed">Retrouvez vos tâches, votre planning, vos projets, vos habitudes et votre Assistant IA synchronisés sur tous vos appareils.</p>
+    </div>
+    <div class="text-xs text-slate-400 relative z-10">Chiffrement HTTPS · Isolation stricte · Conforme RGPD</div>
+  </div>
+
+  <div class="bg-white p-8 md:p-14 flex items-center justify-center">
+    <div class="w-full max-w-md space-y-6">
+      <div class="grid grid-cols-2 bg-background p-1 rounded-xl border border-border text-sm font-semibold">
+        <button id="tabLogin" onclick="setMode('login')" class="py-2 rounded-lg bg-primary-blue text-white">Connexion</button>
+        <button id="tabReg" onclick="setMode('register')" class="py-2 rounded-lg text-muted-text">Inscription</button>
+      </div>
+
+      <div>
+        <h2 id="formTitle" class="text-2xl font-extrabold text-midnight">Bon retour sur Chroniva</h2>
+        <p class="text-sm text-muted-text mt-1">Accédez instantanément à votre espace de productivité.</p>
+      </div>
+
+      <button onclick="enterApp()" class="w-full h-11 rounded-xl border border-border hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-2.5">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        Continuer avec Google
+      </button>
+
+      <div class="relative text-center"><hr class="border-border" /><span class="bg-white px-3 text-xs text-muted-text relative -top-2.5">ou par e-mail</span></div>
+
+      <form onsubmit="submitAuth(event)" class="space-y-4">
+        <div id="nameWrap" class="hidden">
+          <label class="text-xs font-semibold text-slate-700">Nom complet</label>
+          <input id="inputName" type="text" placeholder="Alexandre R." class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Adresse e-mail</label>
+          <input id="inputEmail" required type="email" placeholder="vous@exemple.com" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Mot de passe</label>
+          <input required type="password" placeholder="Votre mot de passe" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
+        </div>
+        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Se connecter →</button>
+      </form>
+
+      <div class="text-center text-xs text-muted-text">
+        <a href="index.html" class="hover:text-midnight">← Retour au site vitrine</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const isReg = mode === 'register';
+      document.getElementById('nameWrap').classList.toggle('hidden', !isReg);
+      document.getElementById('formTitle').textContent = isReg ? 'Créer votre compte Chroniva' : 'Bon retour sur Chroniva';
+      document.getElementById('submitBtn').textContent = isReg ? 'Créer mon compte →' : 'Se connecter →';
+      document.getElementById('tabLogin').className = isReg ? 'py-2 rounded-lg text-muted-text' : 'py-2 rounded-lg bg-primary-blue text-white';
+      document.getElementById('tabReg').className = isReg ? 'py-2 rounded-lg bg-primary-blue text-white' : 'py-2 rounded-lg text-muted-text';
+    }
+    function enterApp() {
+      const name = document.getElementById('inputName').value.trim() || 'Alexandre R.';
+      const email = document.getElementById('inputEmail').value.trim() || 'alexandre@chroniva.app';
+      localStorage.setItem('chroniva_user', JSON.stringify({ name, email }));
+      window.location.href = 'app.html';
+    }
+    function submitAuth(e) {
+      e.preventDefault();
+      enterApp();
+    }
+    if (new URLSearchParams(window.location.search).get('mode') === 'register') setMode('register');
+  </script>
+</body>
+</html>

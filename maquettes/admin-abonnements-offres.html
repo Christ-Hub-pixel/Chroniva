@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Admin — Offres & Commercial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-midnight z-50 flex flex-col justify-between p-4">
+    <div>
+      <div class="flex items-center justify-between px-2 py-2 mb-6">
+        <div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-blue to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white text-[19px]">admin_panel_settings</span></div><span class="font-bold text-white">Chroniva</span></div>
+        <span class="px-2 py-0.5 text-[10px] font-bold bg-danger/20 text-red-300 border border-danger/30 rounded">ADMIN</span>
+      </div>
+      <nav class="space-y-1"><a href="web-admin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition text-slate-300 hover:bg-white/5 hover:text-white"><span class="material-symbols-outlined text-[19px]">dashboard</span><span>Vue d'ensemble</span></a><a href="admin-utilisateurs-support.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition text-slate-300 hover:bg-white/5 hover:text-white"><span class="material-symbols-outlined text-[19px]">group</span><span>Utilisateurs & Support</span></a><a href="admin-abonnements-offres.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition bg-primary-blue text-white font-medium"><span class="material-symbols-outlined text-[19px]">payments</span><span>Offres & Abonnements</span></a><a href="admin-securite-audit.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition text-slate-300 hover:bg-white/5 hover:text-white"><span class="material-symbols-outlined text-[19px]">verified_user</span><span>Sécurité & Audit</span></a></nav>
+    </div>
+    <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-1">
+      <div class="flex items-center gap-1.5 text-emerald-400 font-semibold"><span class="material-symbols-outlined text-[15px]">lock</span>Session 2FA active</div>
+      <div class="text-[11px] text-slate-400">Zéro accès aux notes/tâches privées.</div>
+    </div>
+  </aside>
+  <div class="pl-64"><main class="p-8 max-w-[1440px] mx-auto space-y-6">
+<div class="flex items-center justify-between">
+  <div><h1 class="text-2xl font-bold text-midnight">Offres, Tarifs & Transactions</h1><p class="text-sm text-muted-text">Gestion commerciale des plans Free/Plus/Pro, devises, taxes, promotions et taux de conversion.</p></div>
+  <button class="px-4 py-2 rounded-xl bg-primary-blue text-white text-xs font-semibold">+ Nouvelle promotion</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  <div class="bg-white p-5 rounded-2xl border border-border space-y-2"><div class="flex justify-between"><span class="font-bold">Free</span><span class="text-xs text-muted-text">898 comptes</span></div><div class="text-2xl font-extrabold">0 FCFA</div><div class="text-xs text-muted-text">Limite : 3 projets actifs · Sync incluse</div></div>
+  <div class="bg-white p-5 rounded-2xl border border-primary-blue/40 space-y-2"><div class="flex justify-between"><span class="font-bold text-primary-blue">Plus</span><span class="text-xs text-muted-text">237 abonnés</span></div><div class="text-2xl font-extrabold">2 000 FCFA<span class="text-xs font-normal text-muted-text">/mois</span></div><div class="text-xs text-success font-semibold">MRR : 474 000 FCFA</div></div>
+  <div class="bg-white p-5 rounded-2xl border border-accent-violet/40 space-y-2"><div class="flex justify-between"><span class="font-bold text-accent-violet">Pro (IA)</span><span class="text-xs text-muted-text">105 abonnés</span></div><div class="text-2xl font-extrabold">4 000 FCFA<span class="text-xs font-normal text-muted-text">/mois</span></div><div class="text-xs text-success font-semibold">MRR : 420 000 FCFA</div></div>
+</div>
+<div class="bg-white rounded-2xl border border-border p-6 space-y-4">
+  <h2 class="font-bold text-midnight">Dernières transactions vérifiées côté serveur</h2>
+  <table class="w-full text-xs text-left">
+    <thead class="text-muted-text border-b border-border"><tr><th class="py-2">ID Transaction</th><th>Utilisateur</th><th>Offre</th><th>Canal</th><th>Montant</th><th>Statut</th></tr></thead>
+    <tbody class="divide-y divide-border">
+      <tr><td class="py-3 font-mono">TX-90281</td><td>fatou.d@exemple.com</td><td>Chroniva Pro</td><td>Mobile Money (Wave)</td><td class="font-semibold">4 000 FCFA</td><td><span class="px-2 py-0.5 rounded bg-emerald-100 text-success font-semibold">Confirmé</span></td></tr>
+      <tr><td class="py-3 font-mono">TX-90280</td><td>marc.k@exemple.com</td><td>Chroniva Plus</td><td>Google Play Billing</td><td class="font-semibold">2 000 FCFA</td><td><span class="px-2 py-0.5 rounded bg-emerald-100 text-success font-semibold">Confirmé</span></td></tr>
+      <tr><td class="py-3 font-mono">TX-90279</td><td>aicha.t@exemple.com</td><td>Chroniva Pro</td><td>Apple IAP</td><td class="font-semibold">4 000 FCFA</td><td><span class="px-2 py-0.5 rounded bg-emerald-100 text-success font-semibold">Confirmé</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</main></div>
+</body></html>

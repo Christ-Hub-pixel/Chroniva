@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chroniva Mobile — Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            primary: "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            foreground: "#1E293B",
+            muted: "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 h-14 bg-white/90 backdrop-blur-xl border-b border-border px-4 flex items-center justify-between">
+    <div class="flex items-center gap-2"><div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-primary to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white text-[16px]">schedule</span></div><span class="font-bold text-base text-midnight">Notifications</span></div>
+    <a href="mobile-notifications.html" class="relative w-9 h-9 rounded-full flex items-center justify-center text-muted hover:bg-slate-100"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span></a>
+  </header>
+  <main class="flex-1 p-4 pb-24 space-y-4">
+<div class="flex items-center justify-between text-xs"><span class="font-bold text-muted uppercase">Aujourd'hui</span><button class="text-primary font-semibold">Tout marquer lu</button></div>
+<div class="space-y-2.5 text-xs">
+  <div class="bg-light-blue-tint/50 border border-primary/25 rounded-2xl p-4 space-y-1"><div class="flex justify-between font-bold text-midnight"><span>⏰ Réunion dans 15 min</span><span class="text-primary">13:45</span></div><p class="text-muted">Réunion client Pulse Tech à 14:00 (UTC+0).</p></div>
+  <div class="bg-violet-50 border border-violet-200 rounded-2xl p-4 space-y-1"><div class="flex justify-between font-bold text-midnight"><span>✨ Alerte surcharge IA Pro</span><span class="text-accent-violet">11:20</span></div><p class="text-muted">Demain matin est surchargé. Voir la réorganisation proposée.</p></div>
+  <div class="bg-white border border-border rounded-2xl p-4 space-y-1"><div class="flex justify-between font-bold text-midnight"><span>✅ Fin de session Focus</span><span class="text-muted">10:25</span></div><p class="text-muted">25 min enregistrées sur « Finaliser la maquette Dashboard ».</p></div>
+  <div class="bg-white border border-border rounded-2xl p-4 space-y-1"><div class="flex justify-between font-bold text-midnight"><span>🔥 Habitude du soir</span><span class="text-muted">Hier</span></div><p class="text-muted">N'oubliez pas votre planification du soir (série 12j).</p></div>
+  <div class="bg-white border border-border rounded-2xl p-4 space-y-1"><div class="flex justify-between font-bold text-midnight"><span>💳 Abonnement Chroniva Pro</span><span class="text-muted">28 janv.</span></div><p class="text-muted">Renouvellement mensuel confirmé (4 000 FCFA).</p></div>
+</div>
+</main>
+  <nav class="fixed bottom-0 left-0 right-0 h-16 bg-white/95 backdrop-blur-xl border-t border-border grid grid-cols-5 z-50"><a href="mobile-accueil.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-primary font-semibold"><span class="material-symbols-outlined text-[22px]">home</span><span>Accueil</span></a><a href="mobile-planning.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">calendar_today</span><span>Planning</span></a><a href="mobile-taches.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">check_circle</span><span>Tâches</span></a><a href="mobile-statistiques.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">bar_chart</span><span>Stats</span></a><a href="mobile-profil-parametres.html" class="flex flex-col items-center justify-center gap-0.5 text-[10px] text-muted"><span class="material-symbols-outlined text-[22px]">person</span><span>Profil</span></a></nav>
+</body></html>

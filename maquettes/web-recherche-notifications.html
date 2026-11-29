@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Recherche globale & Notifications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-midnight z-50 flex flex-col justify-between shadow-lg">
+    <div class="flex flex-col h-full">
+      <div class="h-16 flex items-center justify-between px-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-blue via-sky-400 to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white text-[20px]">schedule</span></div>
+          <div><div class="font-bold text-white text-base leading-tight">Chroniva</div><div class="text-[10px] text-slate-400">Productivité</div></div>
+        </div>
+        <span class="px-1.5 py-0.5 text-[10px] font-semibold bg-accent-violet/20 text-violet-300 rounded border border-accent-violet/30">PRO</span>
+      </div>
+      <nav class="flex-1 overflow-y-auto px-3 py-2 space-y-1"><a href="web-dashboard.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors bg-primary-blue text-white font-medium shadow-sm"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">home</span><span>Accueil</span></span></a><a href="web-planning.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">calendar_today</span><span>Planning</span></span></a><a href="web-taches.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">check_circle</span><span>Tâches</span></span></a><a href="web-projets-objectifs.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">folder</span><span>Projets</span></span></a><a href="web-objectifs-detail.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">flag</span><span>Objectifs</span></span></a><a href="web-habitudes-notes.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">local_fire_department</span><span>Habitudes</span></span></a><a href="web-notes-editeur.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">edit_note</span><span>Notes</span></span></a><a href="web-focus-stats.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">hourglass_empty</span><span>Focus</span></span></a><a href="web-focus-stats.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">bar_chart</span><span>Statistiques</span></span></a><a href="web-assistant-ia.html" class="flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors text-slate-300 hover:bg-white/5 hover:text-white"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px]">auto_awesome</span><span>Assistant IA</span></span><span class="px-1.5 py-0.5 text-[9px] font-bold bg-accent-violet text-white rounded">PRO</span></a></nav>
+      <div class="p-3 bg-black/20 border-t border-white/10">
+        <a href="web-parametres-abonnement.html" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white mb-2"><span class="material-symbols-outlined text-[19px]">settings</span><span>Paramètres</span></a>
+        <div class="flex items-center gap-3 px-2 py-1.5"><div class="w-8 h-8 rounded-full bg-primary-blue flex items-center justify-center text-white text-xs font-bold">AR</div><div class="min-w-0 flex-1"><div class="text-xs font-semibold text-white truncate">Alexandre R.</div><div class="text-[11px] text-slate-400">Chroniva Pro</div></div></div>
+      </div>
+    </div>
+  </aside>
+  <div class="pl-64">
+    <header class="sticky top-0 h-16 bg-white/85 backdrop-blur-xl border-b border-border z-40 px-6 flex items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-md"><span class="material-symbols-outlined absolute left-3 top-2 text-muted-text text-[20px]">search</span><input type="text" placeholder="Rechercher dans tâches, projets, notes... (Cmd+K)" class="w-full h-9 pl-10 pr-12 rounded-lg bg-background border border-border text-xs focus:ring-2 focus:ring-primary-blue outline-none" /><kbd class="absolute right-2.5 top-2 px-1.5 py-0.5 text-[10px] text-muted-text bg-white border border-border rounded">⌘K</kbd></div>
+      <div class="flex items-center gap-2.5">
+        <a href="web-recherche-notifications.html" class="relative w-9 h-9 rounded-lg flex items-center justify-center text-muted-text hover:bg-slate-100"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-blue"></span></a>
+        <button class="h-9 px-3.5 rounded-lg text-xs font-medium bg-white border border-border hover:bg-slate-50">+ Nouvelle tâche</button>
+        <button class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-primary-blue text-white hover:bg-blue-600">+ Nouveau planning</button>
+      </div>
+    </header>
+    <main class="p-6 md:p-8 max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <div class="lg:col-span-7 bg-white rounded-2xl border border-border p-6 space-y-5">
+    <div><h1 class="text-xl font-bold text-midnight">Recherche globale</h1><p class="text-xs text-muted-text">Explorez tâches, projets, événements, objectifs, habitudes et notes en un instant.</p></div>
+    <div class="relative"><span class="material-symbols-outlined absolute left-3.5 top-2.5 text-primary-blue">search</span><input type="text" value="maquette" class="w-full h-11 pl-11 pr-4 rounded-xl border-2 border-primary-blue bg-light-blue-tint/20 text-sm font-medium" /></div>
+    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+      <span class="px-3 py-1 rounded-full bg-primary-blue text-white">Tout (6)</span>
+      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">Tâches (3)</span>
+      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">Projets (1)</span>
+      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">Événements (1)</span>
+      <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600">Notes (1)</span>
+    </div>
+    <div class="divide-y divide-border text-sm">
+      <div class="py-3 flex justify-between items-center"><div><div class="font-semibold text-midnight">Finaliser la <mark class="bg-light-blue-tint text-primary-blue px-1 rounded">maquette</mark> Dashboard Chroniva</div><div class="text-xs text-muted-text">Tâche · #Refonte Web · Aujourd'hui 17:00</div></div><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-semibold">Haute</span></div>
+      <div class="py-3 flex justify-between items-center"><div><div class="font-semibold text-midnight">Revue <mark class="bg-light-blue-tint text-primary-blue px-1 rounded">maquette</mark> Mobile Flutter</div><div class="text-xs text-muted-text">Événement · Demain 11:00 – 12:00</div></div><span class="px-2 py-0.5 rounded bg-emerald-100 text-success text-xs font-semibold">Planning</span></div>
+      <div class="py-3 flex justify-between items-center"><div><div class="font-semibold text-midnight">Notes design system & <mark class="bg-light-blue-tint text-primary-blue px-1 rounded">maquettes</mark></div><div class="text-xs text-muted-text">Note épinglée · Modifiée hier</div></div><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-semibold">Note</span></div>
+    </div>
+  </div>
+  <div class="lg:col-span-5 bg-white rounded-2xl border border-border p-6 space-y-4">
+    <div class="flex items-center justify-between"><h2 class="text-lg font-bold text-midnight">Notifications & Rappels</h2><button class="text-xs text-primary-blue font-semibold">Tout marquer lu</button></div>
+    <div class="space-y-3 text-xs">
+      <div class="p-3.5 rounded-xl bg-light-blue-tint/50 border border-primary-blue/25 space-y-1"><div class="flex justify-between font-semibold text-midnight"><span>⏰ Rappel événement dans 15 min</span><span class="text-primary-blue">Maintenant</span></div><p class="text-muted-text">Réunion client Pulse Tech à 14:00 (UTC+0).</p></div>
+      <div class="p-3.5 rounded-xl bg-violet-50 border border-violet-200 space-y-1"><div class="flex justify-between font-semibold text-midnight"><span>✨ Suggestion Assistant IA Pro</span><span class="text-accent-violet">Il y a 25 min</span></div><p class="text-muted-text">1 surcharge détectée demain matin. Cliquez pour examiner la proposition.</p></div>
+      <div class="p-3.5 rounded-xl border border-border space-y-1"><div class="flex justify-between font-semibold text-midnight"><span>🔥 Habitude : Planification du soir</span><span class="text-muted-text">Hier 18:30</span></div><p class="text-muted-text">Maintenez votre série de 12 jours consécutifs !</p></div>
+      <div class="p-3.5 rounded-xl border border-border space-y-1"><div class="flex justify-between font-semibold text-midnight"><span>📊 Résumé quotidien disponible</span><span class="text-muted-text">Hier 20:00</span></div><p class="text-muted-text">6 tâches terminées · 2h 45m de temps Focus.</p></div>
+    </div>
+  </div>
+</div>
+</main>
+  </div>
+</body></html>

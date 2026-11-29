@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Planning intelligent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="web-landing.html" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-midnight flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-transparent bg-clip-text bg-gradient-to-tr from-sky-400 to-accent-violet text-[22px]">schedule</span>
+        </div>
+        <span class="font-bold text-lg tracking-tight text-midnight">Chroniva</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6"><a href="pub-fonctionnalites.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">Fonctionnalités</a><a href="pub-planning-intelligent.html" class="text-sm transition-colors text-primary-blue font-semibold">Planning</a><a href="pub-productivite.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">Productivité</a><a href="pub-assistant-ia.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">Assistant IA</a><a href="pub-tarifs.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">Tarifs</a><a href="pub-blog-ressources.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">Ressources</a><a href="pub-apropos.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">À propos</a><a href="pub-faq-contact-legal.html" class="text-sm transition-colors text-slate-600 hover:text-midnight">FAQ & Contact</a></nav>
+      <div class="flex items-center gap-3">
+        <a href="web-auth-onboarding.html" class="text-sm font-medium text-slate-600 hover:text-midnight px-3 py-2">Connexion</a>
+        <a href="web-inscription.html" class="text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2 rounded-xl shadow-sm shadow-primary-blue/25 transition">Essayer gratuitement</a>
+      </div>
+    </div>
+  </header>
+  <main>
+<section class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+  <div class="space-y-6">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-semibold">PLANNING INTELLIGENT</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold text-midnight leading-tight">Chaque heure de votre semaine retrouve un sens.</h1>
+    <p class="text-base text-muted-text">Combinez vos rendez-vous, vos blocs de Deep Work et vos tâches prioritaires dans un calendrier fluide qui détecte les chevauchements avant qu'ils ne vous coûtent votre journée.</p>
+    <ul class="space-y-3 text-sm text-foreground-text">
+      <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-success text-[20px]">check_circle</span>Vues Jour, Semaine et Mois avec déplacement rapide</li>
+      <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-success text-[20px]">check_circle</span>Détection immédiate des conflits horaires & proposition de résolution</li>
+      <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-success text-[20px]">check_circle</span>Gestion des fuseaux horaires, récurrences et changements d'heure saisonniers</li>
+    </ul>
+    <div class="flex gap-3 pt-2">
+      <a href="web-planning.html" class="px-5 py-3 rounded-xl bg-primary-blue text-white font-semibold text-sm shadow-sm">Voir l'interface Planning</a>
+      <a href="pub-tarifs.html" class="px-5 py-3 rounded-xl bg-white border border-border text-midnight font-semibold text-sm">Comparer les offres</a>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-border shadow-xl p-6 space-y-4">
+    <div class="flex items-center justify-between border-b border-border pb-3">
+      <div class="font-bold text-midnight">Semaine du 27 janv. — 2 fév.</div>
+      <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">⚠️ 1 conflit détecté</span>
+    </div>
+    <div class="space-y-3">
+      <div class="p-3.5 rounded-xl bg-light-blue-tint border-l-4 border-primary-blue flex justify-between items-center">
+        <div><div class="text-xs font-semibold text-primary-blue">08:30 – 09:30</div><div class="font-semibold text-midnight text-sm">Sport & Préparation matinale</div></div>
+        <span class="text-xs px-2 py-0.5 rounded bg-white text-primary-blue font-medium">Personnel</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-violet-50 border-l-4 border-accent-violet flex justify-between items-center">
+        <div><div class="text-xs font-semibold text-accent-violet">10:00 – 12:15</div><div class="font-semibold text-midnight text-sm">Travail — Focus profond (Chroniva)</div></div>
+        <span class="text-xs px-2 py-0.5 rounded bg-accent-violet text-white font-medium">Focus</span>
+      </div>
+      <div class="p-3.5 rounded-xl bg-amber-50 border-l-4 border-warning flex justify-between items-center">
+        <div><div class="text-xs font-semibold text-amber-700">14:00 – 15:00 · Chevauchement</div><div class="font-semibold text-midnight text-sm">Réunion client ↔ Sync Design</div></div>
+        <span class="text-xs px-2.5 py-1 rounded-lg bg-warning text-white font-semibold">Résoudre</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+  <footer class="bg-midnight text-slate-300 border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-blue to-accent-violet flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]">schedule</span></div>
+          <span class="font-bold text-white text-lg">Chroniva</span>
+        </div>
+        <p class="text-sm text-slate-400">Planifiez. Organisez. Avancez. Votre assistant personnel de productivité Web & Mobile.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Produit</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="pub-fonctionnalites.html" class="hover:text-white">Fonctionnalités</a></li>
+          <li><a href="pub-planning-intelligent.html" class="hover:text-white">Planning intelligent</a></li>
+          <li><a href="pub-assistant-ia.html" class="hover:text-white">Assistant IA Pro</a></li>
+          <li><a href="pub-tarifs.html" class="hover:text-white">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Ressources</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="pub-blog-ressources.html" class="hover:text-white">Blog & Guides</a></li>
+          <li><a href="pub-apropos.html" class="hover:text-white">À propos</a></li>
+          <li><a href="pub-faq-contact-legal.html" class="hover:text-white">FAQ & Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Légal & Applications</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li><a href="pub-faq-contact-legal.html" class="hover:text-white">Politique de confidentialité</a></li>
+          <li><a href="pub-faq-contact-legal.html" class="hover:text-white">Conditions d'utilisation</a></li>
+          <li><a href="pub-faq-contact-legal.html" class="hover:text-white">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">© 2026 Chroniva. Tous droits réservés.</div>
+  </footer>
+</body>
+</html>

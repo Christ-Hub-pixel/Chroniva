@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chroniva — Récupération & Vérification e-mail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground-text antialiased min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="bg-white p-8 rounded-2xl border border-border shadow-sm space-y-5">
+      <div class="w-11 h-11 rounded-xl bg-light-blue-tint text-primary-blue flex items-center justify-center"><span class="material-symbols-outlined">lock_reset</span></div>
+      <div><h1 class="text-xl font-bold text-midnight">Mot de passe oublié ?</h1><p class="text-sm text-muted-text mt-1">Saisissez votre adresse e-mail pour recevoir un lien sécurisé de réinitialisation (valable 30 min).</p></div>
+      <div><label class="text-xs font-semibold">Adresse e-mail</label><input type="email" value="alexandre@chroniva.app" class="mt-1 w-full h-10 px-3 rounded-xl border border-border text-sm" /></div>
+      <button class="w-full py-2.5 rounded-xl bg-primary-blue text-white font-semibold text-sm">Envoyer le lien de réinitialisation</button>
+      <a href="web-auth-onboarding.html" class="block text-center text-xs text-muted-text hover:text-midnight">← Retour à la connexion</a>
+    </div>
+    <div class="bg-white p-8 rounded-2xl border border-border shadow-sm space-y-5">
+      <div class="w-11 h-11 rounded-xl bg-emerald-50 text-success flex items-center justify-center"><span class="material-symbols-outlined">mark_email_read</span></div>
+      <div><h2 class="text-xl font-bold text-midnight">Vérifiez votre boîte e-mail</h2><p class="text-sm text-muted-text mt-1">Nous avons envoyé un code à 6 chiffres à <strong class="text-foreground-text">alexandre@chroniva.app</strong> pour activer votre compte.</p></div>
+      <div class="grid grid-cols-6 gap-2 text-center font-bold text-lg">
+        <div class="h-12 rounded-xl border-2 border-primary-blue flex items-center justify-center bg-light-blue-tint/40">4</div>
+        <div class="h-12 rounded-xl border-2 border-primary-blue flex items-center justify-center bg-light-blue-tint/40">8</div>
+        <div class="h-12 rounded-xl border-2 border-primary-blue flex items-center justify-center bg-light-blue-tint/40">2</div>
+        <div class="h-12 rounded-xl border border-border flex items-center justify-center">9</div>
+        <div class="h-12 rounded-xl border border-border flex items-center justify-center">1</div>
+        <div class="h-12 rounded-xl border border-border flex items-center justify-center">5</div>
+      </div>
+      <button class="w-full py-2.5 rounded-xl bg-midnight text-white font-semibold text-sm">Valider mon adresse e-mail</button>
+      <p class="text-center text-xs text-muted-text">Rien reçu ? <span class="text-primary-blue font-semibold cursor-pointer">Renvoyer dans 45s</span></p>
+    </div>
+  </div>
+</body></html>

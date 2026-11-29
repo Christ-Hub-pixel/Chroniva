@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chroniva Mobile — Inscription & Récupération</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            primary: "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            foreground: "#1E293B",
+            muted: "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground antialiased min-h-screen p-5 space-y-5">
+  <div class="flex items-center justify-between"><a href="mobile-auth-onboarding.html" class="w-9 h-9 rounded-full bg-white border border-border flex items-center justify-center"><span class="material-symbols-outlined text-[19px]">arrow_back</span></a><span class="font-bold text-midnight text-sm">Création & Sécurité</span><span class="w-9"></span></div>
+  <div class="bg-white rounded-2xl border border-border p-5 space-y-4 shadow-sm">
+    <div><h1 class="text-xl font-bold text-midnight">Créer un compte</h1><p class="text-xs text-muted mt-0.5">Gratuit · Synchronisé Web, Android & iOS</p></div>
+    <div class="space-y-3 text-xs">
+      <div><label class="font-semibold">Nom complet</label><input type="text" value="Alexandre Koné" class="mt-1 w-full h-10 px-3 rounded-xl border border-border" /></div>
+      <div><label class="font-semibold">E-mail</label><input type="email" value="alexandre@chroniva.app" class="mt-1 w-full h-10 px-3 rounded-xl border border-border" /></div>
+      <div><label class="font-semibold">Mot de passe</label><input type="password" value="••••••••••" class="mt-1 w-full h-10 px-3 rounded-xl border border-border" /></div>
+      <a href="mobile-onboarding.html" class="block w-full text-center py-3 rounded-xl bg-primary text-white font-bold text-sm">Créer mon compte</a>
+    </div>
+  </div>
+  <div class="bg-white rounded-2xl border border-border p-5 space-y-3 shadow-sm">
+    <div class="flex items-center gap-2 font-bold text-sm text-midnight"><span class="material-symbols-outlined text-primary text-[19px]">mark_email_read</span>Vérification e-mail / Récupération</div>
+    <p class="text-xs text-muted">Saisissez le code à 6 chiffres envoyé par e-mail pour confirmer votre compte ou réinitialiser votre mot de passe.</p>
+    <div class="grid grid-cols-6 gap-1.5 text-center font-bold text-sm">
+      <div class="h-10 rounded-lg border-2 border-primary bg-light-blue-tint/40 flex items-center justify-center">4</div>
+      <div class="h-10 rounded-lg border-2 border-primary bg-light-blue-tint/40 flex items-center justify-center">8</div>
+      <div class="h-10 rounded-lg border border-border flex items-center justify-center">2</div>
+      <div class="h-10 rounded-lg border border-border flex items-center justify-center">9</div>
+      <div class="h-10 rounded-lg border border-border flex items-center justify-center">1</div>
+      <div class="h-10 rounded-lg border border-border flex items-center justify-center">5</div>
+    </div>
+    <button class="w-full py-2.5 rounded-xl bg-midnight text-white text-xs font-semibold">Confirmer le code</button>
+  </div>
+</body></html>

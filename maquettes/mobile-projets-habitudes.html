@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chroniva — Projets, Objectifs & Routines</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex justify-center selection:bg-blue-100 selection:text-blue-700">
+
+  <!-- Mobile Device Container (iPhone 15 / 16 style ~390px-420px max) -->
+  <div class="w-full max-w-md bg-[#F8FAFC] min-h-screen flex flex-col relative pb-28 border-x border-slate-200/60 shadow-2xl">
+
+    <!-- Top App Bar / Header -->
+    <header class="sticky top-0 z-30 bg-[#F8FAFC]/90 backdrop-blur-md px-4 pt-3 pb-2 border-b border-slate-200/70">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-sm shadow-blue-500/30">
+            <!-- Chroniva Logo Mark -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight tracking-tight">Projets & Routines</h1>
+            <p class="text-[11px] font-medium text-slate-500">Workspace Pro · Alexandre R.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Quick Search Icon -->
+          <button class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 active:scale-95 transition-transform shadow-xs" aria-label="Recherche">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </button>
+          <!-- Notification badge -->
+          <button class="w-9 h-9 rounded-full bg-white border border-slate-200 relative flex items-center justify-center text-slate-600 active:scale-95 transition-transform shadow-xs" aria-label="Notifications">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-600 rounded-full ring-2 ring-white"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Control Tabs (Projets / Objectifs / Habitudes / Notes) -->
+      <div class="mt-3.5 bg-slate-200/80 p-1 rounded-xl flex items-center gap-1">
+        <button id="tab-projets" onclick="switchTab('projets')" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg bg-[#3B82F6] text-white shadow-xs transition-all text-center">
+          Projets
+        </button>
+        <button id="tab-objectifs" onclick="switchTab('objectifs')" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all text-center">
+          Objectifs
+        </button>
+        <button id="tab-habitudes" onclick="switchTab('habitudes')" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all text-center">
+          Habitudes
+        </button>
+        <button id="tab-notes" onclick="switchTab('notes')" class="flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all text-center">
+          Notes
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 py-4 space-y-6 overflow-y-auto hide-scrollbar">
+
+      <!-- Global Summary KPI Banner -->
+      <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-4 text-white shadow-sm relative overflow-hidden">
+        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase tracking-wider text-blue-300 font-semibold flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Performance Hebdo
+          </span>
+          <span class="text-xs font-medium text-slate-400 bg-white/10 px-2 py-0.5 rounded-full">Sprint 4 en cours</span>
+        </div>
+        <div class="flex items-baseline justify-between">
+          <div>
+            <div class="text-2xl font-bold font-mono tracking-tight text-white">62% <span class="text-xs font-sans text-emerald-400 font-medium">+8% ce mois</span></div>
+            <p class="text-xs text-slate-300 mt-0.5">Avancement global sur 4 projets actifs</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-bold text-blue-200">20 / 34</div>
+            <p class="text-[11px] text-slate-400">Tâches validées</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: PROJETS -->
+      <section id="section-projets" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+              </svg>
+            </div>
+            <h2 class="text-sm font-bold text-slate-900 tracking-tight">Projets prioritaires</h2>
+            <span class="text-[11px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">2 actifs</span>
+          </div>
+          <button class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-0.5">
+            Voir tout
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Carte Projet 1: Refonte Web Chroniva -->
+        <article class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-semibold bg-blue-50 text-blue-700 px-2 py-0.5 rounded-md">#Refonte Web</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Haute priorité
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">Refonte Web Chroniva</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-1">Alignement design tokens, composants interactifs & shell</p>
+            </div>
+            <!-- More action dots -->
+            <button class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Progress info -->
+          <div class="mt-3.5 space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-500 font-medium flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                12/16 tâches terminées
+              </span>
+              <span class="font-mono font-bold text-blue-600 text-xs">75%</span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 75%"></div>
+            </div>
+          </div>
+
+          <!-- Footer Metadata -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="flex items-center gap-1.5 text-slate-600">
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              Échéance : 15 fév. 2026
+            </span>
+            <!-- Team Avatars -->
+            <div class="flex -space-x-1.5">
+              <div class="w-5 h-5 rounded-full bg-blue-600 text-[9px] font-bold text-white flex items-center justify-center ring-2 ring-white">AR</div>
+              <div class="w-5 h-5 rounded-full bg-indigo-500 text-[9px] font-bold text-white flex items-center justify-center ring-2 ring-white">SL</div>
+              <div class="w-5 h-5 rounded-full bg-slate-300 text-[8px] font-bold text-slate-700 flex items-center justify-center ring-2 ring-white">+2</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Carte Projet 2: App Mobile Flutter -->
+        <article class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-semibold bg-purple-50 text-purple-700 px-2 py-0.5 rounded-md">#App Mobile</span>
+                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                  Urgente
+                </span>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">App Mobile Flutter</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-1">Déploiement iOS & Android, synchronisation offline-first</p>
+            </div>
+            <button class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Progress info -->
+          <div class="mt-3.5 space-y-1.5">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-500 font-medium flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                8/18 tâches terminées
+              </span>
+              <span class="font-mono font-bold text-purple-600 text-xs">45%</span>
+            </div>
+            <!-- Progress Bar -->
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-purple-500 to-indigo-600 h-2 rounded-full" style="width: 45%"></div>
+            </div>
+          </div>
+
+          <!-- Footer Metadata -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <span class="flex items-center gap-1.5 text-rose-600 font-medium">
+              <svg class="w-3.5 h-3.5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              J-3 · 28 fév. 2026
+            </span>
+            <div class="flex -space-x-1.5">
+              <div class="w-5 h-5 rounded-full bg-blue-600 text-[9px] font-bold text-white flex items-center justify-center ring-2 ring-white">AR</div>
+              <div class="w-5 h-5 rounded-full bg-emerald-600 text-[9px] font-bold text-white flex items-center justify-center ring-2 ring-white">DT</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 2: OBJECTIFS -->
+      <section id="section-objectifs" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <h2 class="text-sm font-bold text-slate-900 tracking-tight">Objectif clé du trimestre</h2>
+            <span class="text-[10px] font-semibold bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full">Q1 2026</span>
+          </div>
+          <button class="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-0.5">
+            Détails
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Carte Objectif: Recruter les 100 premiers utilisateurs -->
+        <article class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md mb-1.5">
+                <svg class="w-3 h-3 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                Croissance SaaS
+              </span>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">Recruter les 100 premiers utilisateurs</h3>
+              <p class="text-xs text-slate-500 mt-1">Inscriptions vérifiées & comptes actifs</p>
+            </div>
+            <div class="text-right">
+              <span class="text-base font-extrabold font-mono text-indigo-600">64%</span>
+              <span class="block text-[11px] font-medium text-slate-400">64 / 100</span>
+            </div>
+          </div>
+
+          <!-- Barre de progression bleu-violet -->
+          <div class="mt-3.5 space-y-1.5">
+            <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+              <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 h-2.5 rounded-full shadow-xs transition-all duration-500" style="width: 64%"></div>
+            </div>
+          </div>
+
+          <!-- Jalon clé associé -->
+          <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2 text-slate-600">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span class="text-[11px] font-medium">Prochain jalon : Campagne Product Hunt</span>
+            </div>
+            <span class="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">J-10</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 3: HABITUDES DU JOUR -->
+      <section id="section-habitudes" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-6 h-6 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h2 class="text-sm font-bold text-slate-900 tracking-tight">Habitudes du jour</h2>
+          </div>
+          <!-- Badge Série de 12 jours -->
+          <div class="flex items-center gap-1 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-full text-amber-800 text-xs font-bold shadow-2xs">
+            <span>🔥</span>
+            <span>Série de 12 jours</span>
+          </div>
+        </div>
+
+        <!-- 3 Cartes compactes validables d'un tap -->
+        <div class="space-y-2.5">
+          <!-- Habitude 1 : Sport matinal (Coché vert #16A34A) -->
+          <div id="habit-sport" class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between transition-all duration-200 shadow-2xs">
+            <div class="flex items-center gap-3">
+              <!-- Tap Checkbox -->
+              <button onclick="toggleHabit('habit-sport', 'check-sport', 'badge-sport')" class="w-7 h-7 rounded-lg bg-[#16A34A] text-white flex items-center justify-center transition-transform active:scale-90 shadow-2xs" aria-label="Valider Sport matinal">
+                <svg id="check-sport" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+              <div>
+                <p class="text-xs font-bold text-slate-900 leading-tight">Sport matinal (30m)</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">07:30 · Routine santé</p>
+              </div>
+            </div>
+            <span id="badge-sport" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-md">
+              Complété
+            </span>
+          </div>
+
+          <!-- Habitude 2 : Lecture 20m -->
+          <div id="habit-lecture" class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between transition-all duration-200 shadow-2xs">
+            <div class="flex items-center gap-3">
+              <button onclick="toggleHabit('habit-lecture', 'check-lecture', 'badge-lecture')" class="w-7 h-7 rounded-lg border-2 border-slate-300 hover:border-blue-500 bg-slate-50 text-transparent hover:text-slate-400 flex items-center justify-center transition-all active:scale-90" aria-label="Valider Lecture 20m">
+                <svg id="check-lecture" class="w-4 h-4 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+              <div>
+                <p class="text-xs font-bold text-slate-900 leading-tight">Lecture 20m</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">21:00 · Deep Work & Tech</p>
+              </div>
+            </div>
+            <span id="badge-lecture" class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+              À faire
+            </span>
+          </div>
+
+          <!-- Habitude 3 : Méditation -->
+          <div id="habit-medit" class="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-3 flex items-center justify-between transition-all duration-200 shadow-2xs">
+            <div class="flex items-center gap-3">
+              <button onclick="toggleHabit('habit-medit', 'check-medit', 'badge-medit')" class="w-7 h-7 rounded-lg border-2 border-slate-300 hover:border-blue-500 bg-slate-50 text-transparent hover:text-slate-400 flex items-center justify-center transition-all active:scale-90" aria-label="Valider Méditation">
+                <svg id="check-medit" class="w-4 h-4 opacity-0 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </button>
+              <div>
+                <p class="text-xs font-bold text-slate-900 leading-tight">Méditation & Respiration</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">08:15 · Clarté cognitive</p>
+              </div>
+            </div>
+            <span id="badge-medit" class="text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
+              À faire
+            </span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Action Button (FAB) « + » Bleu #3B82F6 -->
+    <div class="fixed right-5 bottom-20 z-40">
+      <button class="w-14 h-14 rounded-full bg-[#3B82F6] hover:bg-[#2563EB] active:scale-95 text-white flex items-center justify-center shadow-lg shadow-blue-500/40 border border-blue-400/30 transition-all" aria-label="Créer une tâche ou routine">
+        <svg class="w-6 h-6 stroke-[2.8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 onglets : Accueil, Planning, Tâches [actif], Statistiques, Profil) -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-2 py-2 z-30 flex items-center justify-around shadow-lg">
+      
+      <!-- 1. Accueil -->
+      <a href="#" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <span class="text-[10px] font-medium leading-none">Accueil</span>
+      </a>
+
+      <!-- 2. Planning -->
+      <a href="#" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span class="text-[10px] font-medium leading-none">Planning</span>
+      </a>
+
+      <!-- 3. Tâches (Actif bleu #3B82F6) -->
+      <a href="#" class="flex flex-col items-center justify-center flex-1 py-1 text-[#3B82F6] relative">
+        <div class="relative">
+          <svg class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="text-[10px] font-bold leading-none">Tâches</span>
+        <span class="w-1.5 h-1.5 bg-[#3B82F6] rounded-full mt-0.5"></span>
+      </a>
+
+      <!-- 4. Statistiques -->
+      <a href="#" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span class="text-[10px] font-medium leading-none">Statistiques</span>
+      </a>
+
+      <!-- 5. Profil -->
+      <a href="#" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-400 hover:text-slate-600 transition-colors">
+        <svg class="w-5 h-5 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span class="text-[10px] font-medium leading-none">Profil</span>
+      </a>
+
+    </nav>
+  </div>
+
+  <!-- Interactive script for tabs and habit check state -->
+  <script>
+    function switchTab(tabName) {
+      const tabs = ['projets', 'objectifs', 'habitudes', 'notes'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabName) {
+          btn.className = 'flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg bg-[#3B82F6] text-white shadow-xs transition-all text-center';
+        } else {
+          btn.className = 'flex-1 py-1.5 px-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all text-center';
+        }
+      });
+    }
+
+    function toggleHabit(containerId, checkId, badgeId) {
+      const container = document.getElementById(containerId);
+      const checkIcon = document.getElementById(checkId);
+      const badge = document.getElementById(badgeId);
+      const btn = checkIcon.parentElement;
+
+      const isCompleted = btn.classList.contains('bg-[#16A34A]');
+
+      if (isCompleted) {
+        // Uncheck
+        btn.className = 'w-7 h-7 rounded-lg border-2 border-slate-300 hover:border-blue-500 bg-slate-50 text-transparent hover:text-slate-400 flex items-center justify-center transition-all active:scale-90';
+        checkIcon.classList.add('opacity-0');
+        badge.className = 'text-[10px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md';
+        badge.textContent = 'À faire';
+      } else {
+        // Check
+        btn.className = 'w-7 h-7 rounded-lg bg-[#16A34A] text-white flex items-center justify-center transition-transform active:scale-90 shadow-2xs';
+        checkIcon.classList.remove('opacity-0');
+        badge.className = 'text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 rounded-md';
+        badge.textContent = 'Complété';
+      }
+    }
+  </script>
+</body>
+</html>

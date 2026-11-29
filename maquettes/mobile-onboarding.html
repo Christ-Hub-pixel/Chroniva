@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chroniva Mobile — Onboarding Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            primary: "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            foreground: "#1E293B",
+            muted: "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background font-sans text-foreground antialiased min-h-screen flex flex-col justify-between p-5">
+  <div class="space-y-5">
+    <div class="flex items-center justify-between text-xs"><span class="font-bold text-primary">Étape 2 / 4</span><a href="mobile-accueil.html" class="text-muted font-medium">Ignorer</a></div>
+    <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full w-1/2 bg-gradient-to-r from-primary to-accent-violet"></div></div>
+    <div><h1 class="text-2xl font-bold text-midnight">Quels sont vos objectifs ?</h1><p class="text-xs text-muted mt-1">Chroniva adaptera votre tableau de bord et vos rappels.</p></div>
+    <div class="space-y-2.5 text-sm">
+      <div class="p-4 rounded-2xl bg-light-blue-tint/60 border-2 border-primary flex items-center justify-between font-semibold text-midnight"><span>📅 Structurer mes journées</span><span class="material-symbols-outlined text-primary">check_circle</span></div>
+      <div class="p-4 rounded-2xl bg-light-blue-tint/60 border-2 border-primary flex items-center justify-between font-semibold text-midnight"><span>🚀 Avancer sur mes projets</span><span class="material-symbols-outlined text-primary">check_circle</span></div>
+      <div class="p-4 rounded-2xl bg-white border border-border flex items-center justify-between font-medium"><span>🔥 Garder mes habitudes</span><span class="material-symbols-outlined text-slate-300">radio_button_unchecked</span></div>
+      <div class="p-4 rounded-2xl bg-white border border-border flex items-center justify-between font-medium"><span>⏱️ Rester concentré (Focus)</span><span class="material-symbols-outlined text-slate-300">radio_button_unchecked</span></div>
+    </div>
+    <div class="bg-white rounded-2xl border border-border p-4 flex items-center justify-between">
+      <div><div class="text-xs font-bold text-midnight">Rappel résumé matinal</div><div class="text-[11px] text-muted">Chaque jour à 08:00 (UTC+0)</div></div>
+      <div class="w-11 h-6 rounded-full bg-primary p-0.5 flex justify-end"><div class="w-5 h-5 rounded-full bg-white"></div></div>
+    </div>
+  </div>
+  <a href="mobile-accueil.html" class="block w-full text-center py-3.5 rounded-2xl bg-primary text-white font-bold text-sm shadow-md">Continuer vers mon Dashboard →</a>
+</body></html>

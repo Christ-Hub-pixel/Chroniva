@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{midnight:"#0B1026","primary-blue":"#3B82F6","accent-violet":"#8B5CF6","light-blue-tint":"#E8F1FF",background:"#F8FAFC",surface:"#FFFFFF","foreground-text":"#1E293B","muted-text":"#64748B",border:"#E2E8F0",success:"#16A34A",warning:"#F59E0B",danger:"#DC2626"},fontFamily:{sans:["Inter","sans-serif"]}}}}</script></head><body class="bg-background font-sans text-foreground-text antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-midnight z-50 flex flex-col justify-between select-none shadow-[0_1px_8px_rgba(0,0,0,0.15)]"><div class="flex flex-col h-full overflow-hidden"><div class="h-16 flex items-center justify-between px-5 shrink-0"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary-blue via-sky-400 to-accent-violet flex items-center justify-center shadow-md shadow-primary-blue/20"><span class="material-symbols-outlined text-white text-[20px]">schedule</span></div><div class="flex flex-col"><span class="font-bold text-white text-base tracking-tight leading-tight">Chroniva</span><span class="text-[10px] text-slate-400 font-medium leading-none">Productivité</span></div></div><span class="px-1.5 py-0.5 text-[10px] font-semibold bg-accent-violet/20 text-accent-violet rounded border border-accent-violet/30">PRO</span></div><div class="flex-1 overflow-y-auto px-3 py-2 space-y-1"><nav class="space-y-1" data-active-classes="bg-primary-blue text-white font-medium shadow-sm"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="accueil" href="#"><span>Accueil</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="planning" href="#"><span>Planning</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="taches" href="#"><span>Tâches</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="projets" href="#"><span>Projets</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="objectifs" href="#"><span>Objectifs</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="habitudes-notes" href="#"><span>Habitudes &amp; Notes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="habitudes" href="#"><span>Habitudes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="notes" href="#"><span>Notes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="focus" href="#"><span>Focus</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="statistiques" href="#"><span>Statistiques</span></a><a class="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="assistant-ia" href="#"><span class="flex items-center gap-3">Assistant IA</span><span class="px-1.5 py-0.5 text-[9px] font-bold bg-accent-violet text-white rounded shadow-sm">PRO</span></a></nav></div><div class="p-3 mt-auto shrink-0 bg-black/20"><nav class="mb-3" data-active-classes="bg-primary-blue text-white font-medium"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors" data-path="parametres" href="#"><span>Paramètres</span></a></nav><div class="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"><div class="relative"><div class="w-8 h-8 rounded-full bg-primary-blue flex items-center justify-center ring-2 ring-white/10"><span class="material-symbols-outlined text-white text-[18px]">person</span></div><div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-success rounded-full ring-2 ring-midnight"></div></div><div class="flex flex-col min-w-0 flex-1"><span class="text-xs font-semibold text-white truncate">Alexandre R.</span><span class="text-[11px] text-slate-400 truncate">Chroniva Pro</span></div><span class="material-symbols-outlined text-slate-400 text-[18px]">unfold_more</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between gap-4"><div class="flex-1 max-w-lg"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-3 text-muted-text text-[20px]">search</span><input class="w-full h-9 pl-9 pr-14 bg-background text-foreground-text text-xs rounded-lg border-0 ring-1 ring-inset ring-border focus:ring-2 focus:ring-primary-blue outline-none transition-all placeholder:text-muted-text" placeholder="Rechercher ou lancer une commande... (Cmd+K)" type="text"/><kbd class="absolute right-2.5 px-1.5 py-0.5 text-[10px] font-medium text-muted-text bg-surface rounded border border-border">⌘K</kbd></div></div><div class="flex items-center gap-3 shrink-0"><button class="relative w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-foreground-text hover:bg-background transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 bg-primary-blue rounded-full ring-2 ring-surface"></span></button><button class="h-9 px-3.5 rounded-lg text-xs font-medium text-foreground-text bg-surface ring-1 ring-inset ring-border hover:bg-background transition-all flex items-center gap-1.5 shadow-sm" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Nouvelle tâche</span></button><button class="h-9 px-3.5 rounded-lg text-xs font-medium text-white bg-primary-blue hover:bg-blue-600 transition-all flex items-center gap-1.5 shadow-sm shadow-primary-blue/20" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Nouveau planning</span></button><div class="w-8 h-8 rounded-full bg-primary-blue flex items-center justify-center ml-1"><span class="material-symbols-outlined text-white text-[18px]">person</span></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="px-6 py-6 max-w-7xl mx-auto w-full flex flex-col gap-6">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-text uppercase">
+<span class="inline-block w-2 h-2 rounded-full bg-accent-violet"></span>
+<span>Espace de travail</span>
+<span class="text-slate-300">•</span>
+<span class="text-slate-500 font-medium">Routines &amp; Connaissance</span>
+</div>
+<h1 class="text-2xl md:text-3xl font-bold tracking-tight text-foreground-text">
+          Habitudes &amp; Notes
+        </h1>
+<p class="text-sm text-muted-text max-w-2xl">
+          Ancrez vos routines quotidiennes et capturez vos réflexions stratégiques sans friction.
+        </p>
+</div>
+<!-- Cloud Sync & Global Actions -->
+<div class="flex items-center gap-3 self-start md:self-auto">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface shadow-sm border border-border text-xs text-muted-text">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+</span>
+<span class="font-medium text-slate-700">Cloud synchronisé</span>
+<span class="text-[11px] text-muted-text">14:32</span>
+</div>
+<div class="flex items-center bg-surface p-1 rounded-lg border border-border shadow-sm">
+<button class="px-2.5 py-1 text-xs font-medium rounded-md bg-light-blue-tint text-primary-blue transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">view_column</span>
+<span>Vue partagée</span>
+</button>
+<button class="px-2.5 py-1 text-xs font-medium rounded-md text-muted-text hover:text-foreground-text transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">calendar_view_week</span>
+<span>Semaine 05</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main 2-Column Split Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN : MES HABITUDES (7 cols on large screens) -->
+<section class="lg:col-span-7 flex flex-col gap-4">
+<!-- Habit Section Header -->
+<div class="bg-surface rounded-2xl p-5 border border-border shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500/10 to-orange-500/10 text-amber-600 flex items-center justify-center ring-1 ring-amber-500/20">
+<span class="material-symbols-outlined text-[22px]">energy_savings_leaf</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold text-foreground-text">Mes habitudes</h2>
+<span class="px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200/60">5 actives</span>
+</div>
+<p class="text-xs text-muted-text">5 habitudes programmées pour aujourd'hui</p>
+</div>
+</div>
+<button class="h-9 px-3.5 rounded-lg text-xs font-semibold text-white bg-primary-blue hover:bg-blue-600 transition-all flex items-center gap-1.5 shadow-sm shadow-primary-blue/25 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Nouvelle habitude</span>
+</button>
+</div>
+<!-- Quick Habit Metrics (3 Cards) -->
+<div class="grid grid-cols-3 gap-3 pt-1">
+<!-- Metric 1: Streak -->
+<div class="p-3.5 rounded-xl bg-background border border-border/80 flex flex-col gap-1.5 relative overflow-hidden group hover:border-amber-200 transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-medium text-muted-text uppercase tracking-wider">Série actuelle</span>
+<span class="w-7 h-7 rounded-lg bg-orange-500/10 text-orange-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-foreground-text tracking-tight">12</span>
+<span class="text-xs font-semibold text-slate-500">jours</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70">
+                  Record en cours
+                </span>
+</div>
+</div>
+<!-- Metric 2: Completion Rate -->
+<div class="p-3.5 rounded-xl bg-background border border-border/80 flex flex-col gap-1.5 relative overflow-hidden group hover:border-emerald-200 transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-medium text-muted-text uppercase tracking-wider">Taux de réussite</span>
+<span class="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-foreground-text tracking-tight">86%</span>
+<span class="text-[11px] font-medium text-emerald-600 flex items-center">+4%</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-gradient-to-r from-emerald-500 to-primary-blue h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- Metric 3: Best Streak -->
+<div class="p-3.5 rounded-xl bg-background border border-border/80 flex flex-col gap-1.5 relative overflow-hidden group hover:border-blue-200 transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-medium text-muted-text uppercase tracking-wider">Meilleure série</span>
+<span class="w-7 h-7 rounded-lg bg-yellow-500/10 text-yellow-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-2xl font-bold text-foreground-text tracking-tight">21</span>
+<span class="text-xs font-semibold text-slate-500">jours</span>
+</div>
+<div class="flex items-center gap-1 mt-0.5 text-[11px] text-muted-text">
+<span>Déc. 2025</span>
+<span class="text-slate-300">•</span>
+<span>Prochaine cible: 30j</span>
+</div>
+</div>
+</div>
+<!-- Weekly Tracking Matrix Table -->
+<div class="overflow-hidden rounded-xl border border-border bg-surface mt-2">
+<!-- Table Header Days -->
+<div class="grid grid-cols-12 px-4 py-3 bg-slate-50/75 border-b border-border items-center text-xs font-semibold text-muted-text">
+<div class="col-span-5 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-slate-400">calendar_month</span>
+<span>Habitude &amp; Fréquence</span>
+</div>
+<div class="col-span-7 grid grid-cols-7 text-center gap-1">
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">LUN</span>
+<span class="text-xs text-foreground-text font-bold">26</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">MAR</span>
+<span class="text-xs text-foreground-text font-bold">27</span>
+</div>
+<!-- TODAY highlight -->
+<div class="flex flex-col items-center relative">
+<span class="text-[10px] text-primary-blue font-bold">MER</span>
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary-blue text-white text-[11px] font-bold shadow-xs">28</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">JEU</span>
+<span class="text-xs text-slate-600 font-medium">29</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">VEN</span>
+<span class="text-xs text-slate-600 font-medium">30</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">SAM</span>
+<span class="text-xs text-slate-600 font-medium">31</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] text-slate-400 font-medium">DIM</span>
+<span class="text-xs text-slate-600 font-medium">01</span>
+</div>
+</div>
+</div>
+<!-- Habit Rows List -->
+<div class="divide-y divide-border/60">
+<!-- Habit 1: Sport matinal -->
+<div class="grid grid-cols-12 px-4 py-3.5 items-center hover:bg-slate-50/50 transition-colors group">
+<div class="col-span-5 flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-lg bg-orange-100/70 text-orange-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">directions_run</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-foreground-text truncate group-hover:text-primary-blue transition-colors">Sport matinal 30m</span>
+<div class="flex items-center gap-1.5 text-[10px] text-muted-text">
+<span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">schedule</span> 07:30</span>
+<span>•</span>
+<span>Tous les jours</span>
+</div>
+</div>
+</div>
+<div class="col-span-7 grid grid-cols-7 gap-1 text-center items-center">
+<!-- Mon: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Tue: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Wed (Today): Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs ring-2 ring-primary-blue/30 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Thu: Planned -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Fri: Planned -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sat: Planned -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sun: Planned -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+</div>
+</div>
+<!-- Habit 2: Lecture 20m -->
+<div class="grid grid-cols-12 px-4 py-3.5 items-center hover:bg-slate-50/50 transition-colors group">
+<div class="col-span-5 flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-lg bg-indigo-100/70 text-indigo-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-foreground-text truncate group-hover:text-primary-blue transition-colors">Lecture 20m</span>
+<div class="flex items-center gap-1.5 text-[10px] text-muted-text">
+<span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">schedule</span> 21:00</span>
+<span>•</span>
+<span>Lun - Ven</span>
+</div>
+</div>
+</div>
+<div class="col-span-7 grid grid-cols-7 gap-1 text-center items-center">
+<!-- Mon: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Tue: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Wed (Today): Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs ring-2 ring-primary-blue/30 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Thu -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Fri -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sat: Off day (dash) -->
+<div class="flex justify-center">
+<span class="w-6 h-6 rounded-md bg-slate-100/60 flex items-center justify-center text-slate-300 text-xs">—</span>
+</div>
+<!-- Sun: Off day (dash) -->
+<div class="flex justify-center">
+<span class="w-6 h-6 rounded-md bg-slate-100/60 flex items-center justify-center text-slate-300 text-xs">—</span>
+</div>
+</div>
+</div>
+<!-- Habit 3: Méditation & Respiration -->
+<div class="grid grid-cols-12 px-4 py-3.5 items-center hover:bg-slate-50/50 transition-colors group">
+<div class="col-span-5 flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-lg bg-teal-100/70 text-teal-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">self_improvement</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-foreground-text truncate group-hover:text-primary-blue transition-colors">Méditation &amp; Respiration</span>
+<div class="flex items-center gap-1.5 text-[10px] text-muted-text">
+<span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">schedule</span> 08:15</span>
+<span>•</span>
+<span>Tous les jours</span>
+</div>
+</div>
+</div>
+<div class="col-span-7 grid grid-cols-7 gap-1 text-center items-center">
+<!-- Mon: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Tue: Missed (soft close) -->
+<div class="flex justify-center">
+<div class="w-6 h-6 rounded-md bg-slate-100 text-slate-400 flex items-center justify-center transition-colors" title="Non validé">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</div>
+</div>
+<!-- Wed (Today): Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs ring-2 ring-primary-blue/30 transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Thu -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Fri -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sat -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sun -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+</div>
+</div>
+<!-- Habit 4: Planification du soir -->
+<div class="grid grid-cols-12 px-4 py-3.5 items-center hover:bg-slate-50/50 transition-colors group">
+<div class="col-span-5 flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-lg bg-violet-100/70 text-violet-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">bedtime</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-foreground-text truncate group-hover:text-primary-blue transition-colors">Planification du soir</span>
+<div class="flex items-center gap-1.5 text-[10px] text-muted-text">
+<span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">schedule</span> 18:30</span>
+<span>•</span>
+<span>Lun - Ven</span>
+</div>
+</div>
+</div>
+<div class="col-span-7 grid grid-cols-7 gap-1 text-center items-center">
+<!-- Mon: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Tue: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Wed (Today): In waiting (dotted/dashed) -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border-2 border-dashed border-primary-blue/60 bg-primary-blue/5 hover:bg-primary-blue/15 text-primary-blue flex items-center justify-center transition-all hover:scale-105" title="À compléter à 18:30">
+<span class="w-2 h-2 rounded-full bg-primary-blue animate-pulse"></span>
+</button>
+</div>
+<!-- Thu -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Fri -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sat: Off day -->
+<div class="flex justify-center">
+<span class="w-6 h-6 rounded-md bg-slate-100/60 flex items-center justify-center text-slate-300 text-xs">—</span>
+</div>
+<!-- Sun: Off day -->
+<div class="flex justify-center">
+<span class="w-6 h-6 rounded-md bg-slate-100/60 flex items-center justify-center text-slate-300 text-xs">—</span>
+</div>
+</div>
+</div>
+<!-- Habit 5: Hydratation 2L -->
+<div class="grid grid-cols-12 px-4 py-3.5 items-center hover:bg-slate-50/50 transition-colors group">
+<div class="col-span-5 flex items-center gap-3 pr-2">
+<div class="w-8 h-8 rounded-lg bg-sky-100/70 text-sky-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-semibold text-foreground-text truncate group-hover:text-primary-blue transition-colors">Hydratation 2L</span>
+<div class="flex items-center gap-1.5 text-[10px] text-muted-text">
+<span class="flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">schedule</span> Journée</span>
+<span>•</span>
+<span>Tous les jours</span>
+</div>
+</div>
+</div>
+<div class="col-span-7 grid grid-cols-7 gap-1 text-center items-center">
+<!-- Mon: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Tue: Checked -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-success text-white flex items-center justify-center shadow-xs transition-transform hover:scale-110">
+<span class="material-symbols-outlined text-[15px] font-bold">check</span>
+</button>
+</div>
+<!-- Wed (Today): 1.5L partial progress ring/badge -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md bg-sky-500 text-white flex items-center justify-center shadow-xs ring-2 ring-primary-blue/30 transition-transform hover:scale-110 text-[10px] font-bold" title="1.5L / 2L validés">
+<span>75%</span>
+</button>
+</div>
+<!-- Thu -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Fri -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sat -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+<!-- Sun -->
+<div class="flex justify-center">
+<button class="w-6 h-6 rounded-md border border-slate-200 bg-white hover:bg-slate-100 flex items-center justify-center text-slate-300 hover:text-slate-500 transition-colors"></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Footer Status Summary -->
+<div class="px-4 py-3 bg-slate-50/70 border-t border-border flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 text-muted-text">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+<span class="font-medium text-slate-700">24 / 28 complétées cette semaine</span>
+<span class="text-slate-300">•</span>
+<span class="text-emerald-600 font-semibold">Excellent rythme</span>
+</div>
+<button class="text-primary-blue hover:text-blue-700 font-medium text-xs flex items-center gap-1 transition-colors">
+<span>Historique complet</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- AI Routine Insight Card (Linear / Notion Style) -->
+<div class="bg-gradient-to-r from-midnight to-slate-900 rounded-2xl p-4 text-white shadow-md flex items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-xl bg-accent-violet/20 border border-accent-violet/30 flex items-center justify-center text-accent-violet shrink-0">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-white tracking-wide">Conseil Chroniva Intelligence</p>
+<p class="text-[12px] text-slate-300">Votre constance matinale sur le sport dope votre concentration de 28% avant 12h.</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium border border-white/10 transition-colors shrink-0">
+            Explorer
+          </button>
+</div>
+</section>
+<!-- RIGHT COLUMN : MES NOTES (5 cols on large screens) -->
+<section class="lg:col-span-5 flex flex-col gap-4">
+<!-- Notes Section Card Container -->
+<div class="bg-surface rounded-2xl p-5 border border-border shadow-sm flex flex-col gap-4">
+<!-- Notes Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-blue/10 to-accent-violet/10 text-primary-blue flex items-center justify-center ring-1 ring-primary-blue/20">
+<span class="material-symbols-outlined text-[22px]">description</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-base font-bold text-foreground-text">Mes notes</h2>
+<span class="px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-700 rounded-full border border-slate-200">14 notes</span>
+</div>
+<p class="text-xs text-muted-text">Idées, synthèses et décisions clés</p>
+</div>
+</div>
+<button class="h-9 px-3 rounded-lg text-xs font-semibold text-foreground-text bg-surface ring-1 ring-inset ring-border hover:bg-slate-50 transition-all flex items-center gap-1.5 shadow-xs active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary-blue">edit_note</span>
+<span>+ Nouvelle note</span>
+</button>
+</div>
+<!-- Search & Filter Controls -->
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-muted-text text-[18px]">search</span>
+<input class="w-full h-8 pl-8 pr-12 bg-background text-foreground-text text-xs rounded-lg border-0 ring-1 ring-inset ring-border focus:ring-2 focus:ring-primary-blue outline-none transition-all placeholder:text-muted-text" placeholder="Rechercher dans les notes ou tags..." type="text"/>
+<kbd class="absolute right-2 px-1.5 py-0.5 text-[9px] font-semibold text-muted-text bg-surface rounded border border-border">⌘F</kbd>
+</div>
+<!-- Tab Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+<button class="px-2.5 py-1 rounded-md text-xs font-medium bg-foreground-text text-white transition-colors">
+                Toutes
+              </button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-muted-text hover:text-foreground-text hover:bg-slate-100 transition-colors flex items-center gap-1">
+<span>Épinglées</span>
+<span class="px-1 text-[10px] rounded bg-slate-200/70 text-slate-700 font-semibold">3</span>
+</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-muted-text hover:text-foreground-text hover:bg-slate-100 transition-colors flex items-center gap-1">
+<span>Projets</span>
+<span class="px-1 text-[10px] rounded bg-slate-200/70 text-slate-700 font-semibold">8</span>
+</button>
+<button class="px-2.5 py-1 rounded-md text-xs font-medium text-muted-text hover:text-foreground-text hover:bg-slate-100 transition-colors">
+                Archives
+              </button>
+</div>
+</div>
+<!-- Notes Stream / Cards Vertical Feed -->
+<div class="flex flex-col gap-3">
+<!-- Note 1 (Pinned) -->
+<article class="p-3.5 rounded-xl bg-background border border-border/80 hover:border-primary-blue/40 hover:shadow-sm transition-all flex flex-col gap-2 relative group cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-100/70 text-primary-blue border border-blue-200/50">
+                  #Refonte Web
+                </span>
+<div class="flex items-center gap-1 text-amber-500" title="Note épinglée">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">keep</span>
+</div>
+</div>
+<div>
+<h3 class="text-xs font-bold text-foreground-text group-hover:text-primary-blue transition-colors line-clamp-1">
+                  Architecture IA — Ordonnancement prédictif v2
+                </h3>
+<p class="text-[12px] text-muted-text leading-relaxed mt-1 line-clamp-2">
+                  Découper les blocs de Deep Work selon les pics de cortisol et le rythme circadien de l'utilisateur. Prévoir un buffer de 15 minutes entre chaque session Pomodoro...
+                </p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-border/50 text-[10px] text-muted-text">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+<span>Modifié il y a 2h</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">checklist</span>
+<span>4 sous-points</span>
+</div>
+</div>
+</article>
+<!-- Note 2 (Pinned) -->
+<article class="p-3.5 rounded-xl bg-background border border-border/80 hover:border-accent-violet/40 hover:shadow-sm transition-all flex flex-col gap-2 relative group cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-100/70 text-accent-violet border border-violet-200/50">
+                  #Idées Produit
+                </span>
+<div class="flex items-center gap-1 text-amber-500" title="Note épinglée">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">keep</span>
+</div>
+</div>
+<div>
+<h3 class="text-xs font-bold text-foreground-text group-hover:text-accent-violet transition-colors line-clamp-1">
+                  Idées fonctionnalités Q2 — Gamification douce
+                </h3>
+<p class="text-[12px] text-muted-text leading-relaxed mt-1 line-clamp-2">
+                  Ajouter des badges de consistance non culpabilisants pour les habitudes. Récompenser les séries de 7, 14 et 30 jours sans pénalité agressive en cas de saut occasionnel...
+                </p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-border/50 text-[10px] text-muted-text">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[12px]">update</span>
+<span>Modifié hier</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">group</span>
+<span>3 contributeurs</span>
+</div>
+</div>
+</article>
+<!-- Note 3 -->
+<article class="p-3.5 rounded-xl bg-background border border-border/80 hover:border-slate-300 hover:shadow-sm transition-all flex flex-col gap-2 relative group cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-100/70 text-emerald-700 border border-emerald-200/50">
+                  #Réunion Client
+                </span>
+<span class="material-symbols-outlined text-[16px] text-slate-300 group-hover:text-slate-500 transition-colors">more_horiz</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-foreground-text group-hover:text-primary-blue transition-colors line-clamp-1">
+                  Compte-rendu Sync Produit &amp; Partenaires Pulse
+                </h3>
+<p class="text-[12px] text-muted-text leading-relaxed mt-1 line-clamp-2">
+                  Validation du MVP pour fin février. Besoin d'un export PDF des bilans de productivité hebdomadaires et intégration calendrier Google Agenda bidirectionnelle...
+                </p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-border/50 text-[10px] text-muted-text">
+<div class="flex items-center gap-1.5">
+<span>26 janv. 2026</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">read_more</span>
+<span>12 min de lecture</span>
+</div>
+</div>
+</article>
+<!-- Note 4 -->
+<article class="p-3.5 rounded-xl bg-background border border-border/80 hover:border-slate-300 hover:shadow-sm transition-all flex flex-col gap-2 relative group cursor-pointer">
+<div class="flex items-start justify-between gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-100/70 text-amber-700 border border-amber-200/50">
+                  #Développement
+                </span>
+<span class="material-symbols-outlined text-[16px] text-slate-300 group-hover:text-slate-500 transition-colors">more_horiz</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-foreground-text group-hover:text-primary-blue transition-colors line-clamp-1">
+                  Notes de lecture : Deep Work (Cal Newport)
+                </h3>
+<p class="text-[12px] text-muted-text leading-relaxed mt-1 line-clamp-2">
+                  Règle n°1 : Travailler en profondeur. Éliminer les distractions numériques résiduelles, programmer chaque minute de la journée de travail pour canaliser l'énergie mentale...
+                </p>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-border/50 text-[10px] text-muted-text">
+<div class="flex items-center gap-1.5">
+<span>24 janv. 2026</span>
+</div>
+<div class="flex items-center gap-1 text-rose-500">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-muted-text">2 favoris</span>
+</div>
+</div>
+</article>
+</div>
+<!-- Bottom View All Button -->
+<button class="w-full py-2.5 rounded-lg border border-dashed border-border hover:border-primary-blue/50 text-xs font-medium text-muted-text hover:text-primary-blue transition-all flex items-center justify-center gap-1.5 group">
+<span class="material-symbols-outlined text-[16px] group-hover:translate-y-[-1px] transition-transform">folder_open</span>
+<span>Accéder à toutes les notes (14)</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction: Toggle habit check states dynamically on click
+  document.addEventListener('DOMContentLoaded', () => {
+    const habitButtons = document.querySelectorAll('button:has(.material-symbols-outlined)');
+    habitButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon && (icon.textContent === 'check' || btn.classList.contains('border-slate-200'))) {
+          // Subtle pulse animation
+          btn.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            btn.style.transform = '';
+          }, 150);
+        }
+      });
+    });
+  });
+</script></main></div></body></html>
