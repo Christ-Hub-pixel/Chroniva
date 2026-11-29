@@ -1,111 +1,187 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chroniva — Tarifs Freemium</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
   <link rel="stylesheet" href="assets/chroniva-motion.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { midnight: "#0B1026", "primary-blue": "#3B82F6", "accent-violet": "#8B5CF6", "light-blue-tint": "#E8F1FF", background: "#F8FAFC", border: "#E2E8F0", "muted-text": "#64748B", success: "#16A34A" }, fontFamily: { sans: ["Inter", "sans-serif"] } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
   </script>
 </head>
-<body class="bg-background font-sans text-slate-900 antialiased">
+<body class="bg-background font-sans text-foreground-text antialiased">
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
-      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl" /><span class="font-extrabold text-lg text-midnight">Chroniva</span></a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
-        <a href="index.html" class="hover:text-midnight">Accueil</a>
-        <a href="fonctionnalites.html" class="hover:text-midnight">Fonctionnalités</a>
-        <a href="assistant-ia.html" class="hover:text-midnight">Assistant IA</a>
-        <a href="tarifs.html" class="text-primary-blue font-semibold">Tarifs</a>
-        <a href="contact.html" class="hover:text-midnight">À propos & Contact</a>
-      </nav>
-      <a href="connexion.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue px-4 py-2.5 rounded-xl">Démarrer</a>
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl shadow-sm" />
+        <span class="font-extrabold text-lg tracking-tight text-midnight">Chroniva</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text"><a href="index.html" class="hover:text-midnight transition">Accueil</a><a href="fonctionnalites.html" class="hover:text-midnight transition">Fonctionnalités</a><a href="assistant-ia.html" class="hover:text-midnight transition">Assistant IA</a><a href="tarifs.html" class="text-primary-blue font-semibold">Tarifs</a><a href="contact.html" class="hover:text-midnight transition">À propos & Contact</a></nav>
+      <div class="flex items-center gap-3">
+        <a href="connexion.html" class="text-sm font-semibold text-muted-text hover:text-midnight px-3 py-2">Connexion</a>
+        <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm">Ouvrir l'app</a>
+      </div>
     </div>
   </header>
 
-  <section class="max-w-7xl mx-auto px-6 py-16 space-y-12">
-    <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
-      <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">TARIFICATION FLEXIBLE</span>
-      <h1 class="text-4xl font-extrabold text-midnight">Des formules adaptées à votre rythme</h1>
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <div class="inline-flex bg-white p-1 rounded-xl border border-border text-xs font-semibold">
-          <button id="bMon" onclick="setBill('m')" class="px-4 py-2 rounded-lg bg-primary-blue text-white">Mensuel</button>
-          <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-muted-text">Annuel <span class="text-success font-bold">-20%</span></button>
-        </div>
-        <select id="curSelect" onchange="updatePrices()" class="h-10 px-3 rounded-xl border border-border bg-white text-xs font-semibold">
-          <option value="XOF">FCFA (XOF)</option>
-          <option value="EUR">Euro (EUR)</option>
-          <option value="USD">Dollar (USD)</option>
-        </select>
+  <main>
+<section class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
+  <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
+  <div class="max-w-4xl mx-auto text-center relative z-10 space-y-4">
+    <span class="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold">TARIFICATION TRANSPARENTE</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold">Des formules simples, pensées pour durer.</h1>
+    <p class="text-slate-300">Commencez gratuitement sur Web et Mobile. Changez de formule ou annulez à tout moment sans jamais perdre vos données.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+      <div class="inline-flex bg-white/10 p-1 rounded-xl border border-white/15 text-xs font-semibold">
+        <button id="bMon" onclick="setBill('m')" class="px-4 py-2 rounded-lg bg-primary-blue text-white">Mensuel</button>
+        <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
       </div>
+      <select id="curSelect" onchange="updatePrices()" class="h-10 px-3 rounded-xl border border-white/15 bg-midnight text-white text-xs font-semibold">
+        <option value="XOF">FCFA (XOF)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="USD">Dollar (USD)</option>
+      </select>
     </div>
+  </div>
+</section>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="reveal spotlight-card bg-white rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6">
-        <div class="space-y-4">
-          <div class="font-bold text-lg text-midnight">Free</div>
-          <div id="pFree" class="text-4xl font-extrabold text-midnight">0 FCFA</div>
-          <ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul>
-        </div>
-        <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl border border-border font-bold text-sm hover:bg-slate-50">Commencer gratuitement</a>
-      </div>
-      <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative" data-delay="90">
-        <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span>
-        <div class="space-y-4">
-          <div class="font-bold text-lg text-midnight">Plus</div>
-          <div id="pPlus" class="text-4xl font-extrabold text-midnight">2 000 FCFA</div>
-          <ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul>
-        </div>
-        <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Choisir Plus</a>
-      </div>
-      <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
-        <div class="space-y-4">
-          <div class="flex justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2 py-0.5 rounded bg-accent-violet text-xs font-bold">IA INCLUSE</span></div>
-          <div id="pPro" class="text-4xl font-extrabold">4 000 FCFA</div>
-          <ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul>
-        </div>
-        <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">Passer à Pro</a>
-      </div>
+<section class="max-w-7xl mx-auto px-6 py-20 space-y-16">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="reveal spotlight-card bg-white rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6">
+      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Free</div><div id="pFree" class="text-4xl font-extrabold text-midnight">0 FCFA</div><p class="text-xs text-muted-text">Pour organiser vos journées gratuitement.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul></div>
+      <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl border border-border font-bold text-sm hover:bg-slate-50">Commencer gratuitement</a>
     </div>
+    <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative" data-delay="90">
+      <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span>
+      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Plus</div><div id="pPlus" class="text-4xl font-extrabold text-midnight">2 000 FCFA</div><p class="text-xs text-muted-text">Pour projets illimités, habitudes & Focus.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul></div>
+      <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Choisir Plus</a>
+    </div>
+    <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
+      <div class="space-y-4"><div class="flex justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2 py-0.5 rounded bg-accent-violet text-xs font-bold">IA INCLUSE</span></div><div id="pPro" class="text-4xl font-extrabold">4 000 FCFA</div><p class="text-xs text-slate-300">Toute la puissance de Chroniva + IA.</p><ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul></div>
+      <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">Passer à Pro</a>
+    </div>
+  </div>
 
-    <div class="reveal bg-white rounded-2xl border border-border overflow-hidden">
-      <table class="w-full text-sm text-left">
-        <thead class="bg-slate-50 border-b border-border text-xs uppercase text-muted-text"><tr><th class="p-4">Fonctionnalité</th><th class="p-4">Free</th><th class="p-4 text-primary-blue">Plus</th><th class="p-4 text-accent-violet">Pro</th></tr></thead>
-        <tbody class="divide-y divide-border text-xs sm:text-sm">
-          <tr><td class="p-4 font-semibold">Tâches, Planning & Synchro Web/Mobile</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td></tr>
-          <tr><td class="p-4 font-semibold">Projets actifs</td><td class="p-4">3 max</td><td class="p-4 font-bold">Illimité</td><td class="p-4 font-bold">Illimité</td></tr>
-          <tr><td class="p-4 font-semibold">Habitudes, Objectifs, Notes & Focus complet</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-success font-bold">Inclus</td><td class="p-4 text-success font-bold">Inclus</td></tr>
-          <tr><td class="p-4 font-semibold">Assistant IA (planning, surcharge, priorisation)</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-accent-violet font-bold">Inclus</td></tr>
-        </tbody>
-      </table>
+  <div class="reveal bg-white rounded-2xl border border-border overflow-hidden">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 border-b border-border text-xs uppercase text-muted-text"><tr><th class="p-4">Fonctionnalité</th><th class="p-4">Free</th><th class="p-4 text-primary-blue">Plus</th><th class="p-4 text-accent-violet">Pro</th></tr></thead>
+      <tbody class="divide-y divide-border text-xs sm:text-sm">
+        <tr><td class="p-4 font-semibold">Tâches, Planning & Synchro Web/Mobile</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td></tr>
+        <tr><td class="p-4 font-semibold">Projets actifs</td><td class="p-4">3 max</td><td class="p-4 font-bold">Illimité</td><td class="p-4 font-bold">Illimité</td></tr>
+        <tr><td class="p-4 font-semibold">Habitudes, Objectifs, Notes & Focus complet</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-success font-bold">Inclus</td><td class="p-4 text-success font-bold">Inclus</td></tr>
+        <tr><td class="p-4 font-semibold">Assistant IA (planning, surcharge, priorisation)</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-muted-text">—</td><td class="p-4 text-accent-violet font-bold">Inclus</td></tr>
+        <tr><td class="p-4 font-semibold">Export RGPD & conservation des données après résiliation</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td><td class="p-4">Inclus</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+    <div class="bg-white p-6 rounded-2xl border border-border space-y-2"><div class="font-bold text-midnight">Paiements Web & Locaux</div><p class="text-xs text-muted-text">Cartes bancaires et solutions Mobile Money selon pays, activés uniquement après confirmation fiable côté serveur.</p></div>
+    <div class="bg-white p-6 rounded-2xl border border-border space-y-2"><div class="font-bold text-midnight">Achats Mobiles (Stores)</div><p class="text-xs text-muted-text">Google Play Billing sur Android et Apple In-App Purchase sur iOS avec restauration d'achats intégrée.</p></div>
+    <div class="bg-white p-6 rounded-2xl border border-border space-y-2"><div class="font-bold text-midnight">Zéro perte de données</div><p class="text-xs text-muted-text">En cas d'annulation, votre compte repasse en Free sans jamais supprimer vos tâches, notes ou historiques.</p></div>
+  </div>
+</section>
+</main>
+
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="reveal bg-midnight text-white rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="chroniva-orb absolute -top-20 right-10 w-72 h-72 bg-primary-blue/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="chroniva-orb absolute -bottom-20 left-10 w-72 h-72 bg-accent-violet/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative z-10 space-y-3 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">CHRONIVA · WEB, ANDROID & IOS</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">Planifiez. Organisez. Avancez dès aujourd'hui.</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Démarrez gratuitement avec l'offre Free, sans carte bancaire, et synchronisez instantanément tous vos appareils.</p>
+      </div>
+      <div class="relative z-10 flex flex-wrap gap-3 shrink-0">
+        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm">Créer un compte gratuit</a>
+        <a href="app.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm">Ouvrir l'espace web</a>
+      </div>
     </div>
   </section>
 
-  <script>
-    let bill = 'm';
-    const RATES = {
-      XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '1 600 FCFA', '3 200 FCFA'] },
-      EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '2,80 €', '5,50 €'] },
-      USD: { m: ['$0', '$3.90', '$7.50'], y: ['$0', '$3.10', '$6.00'] }
-    };
-    function setBill(b) {
-      bill = b;
-      document.getElementById('bMon').className = b==='m' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-muted-text';
-      document.getElementById('bYr').className = b==='y' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-muted-text';
-      updatePrices();
-    }
-    function updatePrices() {
-      const c = document.getElementById('curSelect').value;
-      const [f, pl, pr] = RATES[c][bill];
-      document.getElementById('pFree').textContent = f;
-      document.getElementById('pPlus').textContent = pl;
-      document.getElementById('pPro').textContent = pr;
-    }
-  </script>
+  <footer class="bg-midnight text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" /><span class="font-extrabold text-white text-lg">Chroniva</span></div>
+        <p class="text-sm text-slate-400 leading-relaxed">Solution SaaS de gestion personnelle du temps et de productivité. Un espace unique pour tâches, plannings, projets, habitudes, notes, Focus et IA.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Produit</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="index.html" class="hover:text-white">Accueil</a></li>
+          <li><a href="fonctionnalites.html" class="hover:text-white">Explorateur de fonctionnalités</a></li>
+          <li><a href="assistant-ia.html" class="hover:text-white">Assistant IA Pro</a></li>
+          <li><a href="tarifs.html" class="hover:text-white">Tarifs Freemium</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Application</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="app.html" class="hover:text-white">Espace connecté Web</a></li>
+          <li><a href="connexion.html" class="hover:text-white">Connexion / Inscription</a></li>
+          <li><a href="admin.html" class="hover:text-white">Administration interne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Confiance & Légal</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="contact.html" class="hover:text-white">À propos & Vision</a></li>
+          <li><a href="contact.html#faq" class="hover:text-white">Questions fréquentes</a></li>
+          <li><a href="contact.html#legal" class="hover:text-white">Confidentialité, CGU & RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-6 text-center text-xs text-slate-500">© 2026 Chroniva — Planifiez. Organisez. Avancez.</div>
+  </footer>
+  
+<script>
+  let bill = 'm';
+  const RATES = {
+    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '1 600 FCFA', '3 200 FCFA'] },
+    EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '2,80 €', '5,50 €'] },
+    USD: { m: ['$0', '$3.90', '$7.50'], y: ['$0', '$3.10', '$6.00'] }
+  };
+  function setBill(b) {
+    bill = b;
+    document.getElementById('bMon').className = b==='m' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
+    document.getElementById('bYr').className = b==='y' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
+    updatePrices();
+  }
+  function updatePrices() {
+    const c = document.getElementById('curSelect').value;
+    const [f, pl, pr] = RATES[c][bill];
+    document.getElementById('pFree').textContent = f;
+    document.getElementById('pPlus').textContent = pl;
+    document.getElementById('pPro').textContent = pr;
+  }
+</script>
+
   <script src="assets/chroniva-motion.js"></script>
 </body>
 </html>

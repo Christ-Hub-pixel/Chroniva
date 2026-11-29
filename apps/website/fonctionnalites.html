@@ -1,80 +1,167 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chroniva — Explorateur de fonctionnalités</title>
+  <title>Chroniva — Fonctionnalités</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
   <link rel="stylesheet" href="assets/chroniva-motion.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { midnight: "#0B1026", "primary-blue": "#3B82F6", "accent-violet": "#8B5CF6", "light-blue-tint": "#E8F1FF", background: "#F8FAFC", border: "#E2E8F0", "muted-text": "#64748B", success: "#16A34A", warning: "#F59E0B" }, fontFamily: { sans: ["Inter", "sans-serif"] } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
   </script>
 </head>
-<body class="bg-background font-sans text-slate-900 antialiased">
+<body class="bg-background font-sans text-foreground-text antialiased">
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
-      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl" /><span class="font-extrabold text-lg text-midnight">Chroniva</span></a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
-        <a href="index.html" class="hover:text-midnight">Accueil</a>
-        <a href="fonctionnalites.html" class="text-primary-blue font-semibold">Fonctionnalités</a>
-        <a href="assistant-ia.html" class="hover:text-midnight">Assistant IA</a>
-        <a href="tarifs.html" class="hover:text-midnight">Tarifs</a>
-        <a href="contact.html" class="hover:text-midnight">À propos & Contact</a>
-      </nav>
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl shadow-sm" />
+        <span class="font-extrabold text-lg tracking-tight text-midnight">Chroniva</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text"><a href="index.html" class="hover:text-midnight transition">Accueil</a><a href="fonctionnalites.html" class="text-primary-blue font-semibold">Fonctionnalités</a><a href="assistant-ia.html" class="hover:text-midnight transition">Assistant IA</a><a href="tarifs.html" class="hover:text-midnight transition">Tarifs</a><a href="contact.html" class="hover:text-midnight transition">À propos & Contact</a></nav>
       <div class="flex items-center gap-3">
         <a href="connexion.html" class="text-sm font-semibold text-muted-text hover:text-midnight px-3 py-2">Connexion</a>
-        <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue px-4 py-2.5 rounded-xl">Ouvrir l'app</a>
+        <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm">Ouvrir l'app</a>
       </div>
     </div>
   </header>
 
-  <section class="max-w-7xl mx-auto px-6 py-16 space-y-12">
-    <div class="max-w-3xl space-y-3 reveal">
-      <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">EXPLORATEUR INTERACTIF</span>
-      <h1 class="text-4xl md:text-5xl font-extrabold text-midnight">Six modules pensés pour travailler ensemble.</h1>
-      <p class="text-muted-text">Sélectionnez un module à gauche pour inspecter son fonctionnement et son aperçu en direct.</p>
-    </div>
+  <main>
+<section class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
+  <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
+  <div class="max-w-5xl mx-auto text-center relative z-10 space-y-4">
+    <span class="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold">FONCTIONNALITÉS COMPLÈTES</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold">Six modules pensés pour travailler ensemble.</h1>
+    <p class="text-slate-300 max-w-2xl mx-auto">Chaque action dans un module met automatiquement à jour le reste de votre espace : tâches, projets, habitudes, Focus et statistiques.</p>
+  </div>
+</section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div id="modTabs" class="lg:col-span-4 space-y-2.5"></div>
-      <div id="modStage" class="lg:col-span-8 bg-white rounded-3xl border border-border shadow-xl p-8 space-y-6 transition-all"></div>
+<section class="max-w-7xl mx-auto px-6 py-20 space-y-10">
+  <div class="reveal"><h2 class="text-2xl md:text-3xl font-extrabold text-midnight">Explorateur interactif des modules</h2><p class="text-sm text-muted-text mt-1">Cliquez sur un module pour voir ses règles métier et son aperçu.</p></div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div id="modTabs" class="lg:col-span-4 space-y-2.5"></div>
+    <div id="modStage" class="lg:col-span-8 bg-white rounded-3xl border border-border shadow-xl p-8 space-y-6"></div>
+  </div>
+</section>
+
+<section class="bg-white border-y border-border py-20 px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal space-y-4">
+      <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">SYNCHRONISATION & MODE HORS-LIGNE</span>
+      <h2 class="text-3xl font-extrabold text-midnight">Travaillez partout, même sans réseau</h2>
+      <p class="text-sm text-muted-text leading-relaxed">L'application mobile Flutter conserve une copie locale sécurisée (SQLite/Drift). Vos ajouts et modifications sont placés en file d'opérations hors-ligne puis synchronisés automatiquement au retour de la connexion, avec versionning (`sync_version`) et suppression logique (`deleted_at`) pour éviter tout écrasement silencieux.</p>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Copie locale des données essentielles sur Android & iOS</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Détection et résolution explicite des conflits multi-appareils</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Rappels locaux fiables respectant votre fuseau horaire</li>
+      </ul>
+    </div>
+    <div class="reveal bg-midnight text-white rounded-3xl p-8 space-y-4" data-delay="100">
+      <div class="text-xs font-bold text-sky-300 uppercase">Règles métier garanties côté serveur</div>
+      <div class="space-y-3 text-xs text-slate-300">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Intégrité du planning :</strong> la fin d'un événement est toujours strictement postérieure au début.</div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Progression automatique :</strong> les tâches terminées alimentent directement projets et statistiques.</div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Isolation stricte (RLS) :</strong> chaque compte n'accède qu'à ses propres lignes PostgreSQL.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="reveal bg-midnight text-white rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="chroniva-orb absolute -top-20 right-10 w-72 h-72 bg-primary-blue/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="chroniva-orb absolute -bottom-20 left-10 w-72 h-72 bg-accent-violet/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative z-10 space-y-3 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">CHRONIVA · WEB, ANDROID & IOS</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">Planifiez. Organisez. Avancez dès aujourd'hui.</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Démarrez gratuitement avec l'offre Free, sans carte bancaire, et synchronisez instantanément tous vos appareils.</p>
+      </div>
+      <div class="relative z-10 flex flex-wrap gap-3 shrink-0">
+        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm">Créer un compte gratuit</a>
+        <a href="app.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm">Ouvrir l'espace web</a>
+      </div>
     </div>
   </section>
 
-  <script>
-    const MODULES = [
-      { id: 'taches', icon: 'check_circle', title: 'Tâches & Sous-tâches', tag: 'Free', desc: 'Priorités (basse à urgente), échéances, sous-tâches cochables, durée estimée et liaison directe au projet.', bullets: ['États : à faire, en cours, terminée, en retard, archivée', 'Répétitions et rappels configurables', 'Lancement d’une session Focus en 1 clic'], preview: '<div class="space-y-2.5"><div class="p-3.5 rounded-xl border border-primary-blue/40 bg-light-blue-tint/40 flex justify-between"><span class="font-semibold text-sm">Finaliser architecture API</span><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Haute</span></div><div class="p-3.5 rounded-xl border border-border flex justify-between"><span class="font-semibold text-sm">Revue maquettes mobile</span><span class="px-2 py-0.5 rounded bg-light-blue-tint text-primary-blue text-xs font-bold">Normale</span></div></div>' },
-      { id: 'planning', icon: 'calendar_month', title: 'Planning intelligent', tag: 'Free', desc: 'Vues Jour, Semaine et Mois avec détection automatique des chevauchements et gestion des fuseaux horaires.', bullets: ['Validation stricte fin > début', 'Alerte immédiate en cas de conflit horaire', 'Gestion des récurrences et changements d’heure'], preview: '<div class="space-y-2.5"><div class="p-3 rounded-xl bg-violet-50 border-l-4 border-accent-violet text-xs"><strong>10:00 – 12:00</strong> · Bloc Focus protégé</div><div class="p-3 rounded-xl bg-amber-50 border-l-4 border-warning text-xs"><strong>14:30</strong> · Conflit détecté avec proposition de décalage</div></div>' },
-      { id: 'projets', icon: 'folder_special', title: 'Projets & Objectifs', tag: 'Free / Plus', desc: 'Regroupez vos tâches par projet : la progression se recalcule automatiquement dès qu’une tâche est terminée.', bullets: ['Jusqu’à 3 projets actifs en Free, illimité en Plus/Pro', 'Objectifs personnels & professionnels (OKRs)', 'Historique d’avancement et échéances'], preview: '<div class="space-y-3"><div><div class="flex justify-between text-xs font-bold mb-1"><span>Lancement MVP Chroniva</span><span class="text-primary-blue">75%</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-3/4 rounded-full bg-gradient-to-r from-primary-blue to-accent-violet"></div></div></div></div>' },
-      { id: 'habitudes', icon: 'local_fire_department', title: 'Habitudes & Séries', tag: 'Plus', desc: 'Ancrez vos routines quotidiennes avec jours actifs, rappels ciblés, journal automatique et séries motivantes.', bullets: ['Validation quotidienne en un tap', 'Historique et taux de régularité', 'Statistiques liées à votre productivité'], preview: '<div class="grid grid-cols-2 gap-3 text-xs font-semibold"><div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-success">Sport matinal · Validé</div><div class="p-3.5 rounded-xl border border-border">Lecture 20 min · 21:00</div></div>' },
-      { id: 'focus', icon: 'hourglass_top', title: 'Mode Focus & Statistiques', tag: 'Plus', desc: 'Minuteur Pomodoro relié à vos tâches. Chaque session terminée enrichit automatiquement vos graphiques.', bullets: ['Démarrer, pause, reprise, fin', 'Temps investi par projet et par période', 'Export des statistiques'], preview: '<div class="bg-midnight text-white rounded-2xl p-6 text-center"><div class="text-4xl font-extrabold">25:00</div><div class="text-xs text-sky-300 mt-1">Session Pomodoro reliée à votre tâche active</div></div>' },
-      { id: 'notes', icon: 'edit_note', title: 'Notes & Synchronisation', tag: 'Plus', desc: 'Capturez vos idées, épinglez vos notes clés par projet et retrouvez-les hors ligne sur mobile.', bullets: ['Recherche globale instantanée', 'Épinglage et archivage par projet', 'Synchronisation hors-ligne SQLite/Drift ↔ Supabase'], preview: '<div class="p-4 rounded-xl border border-border text-xs text-muted-text space-y-1"><div class="font-bold text-midnight">Notes d’architecture</div><p>Isolation RLS par utilisateur, export JSON/CSV RGPD disponible à tout moment.</p></div>' }
-    ];
+  <footer class="bg-midnight text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" /><span class="font-extrabold text-white text-lg">Chroniva</span></div>
+        <p class="text-sm text-slate-400 leading-relaxed">Solution SaaS de gestion personnelle du temps et de productivité. Un espace unique pour tâches, plannings, projets, habitudes, notes, Focus et IA.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Produit</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="index.html" class="hover:text-white">Accueil</a></li>
+          <li><a href="fonctionnalites.html" class="hover:text-white">Explorateur de fonctionnalités</a></li>
+          <li><a href="assistant-ia.html" class="hover:text-white">Assistant IA Pro</a></li>
+          <li><a href="tarifs.html" class="hover:text-white">Tarifs Freemium</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Application</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="app.html" class="hover:text-white">Espace connecté Web</a></li>
+          <li><a href="connexion.html" class="hover:text-white">Connexion / Inscription</a></li>
+          <li><a href="admin.html" class="hover:text-white">Administration interne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Confiance & Légal</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="contact.html" class="hover:text-white">À propos & Vision</a></li>
+          <li><a href="contact.html#faq" class="hover:text-white">Questions fréquentes</a></li>
+          <li><a href="contact.html#legal" class="hover:text-white">Confidentialité, CGU & RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-6 text-center text-xs text-slate-500">© 2026 Chroniva — Planifiez. Organisez. Avancez.</div>
+  </footer>
+  
+<script>
+  const MODULES = [
+    { id: 'taches', icon: 'check_circle', title: 'Tâches & Sous-tâches', tag: 'Free', desc: 'Priorités (basse à urgente), échéances, sous-tâches cochables, durée estimée et liaison directe au projet.', bullets: ['États : à faire, en cours, terminée, en retard, archivée', 'Répétitions et rappels configurables', 'Lancement d’une session Focus en 1 clic'], preview: '<div class="space-y-2.5"><div class="p-3.5 rounded-xl border border-primary-blue/40 bg-light-blue-tint/40 flex justify-between"><span class="font-semibold text-sm">Finaliser architecture API</span><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Haute</span></div><div class="p-3.5 rounded-xl border border-border flex justify-between"><span class="font-semibold text-sm">Revue maquettes mobile</span><span class="px-2 py-0.5 rounded bg-light-blue-tint text-primary-blue text-xs font-bold">Normale</span></div></div>' },
+    { id: 'planning', icon: 'calendar_month', title: 'Planning intelligent', tag: 'Free', desc: 'Vues Jour, Semaine et Mois avec détection automatique des chevauchements et gestion des fuseaux horaires.', bullets: ['Validation stricte fin > début', 'Alerte immédiate en cas de conflit horaire', 'Gestion des récurrences et changements d’heure'], preview: '<div class="space-y-2.5"><div class="p-3 rounded-xl bg-violet-50 border-l-4 border-accent-violet text-xs"><strong>10:00 – 12:00</strong> · Bloc Focus protégé</div><div class="p-3 rounded-xl bg-amber-50 border-l-4 border-warning text-xs"><strong>14:30</strong> · Conflit détecté avec proposition de décalage</div></div>' },
+    { id: 'projets', icon: 'folder_special', title: 'Projets & Objectifs', tag: 'Free / Plus', desc: 'Regroupez vos tâches par projet : la progression se recalcule automatiquement dès qu’une tâche est terminée.', bullets: ['Jusqu’à 3 projets actifs en Free, illimité en Plus/Pro', 'Objectifs personnels & professionnels (OKRs)', 'Historique d’avancement et échéances'], preview: '<div class="space-y-3"><div><div class="flex justify-between text-xs font-bold mb-1"><span>Lancement MVP Chroniva</span><span class="text-primary-blue">75%</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-3/4 rounded-full bg-gradient-to-r from-primary-blue to-accent-violet"></div></div></div></div>' },
+    { id: 'habitudes', icon: 'local_fire_department', title: 'Habitudes & Séries', tag: 'Plus', desc: 'Ancrez vos routines quotidiennes avec jours actifs, rappels ciblés, journal automatique et séries motivantes.', bullets: ['Validation quotidienne en un tap', 'Historique et taux de régularité', 'Statistiques liées à votre productivité'], preview: '<div class="grid grid-cols-2 gap-3 text-xs font-semibold"><div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-success">Sport matinal · Validé</div><div class="p-3.5 rounded-xl border border-border">Lecture 20 min · 21:00</div></div>' },
+    { id: 'focus', icon: 'hourglass_top', title: 'Mode Focus & Statistiques', tag: 'Plus', desc: 'Minuteur Pomodoro relié à vos tâches. Chaque session terminée enrichit automatiquement vos graphiques.', bullets: ['Démarrer, pause, reprise, fin', 'Temps investi par projet et par période', 'Export des statistiques'], preview: '<div class="bg-midnight text-white rounded-2xl p-6 text-center"><div class="text-4xl font-extrabold">25:00</div><div class="text-xs text-sky-300 mt-1">Session Pomodoro reliée à votre tâche active</div></div>' },
+    { id: 'notes', icon: 'edit_note', title: 'Notes & Recherche globale', tag: 'Plus', desc: 'Capturez vos idées, épinglez vos notes clés par projet et retrouvez n’importe quelle information en un raccourci.', bullets: ['Recherche globale dans tâches, projets, événements et notes', 'Épinglage et archivage par projet', 'Synchronisation multi-appareils'], preview: '<div class="p-4 rounded-xl border border-border text-xs text-muted-text space-y-1"><div class="font-bold text-midnight">Notes d’architecture</div><p>Isolation RLS par utilisateur, export JSON/CSV RGPD disponible à tout moment.</p></div>' }
+  ];
+  let activeMod = 'taches';
+  function selectMod(id) { activeMod = id; renderMods(); }
+  function renderMods() {
+    document.getElementById('modTabs').innerHTML = MODULES.map(m => `<button onclick="selectMod('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition flex items-center justify-between ${m.id===activeMod ? 'bg-midnight text-white border-midnight shadow-lg' : 'bg-white border-border hover:border-primary-blue/40'}"><span class="flex items-center gap-3"><span class="material-symbols-outlined ${m.id===activeMod?'text-sky-400':'text-primary-blue'}">${m.icon}</span><span class="font-bold text-sm">${m.title}</span></span><span class="text-[10px] font-bold px-2 py-0.5 rounded ${m.id===activeMod?'bg-white/15 text-sky-200':'bg-slate-100 text-muted-text'}">${m.tag}</span></button>`).join('');
+    const cur = MODULES.find(m => m.id === activeMod);
+    document.getElementById('modStage').innerHTML = `<div class="flex items-center justify-between"><span class="inline-flex items-center gap-2 text-primary-blue font-bold text-sm"><span class="material-symbols-outlined">${cur.icon}</span>${cur.title}</span><span class="px-2.5 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">${cur.tag}</span></div><p class="text-sm text-muted-text leading-relaxed">${cur.desc}</p><div class="p-5 rounded-2xl bg-background border border-border">${cur.preview}</div><ul class="space-y-2 text-sm">${cur.bullets.map(b=>`<li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span><span>${b}</span></li>`).join('')}</ul><div class="pt-2"><a href="app.html" class="btn-antigravity inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-blue text-white font-bold text-sm">Essayer dans l'application <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a></div>`;
+  }
+  renderMods();
+</script>
 
-    let activeMod = 'taches';
-    function selectMod(id) {
-      activeMod = id;
-      renderMods();
-    }
-    function renderMods() {
-      document.getElementById('modTabs').innerHTML = MODULES.map(m => `
-        <button onclick="selectMod('${m.id}')" class="w-full text-left p-4 rounded-2xl border transition flex items-center justify-between ${m.id===activeMod ? 'bg-midnight text-white border-midnight shadow-lg' : 'bg-white border-border hover:border-primary-blue/40'}">
-          <span class="flex items-center gap-3"><span class="material-symbols-outlined ${m.id===activeMod?'text-sky-400':'text-primary-blue'}">${m.icon}</span><span class="font-bold text-sm">${m.title}</span></span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded ${m.id===activeMod?'bg-white/15 text-sky-200':'bg-slate-100 text-muted-text'}">${m.tag}</span>
-        </button>`).join('');
-      const cur = MODULES.find(m => m.id === activeMod);
-      document.getElementById('modStage').innerHTML = `
-        <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2 text-primary-blue font-bold text-sm"><span class="material-symbols-outlined">${cur.icon}</span>${cur.title}</span><span class="px-2.5 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">${cur.tag}</span></div>
-        <p class="text-sm text-muted-text leading-relaxed">${cur.desc}</p>
-        <div class="p-5 rounded-2xl bg-background border border-border">${cur.preview}</div>
-        <ul class="space-y-2 text-sm">${cur.bullets.map(b=>`<li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span><span>${b}</span></li>`).join('')}</ul>
-        <div class="pt-2"><a href="app.html" class="btn-antigravity inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-blue text-white font-bold text-sm">Essayer dans l'application <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a></div>`;
-    }
-    renderMods();
-  </script>
   <script src="assets/chroniva-motion.js"></script>
 </body>
 </html>

@@ -1,87 +1,159 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chroniva — Simulateur Assistant IA Pro</title>
+  <title>Chroniva — Assistant IA Pro</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700" rel="stylesheet" />
   <link rel="stylesheet" href="assets/chroniva-motion.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { midnight: "#0B1026", "primary-blue": "#3B82F6", "accent-violet": "#8B5CF6", background: "#F8FAFC", border: "#E2E8F0", "muted-text": "#64748B", success: "#16A34A", warning: "#F59E0B" }, fontFamily: { sans: ["Inter", "sans-serif"] } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: "#0B1026",
+            "primary-blue": "#3B82F6",
+            "accent-violet": "#8B5CF6",
+            "light-blue-tint": "#E8F1FF",
+            background: "#F8FAFC",
+            surface: "#FFFFFF",
+            "foreground-text": "#1E293B",
+            "muted-text": "#64748B",
+            border: "#E2E8F0",
+            success: "#16A34A",
+            warning: "#F59E0B",
+            danger: "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
   </script>
 </head>
-<body class="bg-background font-sans text-slate-900 antialiased">
+<body class="bg-background font-sans text-foreground-text antialiased">
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
-      <a href="index.html" class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl" /><span class="font-extrabold text-lg text-midnight">Chroniva</span></a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
-        <a href="index.html" class="hover:text-midnight">Accueil</a>
-        <a href="fonctionnalites.html" class="hover:text-midnight">Fonctionnalités</a>
-        <a href="assistant-ia.html" class="text-primary-blue font-semibold">Assistant IA</a>
-        <a href="tarifs.html" class="hover:text-midnight">Tarifs</a>
-        <a href="contact.html" class="hover:text-midnight">À propos & Contact</a>
-      </nav>
-      <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-accent-violet px-4 py-2.5 rounded-xl">Ouvrir l'app</a>
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl shadow-sm" />
+        <span class="font-extrabold text-lg tracking-tight text-midnight">Chroniva</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text"><a href="index.html" class="hover:text-midnight transition">Accueil</a><a href="fonctionnalites.html" class="hover:text-midnight transition">Fonctionnalités</a><a href="assistant-ia.html" class="text-primary-blue font-semibold">Assistant IA</a><a href="tarifs.html" class="hover:text-midnight transition">Tarifs</a><a href="contact.html" class="hover:text-midnight transition">À propos & Contact</a></nav>
+      <div class="flex items-center gap-3">
+        <a href="connexion.html" class="text-sm font-semibold text-muted-text hover:text-midnight px-3 py-2">Connexion</a>
+        <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm">Ouvrir l'app</a>
+      </div>
     </div>
   </header>
 
-  <section class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
-    <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
-    <div class="max-w-5xl mx-auto text-center relative z-10 space-y-4">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-violet/25 border border-accent-violet/40 text-violet-300 text-xs font-bold"><span class="material-symbols-outlined text-[15px]">auto_awesome</span>CHRONIVA IA PRO</span>
-      <h1 class="text-4xl md:text-5xl font-extrabold">Une IA qui propose, jamais sans votre feu vert.</h1>
-      <p class="text-slate-300 max-w-2xl mx-auto">Testez ci-dessous notre simulateur de réorganisation : voyez comment Chroniva détecte une surcharge et vous demande confirmation avant d'agir.</p>
-    </div>
-  </section>
+  <main>
+<section class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
+  <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
+  <div class="max-w-5xl mx-auto text-center relative z-10 space-y-4">
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-violet/25 border border-accent-violet/40 text-violet-300 text-xs font-bold"><span class="material-symbols-outlined text-[15px]">auto_awesome</span>CHRONIVA IA PRO</span>
+    <h1 class="text-4xl md:text-5xl font-extrabold">Une IA qui propose, jamais sans votre feu vert.</h1>
+    <p class="text-slate-300 max-w-2xl mx-auto">Testez notre simulateur en direct : voyez comment Chroniva détecte une surcharge, prépare un comparatif Avant / Après et attend votre confirmation explicite.</p>
+  </div>
+</section>
 
-  <section class="max-w-6xl mx-auto px-6 py-16 space-y-8">
-    <div class="bg-white rounded-3xl border border-border shadow-xl p-8 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div>
-          <h2 class="text-xl font-extrabold text-midnight">Simulateur de surcharge en direct</h2>
-          <p class="text-xs text-muted-text">Cliquez sur « Confirmer l'optimisation IA » pour voir le planning se rééquilibrer.</p>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="setAiSim(false)" class="px-4 py-2 rounded-xl border border-border text-xs font-semibold">État surchargé</button>
-          <button onclick="setAiSim(true)" class="btn-antigravity px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-bold">Confirmer l'optimisation IA</button>
-        </div>
+<section class="max-w-6xl mx-auto px-6 py-20 space-y-12">
+  <div class="reveal bg-white rounded-3xl border border-border shadow-xl p-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+      <div><h2 class="text-xl font-extrabold text-midnight">Simulateur de surcharge en direct</h2><p class="text-xs text-muted-text">Basculez entre l'état surchargé et la réorganisation confirmée.</p></div>
+      <div class="flex gap-2">
+        <button onclick="setAiSim(false)" class="px-4 py-2 rounded-xl border border-border text-xs font-semibold">État surchargé</button>
+        <button onclick="setAiSim(true)" class="btn-antigravity px-4 py-2 rounded-xl bg-accent-violet text-white text-xs font-bold">Confirmer l'optimisation IA</button>
       </div>
-      <div id="aiSimStage" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+    <div id="aiSimStage" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="reveal spotlight-card bg-white p-7 rounded-2xl border border-border space-y-2"><span class="material-symbols-outlined text-accent-violet">event_repeat</span><h3 class="font-bold text-lg text-midnight">Génération de planning</h3><p class="text-sm text-muted-text">Transformez votre liste de tâches en blocs horaires réalistes selon vos disponibilités quotidiennes.</p></div>
+    <div class="reveal spotlight-card bg-white p-7 rounded-2xl border border-border space-y-2" data-delay="80"><span class="material-symbols-outlined text-primary-blue">low_priority</span><h3 class="font-bold text-lg text-midnight">Priorisation intelligente</h3><p class="text-sm text-muted-text">Identifiez immédiatement les 3 actions à plus fort impact selon vos échéances et durées estimées.</p></div>
+    <div class="reveal spotlight-card bg-white p-7 rounded-2xl border border-border space-y-2"><span class="material-symbols-outlined text-warning">warning</span><h3 class="font-bold text-lg text-midnight">Détection de surcharge</h3><p class="text-sm text-muted-text">Soyez alerté avant qu'une journée trop dense ne compromette votre énergie et vos livrables.</p></div>
+    <div class="reveal spotlight-card bg-white p-7 rounded-2xl border border-border space-y-2" data-delay="80"><span class="material-symbols-outlined text-success">summarize</span><h3 class="font-bold text-lg text-midnight">Résumé quotidien</h3><p class="text-sm text-muted-text">Recevez une synthèse claire de ce qui a été accompli et des recommandations pour le lendemain.</p></div>
+  </div>
+</section>
+
+<section class="bg-white border-y border-border py-20 px-6">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <div class="text-center max-w-2xl mx-auto reveal"><span class="px-3 py-1 rounded-full bg-violet-100 text-accent-violet text-xs font-bold">IA RESPONSABLE</span><h2 class="text-3xl font-extrabold text-midnight mt-2">Vos données restent sous votre contrôle</h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+      <div class="reveal p-6 rounded-2xl bg-background border border-border space-y-2"><div class="font-bold text-midnight">1. Confirmation obligatoire</div><p class="text-muted-text">Aucune modification importante de votre agenda n'est appliquée sans votre clic de validation.</p></div>
+      <div class="reveal p-6 rounded-2xl bg-background border border-border space-y-2" data-delay="80"><div class="font-bold text-midnight">2. Minimisation des données</div><p class="text-muted-text">Seul le contexte strictement nécessaire à la demande est transmis au service IA côté serveur.</p></div>
+      <div class="reveal p-6 rounded-2xl bg-background border border-border space-y-2" data-delay="160"><div class="font-bold text-midnight">3. 100 % facultatif</div><p class="text-muted-text">Chroniva reste entièrement fonctionnel sans l'IA ; vous activez ou désactivez l'assistance quand vous voulez.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <section class="max-w-7xl mx-auto px-6 py-20">
+    <div class="reveal bg-midnight text-white rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="chroniva-orb absolute -top-20 right-10 w-72 h-72 bg-primary-blue/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="chroniva-orb absolute -bottom-20 left-10 w-72 h-72 bg-accent-violet/30 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="relative z-10 space-y-3 max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-300">CHRONIVA · WEB, ANDROID & IOS</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">Planifiez. Organisez. Avancez dès aujourd'hui.</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Démarrez gratuitement avec l'offre Free, sans carte bancaire, et synchronisez instantanément tous vos appareils.</p>
+      </div>
+      <div class="relative z-10 flex flex-wrap gap-3 shrink-0">
+        <a href="connexion.html?mode=register" class="btn-antigravity px-6 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm">Créer un compte gratuit</a>
+        <a href="app.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm">Ouvrir l'espace web</a>
+      </div>
     </div>
   </section>
 
-  <script>
-    function setAiSim(optimized) {
-      const stage = document.getElementById('aiSimStage');
-      stage.innerHTML = optimized ? `
-        <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
-          <div class="text-xs font-bold text-success uppercase">Planning rééquilibré (+2h Focus récupérées)</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-accent-violet text-xs"><strong>09:30 – 11:30</strong> · Bloc Focus protégé (notifications coupées)</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-primary-blue text-xs"><strong>14:00 – 15:00</strong> · Réunion client Pulse Tech</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-success text-xs"><strong>15:15 – 16:00</strong> · Sync Design (décalée sans chevauchement)</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-background border border-border space-y-3 flex flex-col justify-center">
-          <div class="font-bold text-midnight">Modification confirmée par l'utilisateur</div>
-          <p class="text-sm text-muted-text">Toutes vos tâches critiques restent livrées à temps, votre charge mentale baisse et aucun événement n'a été déplacé silencieusement.</p>
-          <a href="tarifs.html" class="text-sm font-bold text-accent-violet">Inclus dans Chroniva Pro (4 000 FCFA/mois) →</a>
-        </div>` : `
-        <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
-          <div class="text-xs font-bold text-amber-800 uppercase">Alerte surcharge détectée</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-warning text-xs"><strong>14:00 – 15:00</strong> · Réunion client Pulse Tech</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-warning text-xs"><strong>14:30 – 15:30</strong> · Sync Design (Chevauchement détecté)</div>
-          <div class="p-3 rounded-xl bg-white border-l-4 border-slate-300 text-xs"><strong>0 min</strong> · Aucun bloc Focus réservé</div>
-        </div>
-        <div class="p-6 rounded-2xl bg-violet-50 border border-violet-200 space-y-3 flex flex-col justify-center">
-          <div class="font-bold text-accent-violet">Proposition Chroniva Copilot (en attente)</div>
-          <p class="text-sm text-muted-text">Je propose de sanctuariser 09h30–11h30 pour votre travail profond et de décaler Sync Design à 15h15. Rien ne sera modifié sans votre clic.</p>
-          <button onclick="setAiSim(true)" class="w-fit px-5 py-2.5 rounded-xl bg-accent-violet text-white text-xs font-bold">Confirmer et appliquer</button>
-        </div>`;
-    }
-    setAiSim(false);
-  </script>
+  <footer class="bg-midnight text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5"><img src="assets/favicon.svg" alt="Chroniva" class="w-8 h-8 rounded-lg" /><span class="font-extrabold text-white text-lg">Chroniva</span></div>
+        <p class="text-sm text-slate-400 leading-relaxed">Solution SaaS de gestion personnelle du temps et de productivité. Un espace unique pour tâches, plannings, projets, habitudes, notes, Focus et IA.</p>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Produit</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="index.html" class="hover:text-white">Accueil</a></li>
+          <li><a href="fonctionnalites.html" class="hover:text-white">Explorateur de fonctionnalités</a></li>
+          <li><a href="assistant-ia.html" class="hover:text-white">Assistant IA Pro</a></li>
+          <li><a href="tarifs.html" class="hover:text-white">Tarifs Freemium</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Application</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="app.html" class="hover:text-white">Espace connecté Web</a></li>
+          <li><a href="connexion.html" class="hover:text-white">Connexion / Inscription</a></li>
+          <li><a href="admin.html" class="hover:text-white">Administration interne</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Confiance & Légal</h4>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="contact.html" class="hover:text-white">À propos & Vision</a></li>
+          <li><a href="contact.html#faq" class="hover:text-white">Questions fréquentes</a></li>
+          <li><a href="contact.html#legal" class="hover:text-white">Confidentialité, CGU & RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-6 text-center text-xs text-slate-500">© 2026 Chroniva — Planifiez. Organisez. Avancez.</div>
+  </footer>
+  
+<script>
+  function setAiSim(optimized) {
+    document.getElementById('aiSimStage').innerHTML = optimized ? `
+      <div class="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3"><div class="text-xs font-bold text-success uppercase">Planning rééquilibré (+2h Focus récupérées)</div><div class="p-3 rounded-xl bg-white border-l-4 border-accent-violet text-xs"><strong>09:30 – 11:30</strong> · Bloc Focus protégé</div><div class="p-3 rounded-xl bg-white border-l-4 border-primary-blue text-xs"><strong>14:00 – 15:00</strong> · Réunion client Pulse Tech</div><div class="p-3 rounded-xl bg-white border-l-4 border-success text-xs"><strong>15:15 – 16:00</strong> · Sync Design (décalée sans conflit)</div></div>
+      <div class="p-6 rounded-2xl bg-background border border-border space-y-3 flex flex-col justify-center"><div class="font-bold text-midnight">Modification confirmée par l'utilisateur</div><p class="text-sm text-muted-text">Vos livrables critiques restent protégés et aucun événement n'a été déplacé sans votre accord.</p><a href="tarifs.html" class="text-sm font-bold text-accent-violet">Inclus dans Chroniva Pro (4 000 FCFA/mois) →</a></div>` : `
+      <div class="p-6 rounded-2xl bg-amber-50 border border-amber-200 space-y-3"><div class="text-xs font-bold text-amber-800 uppercase">Alerte surcharge détectée</div><div class="p-3 rounded-xl bg-white border-l-4 border-warning text-xs"><strong>14:00 – 15:00</strong> · Réunion client Pulse Tech</div><div class="p-3 rounded-xl bg-white border-l-4 border-warning text-xs"><strong>14:30 – 15:30</strong> · Sync Design (Chevauchement détecté)</div><div class="p-3 rounded-xl bg-white border-l-4 border-slate-300 text-xs"><strong>0 min</strong> · Aucun bloc Focus réservé</div></div>
+      <div class="p-6 rounded-2xl bg-violet-50 border border-violet-200 space-y-3 flex flex-col justify-center"><div class="font-bold text-accent-violet">Proposition Chroniva Copilot (en attente)</div><p class="text-sm text-muted-text">Je propose de sanctuariser 09h30–11h30 pour votre travail profond et de décaler Sync Design à 15h15.</p><button onclick="setAiSim(true)" class="w-fit px-5 py-2.5 rounded-xl bg-accent-violet text-white text-xs font-bold">Confirmer et appliquer</button></div>`;
+  }
+  setAiSim(false);
+</script>
+
   <script src="assets/chroniva-motion.js"></script>
 </body>
 </html>
