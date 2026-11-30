@@ -219,6 +219,31 @@
     </form>
   </div>
 
+  <!-- Modal Nouvel Objectif -->
+  <div id="goalModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <form onsubmit="submitGoal(event)" class="bg-white dark:bg-slate-900 rounded-3xl border border-border dark:border-slate-700 max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-lg">Nouvel objectif</h3>
+        <button type="button" onclick="closeModals()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-muted-text cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <div class="space-y-1.5">
+        <label class="text-xs font-semibold text-muted-text">Titre de l'objectif</label>
+        <input id="newGoalTitle" required type="text" placeholder="Ex : Lire 12 livres cette année" class="w-full h-10 px-3.5 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-muted-text">Cible</label>
+          <input id="newGoalTarget" required type="number" min="1" value="10" class="w-full h-10 px-3.5 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="text-xs font-semibold text-muted-text">Unité</label>
+          <input id="newGoalUnit" type="text" placeholder="Ex : livres, heures, séances" class="w-full h-10 px-3.5 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm" />
+        </div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm cursor-pointer">Créer l'objectif</button>
+    </form>
+  </div>
+
   <script>
     const MENU = [
       { id: 'accueil', label: 'Accueil', icon: 'home' },
@@ -250,10 +275,13 @@
       view: 'accueil',
       taskFilter: 'Toutes',
       selectedTaskId: null,
+      activeFocusTaskId: null,
       planTier: 'free', // 'free' | 'plus' | 'pro'
       focusDurationMin: 25,
       focusMinutesToday: 0,
       darkMode: false,
+      aiChat: [],
+      aiProposal: null,
       profile: {
         name: '',
         email: '',
@@ -595,15 +623,222 @@
       if (dueEl && !dueEl.value) dueEl.value = UPCOMING_DAYS[0].key;
     }
 
-    function openTaskModal() { populateModalSelects(); document.getElementById('taskModal').classList.replace('hidden', 'flex'); }
-    function openEventModal() { populateModalSelects(); document.getElementById('eventErr').classList.add('hidden'); document.getElementById('eventModal').classList.replace('hidden', 'flex'); }
+    function openTaskModal(presetProject) {
+      populateModalSelects();
+      if (presetProject) {
+        const sel = document.getElementById('newTaskProject');
+        if (sel) sel.value = presetProject;
+      }
+      document.getElementById('taskModal').classList.replace('hidden', 'flex');
+    }
+    function openEventModal(presetTitle) {
+      populateModalSelects();
+      document.getElementById('eventErr').classList.add('hidden');
+      if (presetTitle) document.getElementById('newEventTitle').value = presetTitle;
+      document.getElementById('eventModal').classList.replace('hidden', 'flex');
+    }
     function openProjectModal() { document.getElementById('projectModal').classList.replace('hidden', 'flex'); }
     function openHabitModal() { document.getElementById('habitModal').classList.replace('hidden', 'flex'); }
+    function openGoalModal() { document.getElementById('goalModal').classList.replace('hidden', 'flex'); }
     function closeModals() {
-      ['taskModal', 'eventModal', 'projectModal', 'habitModal'].forEach(id => {
+      ['taskModal', 'eventModal', 'projectModal', 'habitModal', 'goalModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.replace('flex', 'hidden');
       });
+    }
+
+    function startFocusForTask(taskId) {
+      state.activeFocusTaskId = taskId;
+      state.view = 'focus';
+      save(); render();
+      showToast('Tâche liée à votre session Focus');
+    }
+
+    function submitGoal(e) {
+      e.preventDefault();
+      const title = document.getElementById('newGoalTitle').value.trim();
+      const target = Math.max(1, parseInt(document.getElementById('newGoalTarget').value, 10) || 1);
+      const unit = document.getElementById('newGoalUnit').value.trim() || 'étapes';
+      if (!title) return;
+      state.goals.unshift({ id: 'g_' + Date.now(), title, current: 0, target, unit });
+      document.getElementById('newGoalTitle').value = '';
+      document.getElementById('newGoalUnit').value = '';
+      closeModals(); save(); render(); showToast('Objectif créé');
+    }
+
+    function stepGoal(id, delta) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.current = Math.max(0, Math.min(g.target, (g.current || 0) + delta));
+      save(); render();
+      if (g.current === g.target) showToast('Objectif atteint !');
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(x => x.id !== id);
+      save(); render(); showToast('Objectif supprimé');
+    }
+
+    // --- Moteur logique Assistant IA Pro ---
+    function timeToMin(t) {
+      const [h, m] = (t || '09:00').split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+    function minToTime(m) {
+      const clamped = Math.max(0, Math.min(23 * 60 + 55, m));
+      return String(Math.floor(clamped / 60)).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
+    }
+
+    function computeTodayWorkload() {
+      const todayKey = UPCOMING_DAYS[0].key;
+      const capMin = Math.max(60, timeToMin(state.profile.workEnd) - timeToMin(state.profile.workStart));
+      const bookedMin = state.events
+        .filter(e => e.day === todayKey)
+        .reduce((acc, e) => acc + Math.max(0, timeToMin(e.end) - timeToMin(e.start)), 0);
+      return { capMin, bookedMin, loadPct: Math.min(100, Math.round((bookedMin / capMin) * 100)) };
+    }
+
+    function findFreeSlotsToday(count, durationMin = 60) {
+      const todayKey = UPCOMING_DAYS[0].key;
+      const startMin = timeToMin(state.profile.workStart);
+      const endMin = timeToMin(state.profile.workEnd);
+      const busy = state.events
+        .filter(e => e.day === todayKey)
+        .map(e => [timeToMin(e.start), timeToMin(e.end)])
+        .sort((a, b) => a[0] - b[0]);
+
+      const slots = [];
+      let cursor = startMin;
+      while (slots.length < count && cursor + durationMin <= endMin) {
+        const clash = busy.find(([bs, be]) => cursor < be && cursor + durationMin > bs);
+        if (clash) {
+          cursor = clash[1] + 15;
+        } else {
+          slots.push({ start: minToTime(cursor), end: minToTime(cursor + durationMin) });
+          cursor += durationMin + 15;
+        }
+      }
+      return slots;
+    }
+
+    function runAiAction(promptText) {
+      const text = (promptText || '').trim();
+      if (!text) return;
+      const low = text.toLowerCase();
+      const todayKey = UPCOMING_DAYS[0].key;
+      const pending = state.tasks.filter(t => !t.done);
+      const prioRank = { urgente: 0, haute: 1, normale: 2, basse: 3 };
+      const sortedPending = [...pending].sort((a, b) => (prioRank[a.priority] ?? 2) - (prioRank[b.priority] ?? 2));
+      let reply = '';
+      state.aiProposal = null;
+
+      if (low.includes('planif') || low.includes('journée') || low.includes('organis')) {
+        if (!sortedPending.length) {
+          reply = 'Vous n’avez aucune tâche en attente à planifier. Ajoutez une ou plusieurs tâches, puis relancez la planification automatique.';
+        } else {
+          const toSchedule = sortedPending.slice(0, 4);
+          const slots = findFreeSlotsToday(toSchedule.length, 60);
+          if (!slots.length) {
+            reply = 'Votre journée est déjà complète entre ' + state.profile.workStart + ' et ' + state.profile.workEnd + '. Je peux vous aider à reporter une tâche ou ajuster vos horaires.';
+          } else {
+            const proposed = toSchedule.slice(0, slots.length).map((t, i) => ({
+              title: t.title,
+              day: todayKey,
+              start: slots[i].start,
+              end: slots[i].end,
+              cat: t.priority === 'urgente' || t.priority === 'haute' ? 'Focus' : 'Projet'
+            }));
+            state.aiProposal = { type: 'schedule', title: 'Plan de journée proposé', items: proposed };
+            reply = `J’ai trouvé ${proposed.length} créneau(x) libre(s) entre ${state.profile.workStart} et ${state.profile.workEnd} pour vos tâches prioritaires. Vérifiez la proposition ci-contre et confirmez pour l’appliquer.`;
+          }
+        }
+      } else if (low.includes('prioris') || low.includes('urgent') || low.includes('top')) {
+        if (!sortedPending.length) {
+          reply = 'Aucune tâche en cours à prioriser pour le moment. Bravo, votre liste est vide !';
+        } else {
+          const top3 = sortedPending.slice(0, 3).map((t, i) => `${i + 1}. ${t.title} (${t.priority})`).join(' · ');
+          reply = `Voici vos priorités recommandées par ordre d’impact : ${top3}. Commencez par la première avec une session Focus de ${state.focusDurationMin} min.`;
+        }
+      } else if (low.includes('surcharge') || low.includes('conflit') || low.includes('charge')) {
+        detectEventConflicts();
+        const conflicts = state.events.filter(e => e.conflict);
+        const wl = computeTodayWorkload();
+        if (conflicts.length) {
+          state.aiProposal = { type: 'resolve_conflicts', title: 'Résolution des chevauchements', items: conflicts };
+          reply = `J’ai détecté ${conflicts.length} créneaux en conflit et une charge de ${wl.loadPct}% aujourd’hui. Cliquez sur « Confirmer et appliquer » pour les décaler proprement.`;
+        } else if (wl.loadPct >= 80) {
+          reply = `Attention : votre journée est chargée à ${wl.loadPct}% (${fmtHours(wl.bookedMin)} planifiées). Pensez à garder des pauses entre vos blocs.`;
+        } else {
+          reply = `Votre charge du jour est saine (${wl.loadPct}% de votre journée, ${fmtHours(wl.bookedMin)} réservées) et aucun conflit horaire n’est détecté.`;
+        }
+      } else if (low.includes('bilan') || low.includes('résumé') || low.includes('resume')) {
+        const done = state.tasks.filter(t => t.done).length;
+        const hDone = state.habits.filter(h => h.done).length;
+        reply = `Bilan du jour : ${done}/${state.tasks.length} tâche(s) terminée(s), ${fmtHours(state.focusMinutesToday)} de Focus cumulées, ${hDone}/${state.habits.length} habitude(s) validée(s) et ${state.projects.length} projet(s) actif(s).`;
+      } else {
+        // Création intelligente d'une tâche depuis la phrase utilisateur
+        const isUrg = /urgent|vite|critique/i.test(text);
+        const isHigh = /important|haute|priorit/i.test(text);
+        const timeMatch = /(\d{1,2})\s?[h:]\s?(\d{2})?/i.exec(text);
+        const cleanTitle = text.replace(/^(ajoute|crée|cree|planifie)\s+(une\s+tâche|une\s+tache)?\s*/i, '').trim();
+        const priority = isUrg ? 'urgente' : isHigh ? 'haute' : 'normale';
+        if (timeMatch) {
+          const hh = String(Math.min(23, parseInt(timeMatch[1], 10))).padStart(2, '0');
+          const mm = String(Math.min(59, parseInt(timeMatch[2] || '0', 10))).padStart(2, '0');
+          const endM = timeToMin(`${hh}:${mm}`) + 60;
+          state.aiProposal = {
+            type: 'schedule',
+            title: 'Nouveau créneau détecté',
+            items: [{ title: cleanTitle || text, day: todayKey, start: `${hh}:${mm}`, end: minToTime(endM), cat: 'Focus' }]
+          };
+          reply = `J’ai compris que vous souhaitez planifier « ${cleanTitle || text} » à ${hh}:${mm}. Confirmez ci-contre pour l’ajouter à votre agenda.`;
+        } else {
+          state.aiProposal = {
+            type: 'add_task',
+            title: 'Nouvelle tâche proposée',
+            items: [{ title: cleanTitle || text, priority, project: state.projects[0]?.name || 'Général', due: "Aujourd'hui" }]
+          };
+          reply = `Je vous propose d’ajouter la tâche « ${cleanTitle || text} » (priorité ${priority}). Confirmez ci-contre pour l’enregistrer.`;
+        }
+      }
+
+      state.aiChat = [...(state.aiChat || []).slice(-8), { role: 'user', text }, { role: 'ai', text: reply }];
+      save(); render();
+    }
+
+    function handleAiFormSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aiPromptInput');
+      if (!inp || !inp.value.trim()) return;
+      const val = inp.value.trim();
+      inp.value = '';
+      runAiAction(val);
+    }
+
+    function applyAiProposal() {
+      const p = state.aiProposal;
+      if (!p) return;
+      if (p.type === 'schedule') {
+        p.items.forEach((item, idx) => {
+          state.events.push({ id: 'e_ai_' + Date.now() + '_' + idx, ...item });
+        });
+        showToast(`${p.items.length} créneau(x) ajouté(s) au planning`);
+      } else if (p.type === 'add_task') {
+        p.items.forEach((item, idx) => {
+          state.tasks.unshift({ id: 't_ai_' + Date.now() + '_' + idx, ...item, done: false, subtasks: [] });
+        });
+        showToast('Tâche créée via Assistant IA');
+      } else if (p.type === 'resolve_conflicts') {
+        resolveConflicts();
+      }
+      state.aiProposal = null;
+      save(); render();
+    }
+
+    function dismissAiProposal() {
+      state.aiProposal = null;
+      save(); render();
+      showToast('Proposition ignorée');
     }
 
     async function submitTask(e) {
@@ -940,50 +1175,93 @@
                     <button type="submit" class="px-3 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold cursor-pointer">Ajouter</button>
                   </form>
                 </div>
-                <button onclick="navigate('focus')" class="w-full py-3 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer">
-                  <span class="material-symbols-outlined text-[18px]">play_arrow</span>Lancer une session Focus (${state.focusDurationMin} min)
-                </button>
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                  <button onclick="openEventModal('${sel.title.replace(/'/g, "\\'")}')" class="py-2.5 rounded-xl border border-border dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]">event</span>Planifier
+                  </button>
+                  <button onclick="startFocusForTask('${sel.id}')" class="py-2.5 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]">play_arrow</span>Focus (${state.focusDurationMin}m)
+                  </button>
+                </div>
               ` : '<div class="py-10 text-center text-xs text-muted-text">Sélectionnez ou créez une tâche pour afficher ses détails.</div>'}
             </div>
           </div>`;
 
       } else if (state.view === 'projets') {
         root.innerHTML = `
-          <div class="space-y-6">
-            <div class="flex flex-wrap justify-between items-center gap-4">
-              <div>
-                <h1 class="text-2xl font-extrabold">Projets & Objectifs</h1>
-                <p class="text-xs text-muted-text mt-0.5">${state.planTier === 'free' ? `${state.projects.length} / 3 projets actifs (Offre Free)` : `${state.projects.length} projets actifs (Illimité)`}</p>
+          <div class="space-y-8">
+            <div class="space-y-5">
+              <div class="flex flex-wrap justify-between items-center gap-4">
+                <div>
+                  <h1 class="text-2xl font-extrabold">Projets & Objectifs</h1>
+                  <p class="text-xs text-muted-text mt-0.5">${state.planTier === 'free' ? `${state.projects.length} / 3 projets actifs (Offre Free)` : `${state.projects.length} projets actifs (Illimité)`}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="openGoalModal()" class="px-4 py-2.5 rounded-xl border border-border dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 text-xs font-bold cursor-pointer">+ Nouvel objectif</button>
+                  <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-600 text-white text-xs font-bold cursor-pointer">+ Nouveau projet</button>
+                </div>
               </div>
-              <button onclick="openProjectModal()" class="px-4 py-2.5 rounded-xl bg-primary-blue text-white text-xs font-bold cursor-pointer">+ Nouveau projet</button>
+
+              ${state.projects.length ? `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${state.projects.map(p => {
+                    const pTasks = state.tasks.filter(t => t.project === p.name);
+                    const pDone = pTasks.filter(t => t.done).length;
+                    const ratio = pTasks.length ? Math.round((pDone / pTasks.length) * 100) : 0;
+                    return `<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3.5">
+                      <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-primary-blue">Projet</span>
+                        <div class="flex items-center gap-2">
+                          <span class="text-muted-text">${p.due}</span>
+                          <button onclick="deleteProject('${p.id}')" class="text-slate-400 hover:text-danger cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
+                      </div>
+                      <h3 class="font-bold text-lg">${p.name}</h3>
+                      <div class="flex justify-between text-xs font-semibold"><span>${pDone}/${pTasks.length} tâches terminées</span><span>${ratio}%</span></div>
+                      <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div style="width:${ratio}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet transition-all"></div></div>
+                      <button onclick="openTaskModal('${p.name.replace(/'/g, "\\'")}')" class="w-full py-2 rounded-xl border border-border dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold cursor-pointer">+ Ajouter une tâche au projet</button>
+                    </div>`;
+                  }).join('')}
+                </div>` : `
+                <div class="bg-white dark:bg-slate-900 p-10 rounded-3xl border border-dashed border-border dark:border-slate-700 text-center space-y-3">
+                  <span class="material-symbols-outlined text-4xl text-slate-300">folder_open</span>
+                  <div class="text-base font-bold">Aucun projet créé</div>
+                  <p class="text-xs text-muted-text max-w-sm mx-auto">Regroupez vos tâches par projet pour suivre automatiquement votre progression.</p>
+                  <button onclick="openProjectModal()" class="px-5 py-2.5 rounded-xl bg-primary-blue text-white text-xs font-bold cursor-pointer">+ Créer mon premier projet</button>
+                </div>`}
             </div>
 
-            ${state.projects.length ? `
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                ${state.projects.map(p => {
-                  const pTasks = state.tasks.filter(t => t.project === p.name);
-                  const pDone = pTasks.filter(t => t.done).length;
-                  const ratio = pTasks.length ? Math.round((pDone / pTasks.length) * 100) : 0;
-                  return `<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                      <span class="font-bold text-primary-blue">Projet</span>
-                      <div class="flex items-center gap-2">
-                        <span class="text-muted-text">${p.due}</span>
-                        <button onclick="deleteProject('${p.id}')" class="text-slate-400 hover:text-danger cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+            <!-- Section Objectifs mesurables -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold">Mes objectifs mesurables</h2>
+                <button onclick="openGoalModal()" class="text-xs font-bold text-accent-violet hover:underline cursor-pointer">+ Ajouter un objectif</button>
+              </div>
+              ${(state.goals || []).length ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  ${state.goals.map(g => {
+                    const gPct = Math.min(100, Math.round(((g.current || 0) / g.target) * 100));
+                    return `<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800 space-y-3">
+                      <div class="flex justify-between items-start gap-3">
+                        <div>
+                          <div class="font-bold text-sm">${g.title}</div>
+                          <div class="text-xs text-muted-text mt-0.5">${g.current || 0} / ${g.target} ${g.unit} (${gPct}%)</div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                          <button onclick="stepGoal('${g.id}', -1)" class="w-7 h-7 rounded-lg border border-border dark:border-slate-700 text-xs font-bold hover:bg-slate-50 cursor-pointer">-</button>
+                          <button onclick="stepGoal('${g.id}', 1)" class="w-7 h-7 rounded-lg bg-accent-violet text-white text-xs font-bold hover:bg-violet-600 cursor-pointer">+</button>
+                          <button onclick="deleteGoal('${g.id}')" class="w-7 h-7 rounded-lg text-slate-400 hover:text-danger flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+                        </div>
                       </div>
-                    </div>
-                    <h3 class="font-bold text-lg">${p.name}</h3>
-                    <div class="flex justify-between text-xs font-semibold"><span>${pDone}/${pTasks.length} tâches terminées</span><span>${ratio}%</span></div>
-                    <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div style="width:${ratio}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet transition-all"></div></div>
-                  </div>`;
-                }).join('')}
-              </div>` : `
-              <div class="bg-white dark:bg-slate-900 p-12 rounded-3xl border border-dashed border-border dark:border-slate-700 text-center space-y-3">
-                <span class="material-symbols-outlined text-4xl text-slate-300">folder_open</span>
-                <div class="text-base font-bold">Aucun projet créé</div>
-                <p class="text-xs text-muted-text max-w-sm mx-auto">Regroupez vos tâches par projet pour suivre automatiquement votre progression.</p>
-                <button onclick="openProjectModal()" class="px-5 py-2.5 rounded-xl bg-primary-blue text-white text-xs font-bold cursor-pointer">+ Créer mon premier projet</button>
-              </div>`}
+                      <div class="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div style="width:${gPct}%" class="h-full ${gPct === 100 ? 'bg-success' : 'bg-accent-violet'} transition-all"></div></div>
+                    </div>`;
+                  }).join('')}
+                </div>` : `
+                <div class="bg-white dark:bg-slate-900 p-8 rounded-2xl border border-dashed border-border dark:border-slate-700 text-center space-y-2">
+                  <div class="text-sm font-bold">Aucun objectif défini</div>
+                  <p class="text-xs text-muted-text">Fixez des objectifs chiffrés (livres lus, heures de formation, clients signés...) et faites progresser votre jauge.</p>
+                </div>`}
+            </div>
           </div>`;
 
       } else if (state.view === 'habitudes') {
@@ -1055,10 +1333,16 @@
 
       } else if (state.view === 'focus') {
         const habitRate = state.habits.length ? Math.round((state.habits.filter(h => h.done).length / state.habits.length) * 100) : 0;
+        const focusTask = state.tasks.find(t => t.id === state.activeFocusTaskId && !t.done);
         root.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-5 bg-midnight text-white p-8 rounded-3xl text-center space-y-5">
               <div class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Mode Focus Pomodoro</div>
+              ${focusTask ? `
+                <div class="p-3 rounded-2xl bg-white/10 border border-white/15 text-xs flex items-center justify-between gap-2 text-left">
+                  <div class="min-w-0"><span class="text-slate-400 block text-[10px]">Tâche en cours</span><strong class="truncate block">${focusTask.title}</strong></div>
+                  <button onclick="toggleTask('${focusTask.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold shrink-0 cursor-pointer">Terminer</button>
+                </div>` : ''}
               <div class="inline-flex bg-white/10 p-1 rounded-full text-xs font-semibold">
                 ${[25, 45, 60].map(m => `<button onclick="setFocusDuration(${m})" class="px-3.5 py-1 rounded-full transition cursor-pointer ${state.focusDurationMin === m ? 'bg-primary-blue text-white' : 'text-slate-300 hover:text-white'}">${m} min</button>`).join('')}
               </div>
@@ -1091,47 +1375,117 @@
           </div>`;
 
       } else if (state.view === 'ia') {
+        const isPro = state.planTier === 'pro';
+        const wl = computeTodayWorkload();
         const pendingCount = state.tasks.filter(t => !t.done).length;
-        root.innerHTML = `
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 space-y-5">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-accent-violet">auto_awesome</span><h1 class="text-xl font-extrabold">Assistant IA Chroniva Pro</h1></div>
-                <span class="px-2.5 py-1 rounded-full bg-violet-100 dark:bg-violet-950 text-accent-violet text-[11px] font-bold">Confirmation obligatoire</span>
-              </div>
-              <div class="p-4 rounded-2xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-2">
-                <div class="font-bold text-sm text-accent-violet">Analyse de votre espace actuel</div>
-                <p class="text-xs text-muted-text leading-relaxed">
-                  Vous avez actuellement <strong>${pendingCount} tâche(s) en cours</strong> et <strong>${todayEvents.length} événement(s)</strong> aujourd'hui.
-                  ${hasConflict ? `J'ai détecté <strong>${conflicts.length} créneaux en conflit</strong> dans votre agenda.` : 'Aucun chevauchement horaire détecté dans votre agenda.'}
-                </p>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button onclick="openTaskModal()" class="p-4 rounded-2xl border border-border dark:border-slate-800 hover:border-accent-violet/50 text-left space-y-1 transition cursor-pointer">
-                  <div class="text-xs font-bold text-midnight dark:text-white">Ajouter des priorités</div>
-                  <p class="text-[11px] text-muted-text">Renseignez vos tâches pour obtenir un plan de journée optimisé.</p>
-                </button>
-                <button onclick="navigate('focus')" class="p-4 rounded-2xl border border-border dark:border-slate-800 hover:border-accent-violet/50 text-left space-y-1 transition cursor-pointer">
-                  <div class="text-xs font-bold text-midnight dark:text-white">Protéger un créneau Focus</div>
-                  <p class="text-[11px] text-muted-text">Lancez une session de concentration profonde sans distraction.</p>
-                </button>
-              </div>
-            </div>
 
-            <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-violet-200 dark:border-violet-800 space-y-4 h-fit">
-              <h2 class="font-bold text-base">Vérification des conflits</h2>
-              ${hasConflict ? `
-                <div class="space-y-2 text-xs">
-                  ${conflicts.map(c => `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800"><strong>${c.start} – ${c.end}</strong> · ${c.title}</div>`).join('')}
+        if (!isPro) {
+          root.innerHTML = `
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-violet-200 dark:border-violet-800 p-8 sm:p-10 text-center space-y-5 shadow-lg">
+              <div class="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-950 text-accent-violet flex items-center justify-center mx-auto">
+                <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-accent-violet text-white text-xs font-bold">INCLUS DANS CHRONIVA PRO</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold">Débloquez votre Assistant IA personnel</h1>
+              <p class="text-sm text-muted-text max-w-md mx-auto leading-relaxed">
+                Planifiez automatiquement votre journée dans vos créneaux libres, identifiez vos 3 priorités clés et détectez les surcharges avant qu’elles n’arrivent — toujours avec votre confirmation explicite.
+              </p>
+              <div class="pt-2 flex flex-wrap justify-center gap-3">
+                <button onclick="selectPlan('pro')" class="px-6 py-3 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm shadow-md cursor-pointer">Passer à Chroniva Pro ($7.99/mois)</button>
+                <button onclick="navigate('parametres')" class="px-5 py-3 rounded-xl border border-border dark:border-slate-700 text-sm font-semibold cursor-pointer">Comparer les formules</button>
+              </div>
+            </div>`;
+        } else {
+          const prop = state.aiProposal;
+          root.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Console interactive Assistant IA -->
+              <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-border dark:border-slate-800 flex flex-col justify-between gap-5 min-h-[520px]">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border dark:border-slate-800 pb-4">
+                    <div class="flex items-center gap-2.5">
+                      <div class="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-950 text-accent-violet flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                      </div>
+                      <div>
+                        <h1 class="text-lg font-extrabold leading-tight">Assistant IA Chroniva Pro</h1>
+                        <p class="text-xs text-muted-text">${pendingCount} tâche(s) en cours · ${todayEvents.length} événement(s) aujourd’hui</p>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-violet-100 dark:bg-violet-950 text-accent-violet text-[11px] font-bold">Confirmation obligatoire</span>
+                  </div>
+
+                  <!-- Fil de conversation -->
+                  <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                    ${(state.aiChat || []).length ? state.aiChat.map(m => m.role === 'user'
+                      ? `<div class="flex justify-end"><div class="max-w-[82%] px-4 py-2.5 rounded-2xl rounded-br-md bg-midnight text-white text-xs leading-relaxed">${m.text}</div></div>`
+                      : `<div class="flex justify-start"><div class="max-w-[88%] px-4 py-3 rounded-2xl rounded-bl-md bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800 text-xs text-foreground-text dark:text-slate-200 leading-relaxed">${m.text}</div></div>`
+                    ).join('') : `
+                      <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-border dark:border-slate-800 text-xs text-muted-text space-y-2">
+                        <div class="font-bold text-midnight dark:text-white">Comment puis-je vous aider aujourd'hui ?</div>
+                        <p>Demandez-moi de planifier votre journée, de prioriser vos tâches, de vérifier votre charge ou d'ajouter un créneau (ex. <em>« Préparer dossier client 15h urgent »</em>).</p>
+                      </div>`}
+                  </div>
                 </div>
-                <button onclick="resolveConflicts()" class="w-full py-3 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm cursor-pointer">Confirmer et réorganiser</button>
-              ` : `
-                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-success text-xs font-semibold flex items-center gap-2">
-                  <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                  <span>Votre agenda est parfaitement fluide.</span>
-                </div>`}
-            </div>
-          </div>`;
+
+                <!-- Actions rapides + champ de saisie -->
+                <div class="space-y-3 pt-2 border-t border-border dark:border-slate-800">
+                  <div class="flex flex-wrap gap-2">
+                    <button onclick="runAiAction('Planifie ma journée')" class="px-3 py-1.5 rounded-full bg-violet-50 dark:bg-violet-950/40 hover:bg-violet-100 text-accent-violet text-xs font-semibold transition cursor-pointer">Planifier ma journée</button>
+                    <button onclick="runAiAction('Priorise mes tâches')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold transition cursor-pointer">Prioriser mes tâches</button>
+                    <button onclick="runAiAction('Vérifie ma surcharge')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold transition cursor-pointer">Vérifier ma surcharge</button>
+                    <button onclick="runAiAction('Fais le bilan du jour')" class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold transition cursor-pointer">Bilan du jour</button>
+                  </div>
+                  <form onsubmit="handleAiFormSubmit(event)" class="flex gap-2">
+                    <input id="aiPromptInput" type="text" placeholder="Ex : Planifie ma journée ou Ajoute rapport client à 15h..." class="flex-1 h-11 px-4 rounded-xl border border-border dark:border-slate-700 dark:bg-slate-800 text-sm focus:border-accent-violet focus:outline-none" />
+                    <button type="submit" class="px-4 h-11 rounded-xl bg-accent-violet hover:bg-violet-600 text-white font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer">
+                      <span>Envoyer</span>
+                      <span class="material-symbols-outlined text-[17px]">send</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Colonne droite : Proposition Avant/Après & Jauge de charge -->
+              <div class="lg:col-span-5 space-y-5">
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-border dark:border-slate-800 space-y-3">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold text-sm">Charge de votre journée</span>
+                    <span class="font-extrabold ${wl.loadPct >= 80 ? 'text-warning' : 'text-success'}">${wl.loadPct}%</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div style="width:${wl.loadPct}%" class="h-full ${wl.loadPct >= 80 ? 'bg-warning' : 'bg-gradient-to-r from-primary-blue to-accent-violet'} transition-all"></div>
+                  </div>
+                  <div class="flex justify-between text-[11px] text-muted-text">
+                    <span>${fmtHours(wl.bookedMin)} planifiées</span>
+                    <span>Plage : ${state.profile.workStart} – ${state.profile.workEnd}</span>
+                  </div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border ${prop ? 'border-accent-violet ring-1 ring-accent-violet/30' : 'border-border dark:border-slate-800'} space-y-4">
+                  <h2 class="font-bold text-base">${prop ? prop.title : 'Vérification & Propositions'}</h2>
+                  ${prop ? `
+                    <div class="space-y-2 text-xs">
+                      ${prop.items.map(it => `<div class="p-3 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 flex justify-between items-center gap-2"><strong class="truncate">${it.title}</strong><span class="text-accent-violet font-bold shrink-0">${it.start ? `${it.start} – ${it.end}` : it.priority}</span></div>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                      <button onclick="dismissAiProposal()" class="py-2.5 rounded-xl border border-border dark:border-slate-700 text-xs font-semibold cursor-pointer">Ignorer</button>
+                      <button onclick="applyAiProposal()" class="py-2.5 rounded-xl bg-accent-violet hover:bg-violet-600 text-white text-xs font-bold cursor-pointer">Confirmer et appliquer</button>
+                    </div>
+                  ` : hasConflict ? `
+                    <div class="space-y-2 text-xs">
+                      ${conflicts.map(c => `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800"><strong>${c.start} – ${c.end}</strong> · ${c.title}</div>`).join('')}
+                    </div>
+                    <button onclick="resolveConflicts()" class="w-full py-2.5 rounded-xl bg-warning text-white font-bold text-xs cursor-pointer">Résoudre les chevauchements</button>
+                  ` : `
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-success text-xs font-semibold flex items-center gap-2">
+                      <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                      <span>Aucune anomalie détectée. Lancez une action à gauche pour obtenir une proposition.</span>
+                    </div>`}
+                </div>
+              </div>
+            </div>`;
+        }
 
       } else {
         // PARAMÈTRES & ABONNEMENT — Expérience client complète et soignée
