@@ -162,9 +162,9 @@
 <script>
   let bill = 'm';
   const RATES = {
-    USD: { m: ['$0', '$3.99', '$7.99'], y: ['$0', '$3.19', '$6.39'] },
-    EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '2,80 €', '5,50 €'] },
-    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '1 600 FCFA', '3 200 FCFA'] }
+    USD: { m: ['$0', '$3.99', '$7.99'], y: ['$0', '$38.30', '$76.70'] },
+    EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '33,60 €', '66,20 €'] },
+    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '19 200 FCFA', '38 400 FCFA'] }
   };
   function setBill(b) {
     bill = b;
@@ -175,9 +175,10 @@
   function updatePrices() {
     const c = document.getElementById('curSelect').value;
     const [f, pl, pr] = RATES[c][bill];
-    document.getElementById('pFree').innerHTML = `${f} <span class="text-sm font-normal text-muted-text">/ mois</span>`;
-    document.getElementById('pPlus').innerHTML = `${pl} <span class="text-sm font-normal text-muted-text">/ mois</span>`;
-    document.getElementById('pPro').innerHTML = `${pr} <span class="text-sm font-normal text-slate-400">/ mois</span>`;
+    const suffix = bill === 'y' ? '/ an' : '/ mois';
+    document.getElementById('pFree').innerHTML = `${f} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
+    document.getElementById('pPlus').innerHTML = `${pl} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
+    document.getElementById('pPro').innerHTML = `${pr} <span class="text-sm font-normal text-slate-400">${suffix}</span>`;
   }
 </script>
 
