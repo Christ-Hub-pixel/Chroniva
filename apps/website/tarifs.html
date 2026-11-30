@@ -62,27 +62,24 @@
         <button id="bMon" onclick="setBill('m')" class="px-4 py-2 rounded-lg bg-primary-blue text-white">Mensuel</button>
         <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
       </div>
-      <select id="curSelect" onchange="updatePrices()" class="h-10 px-3 rounded-xl border border-white/15 bg-midnight text-white text-xs font-semibold">
-        <option value="USD" selected>Dollar (USD $)</option>
-        <option value="EUR">Euro (EUR €)</option>
-        <option value="XOF">FCFA (XOF)</option>
-      </select>
+      <select id="countrySelect" onchange="changeCountry(this.value)" class="h-10 px-3 rounded-xl border border-white/15 bg-midnight text-white text-xs font-semibold"></select>
     </div>
+    <p id="fxNote" class="text-[11px] text-slate-400">Facturation officielle en dollars (USD) · Conversion indicative automatique selon votre pays.</p>
   </div>
 </section>
 
 <section class="max-w-7xl mx-auto px-6 py-20 space-y-16">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <div class="reveal spotlight-card bg-white rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6">
-      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Free</div><div id="pFree" class="text-4xl font-extrabold text-midnight">$0 <span class="text-sm font-normal text-muted-text">/ mois</span></div><p class="text-xs text-muted-text">Pour organiser vos journées gratuitement.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul></div>
+      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Free</div><div><div id="pFree" class="text-4xl font-extrabold text-midnight">$0 <span class="text-sm font-normal text-muted-text">/ mois</span></div><div id="cFree" class="text-xs font-semibold text-primary-blue mt-1 min-h-[16px]"></div></div><p class="text-xs text-muted-text">Pour organiser vos journées gratuitement.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul></div>
       <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl border border-border font-bold text-sm hover:bg-slate-50">Commencer gratuitement</a>
     </div>
     <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="90">
-      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg text-midnight">Plus</span><span class="px-2.5 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span></div><div id="pPlus" class="text-4xl font-extrabold text-midnight">$3.99 <span class="text-sm font-normal text-muted-text">/ mois</span></div><p class="text-xs text-muted-text">Pour projets illimités, habitudes & Focus.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul></div>
+      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg text-midnight">Plus</span><span class="px-2.5 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span></div><div><div id="pPlus" class="text-4xl font-extrabold text-midnight">$3.99 <span class="text-sm font-normal text-muted-text">/ mois</span></div><div id="cPlus" class="text-xs font-semibold text-primary-blue mt-1 min-h-[16px]"></div></div><p class="text-xs text-muted-text">Pour projets illimités, habitudes & Focus.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul></div>
       <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Choisir Plus</a>
     </div>
     <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
-      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2.5 py-0.5 rounded-full bg-accent-violet text-xs font-bold">IA INCLUSE</span></div><div id="pPro" class="text-4xl font-extrabold">$7.99 <span class="text-sm font-normal text-slate-400">/ mois</span></div><p class="text-xs text-slate-300">Toute la puissance de Chroniva + IA.</p><ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul></div>
+      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2.5 py-0.5 rounded-full bg-accent-violet text-xs font-bold">IA INCLUSE</span></div><div><div id="pPro" class="text-4xl font-extrabold">$7.99 <span class="text-sm font-normal text-slate-400">/ mois</span></div><div id="cPro" class="text-xs font-semibold text-sky-300 mt-1 min-h-[16px]"></div></div><p class="text-xs text-slate-300">Toute la puissance de Chroniva + IA.</p><ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul></div>
       <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">Passer à Pro</a>
     </div>
   </div>
@@ -159,27 +156,52 @@
     <div class="border-t border-white/10 py-6 text-center text-xs text-slate-500">© 2026 Chroniva — Planifiez. Organisez. Avancez.</div>
   </footer>
   
+<script src="assets/currency-converter.js"></script>
 <script>
   let bill = 'm';
-  const RATES = {
-    USD: { m: ['$0', '$3.99', '$7.99'], y: ['$0', '$38.30', '$76.70'] },
-    EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '33,60 €', '66,20 €'] },
-    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '19 200 FCFA', '38 400 FCFA'] }
-  };
+  let countryCode = ChronivaCurrency.detectCountryCode();
+
+  function populateCountries() {
+    const sel = document.getElementById('countrySelect');
+    sel.innerHTML = ChronivaCurrency.COUNTRIES
+      .map(c => `<option value="${c.code}" ${c.code === countryCode ? 'selected' : ''}>${c.name} (${c.currency})</option>`)
+      .join('');
+  }
+
+  function changeCountry(code) {
+    countryCode = code;
+    localStorage.setItem('chroniva_country', code);
+    updatePrices();
+  }
+
   function setBill(b) {
     bill = b;
     document.getElementById('bMon').className = b==='m' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
     document.getElementById('bYr').className = b==='y' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
     updatePrices();
   }
+
   function updatePrices() {
-    const c = document.getElementById('curSelect').value;
-    const [f, pl, pr] = RATES[c][bill];
+    const prices = ChronivaCurrency.BASE_USD[bill];
     const suffix = bill === 'y' ? '/ an' : '/ mois';
-    document.getElementById('pFree').innerHTML = `${f} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
-    document.getElementById('pPlus').innerHTML = `${pl} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
-    document.getElementById('pPro').innerHTML = `${pr} <span class="text-sm font-normal text-slate-400">${suffix}</span>`;
+    const country = ChronivaCurrency.getCountry(countryCode);
+
+    document.getElementById('pFree').innerHTML = `$0 <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
+    document.getElementById('pPlus').innerHTML = `$${prices.plus.toFixed(2)} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
+    document.getElementById('pPro').innerHTML = `$${prices.pro.toFixed(2)} <span class="text-sm font-normal text-slate-400">${suffix}</span>`;
+
+    const cFree = ChronivaCurrency.formatLocal(prices.free, country);
+    const cPlus = ChronivaCurrency.formatLocal(prices.plus, country);
+    const cPro = ChronivaCurrency.formatLocal(prices.pro, country);
+
+    document.getElementById('cFree').textContent = cFree ? `${cFree} ${suffix} (${country.name})` : '';
+    document.getElementById('cPlus').textContent = cPlus ? `${cPlus} ${suffix} (${country.name})` : '';
+    document.getElementById('cPro').textContent = cPro ? `${cPro} ${suffix} (${country.name})` : '';
   }
+
+  populateCountries();
+  updatePrices();
+  ChronivaCurrency.loadLiveRates().then(updatePrices);
 </script>
 
   <script src="assets/chroniva-motion.js"></script>
