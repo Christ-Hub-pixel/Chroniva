@@ -108,62 +108,109 @@
     </div>
   </div>
 
-  <div class="bg-white p-8 md:p-14 flex items-center justify-center">
-    <div class="w-full max-w-md space-y-5">
-      <div id="supabaseBanner" class="hidden p-3.5 rounded-xl bg-slate-50 border border-border text-xs text-muted-text space-y-2">
-        <div class="font-semibold text-midnight">Mode local actif (clé Supabase anon non renseignée)</div>
-        <div>Colle ta clé publique <code class="px-1 bg-white border border-border rounded">anon</code> ci-dessous ou dans <code class="px-1 bg-white border border-border rounded">assets/supabase-config.js</code> pour activer Supabase Auth :</div>
-        <div class="flex gap-2">
-          <input id="quickAnonKey" type="text" placeholder="eyJhbGciOi..." class="flex-1 h-8 px-2.5 rounded-lg border border-border bg-white text-xs" />
-          <button type="button" onclick="ChronivaDB.saveAnonKey(document.getElementById('quickAnonKey').value)" class="px-3 h-8 rounded-lg bg-midnight text-white font-semibold">Activer</button>
-        </div>
+  <div class="bg-white p-6 sm:p-10 lg:p-14 flex items-center justify-center">
+    <div class="w-full max-w-[420px] space-y-6">
+      <!-- Sélecteur Connexion / Inscription animé -->
+      <div id="authSwitch" role="tablist" aria-label="Mode d'authentification" class="relative grid grid-cols-2 p-1 rounded-full bg-slate-100 border border-slate-200/80">
+        <span id="authThumb" aria-hidden="true" class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-midnight shadow-sm transition-transform duration-300" style="transition-timing-function:cubic-bezier(0.22,1,0.36,1);"></span>
+        <button id="tabLogin" type="button" role="tab" aria-selected="true" onclick="setMode('login')" class="relative z-10 py-2.5 rounded-full text-sm font-semibold text-white transition-colors duration-200 cursor-pointer">
+          Connexion
+        </button>
+        <button id="tabReg" type="button" role="tab" aria-selected="false" onclick="setMode('register')" class="relative z-10 py-2.5 rounded-full text-sm font-semibold text-slate-500 hover:text-midnight transition-colors duration-200 cursor-pointer">
+          Inscription
+        </button>
       </div>
 
-      <div class="grid grid-cols-2 bg-background p-1 rounded-xl border border-border text-sm font-semibold">
-        <button id="tabLogin" onclick="setMode('login')" class="py-2 rounded-lg bg-primary-blue text-white">Connexion</button>
-        <button id="tabReg" onclick="setMode('register')" class="py-2 rounded-lg text-muted-text">Inscription</button>
+      <!-- En-tête dynamique -->
+      <div class="space-y-1">
+        <h2 id="formTitle" class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-midnight">Bon retour sur Chroniva</h2>
+        <p id="formSubtitle" class="text-sm text-muted-text">Accédez à votre espace synchronisé.</p>
       </div>
 
-      <div>
-        <h2 id="formTitle" class="text-2xl font-extrabold text-midnight">Bon retour sur Chroniva</h2>
-        <p class="text-sm text-muted-text mt-1">Accédez à votre espace synchronisé.</p>
-      </div>
-
-      <button type="button" onclick="handleGoogle()" class="w-full h-11 rounded-xl border border-border hover:bg-slate-50 font-semibold text-sm flex items-center justify-center gap-2.5">
+      <!-- OAuth Google -->
+      <button type="button" onclick="handleGoogle()" class="w-full h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 font-semibold text-sm text-midnight flex items-center justify-center gap-2.5 transition-all shadow-xs cursor-pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
           <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
           <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
         </svg>
-        Continuer avec Google
+        <span id="googleBtnLabel">Continuer avec Google</span>
       </button>
 
-      <div class="relative text-center"><hr class="border-border" /><span class="bg-white px-3 text-xs text-muted-text relative -top-2.5">ou par e-mail</span></div>
+      <!-- Séparateur -->
+      <div class="relative flex items-center">
+        <div class="flex-1 border-t border-slate-200"></div>
+        <span class="px-3 text-xs font-medium text-slate-400">ou par e-mail</span>
+        <div class="flex-1 border-t border-slate-200"></div>
+      </div>
 
-      <div id="statusBox" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+      <!-- Alerte statut / erreur -->
+      <div id="statusBox" role="alert" class="hidden p-3.5 rounded-xl text-xs font-medium flex items-start gap-2"></div>
 
-      <form onsubmit="submitAuth(event)" class="space-y-4">
-        <div id="nameWrap" class="hidden">
-          <label class="text-xs font-semibold text-slate-700">Nom complet</label>
-          <input id="inputName" type="text" placeholder="Votre prénom et nom" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-700">Adresse e-mail</label>
-          <input id="inputEmail" required type="email" placeholder="vous@exemple.com" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        </div>
-        <div>
-          <div class="flex justify-between items-center">
-            <label class="text-xs font-semibold text-slate-700">Mot de passe</label>
-            <button type="button" onclick="handleResetPassword()" class="text-xs text-primary-blue font-semibold hover:underline">Mot de passe oublié ?</button>
+      <!-- Formulaire principal -->
+      <form id="authForm" onsubmit="submitAuth(event)" class="space-y-4">
+        <div id="nameWrap" class="hidden space-y-1.5">
+          <label for="inputName" class="block text-xs font-semibold text-slate-700">Nom complet</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
+            <input id="inputName" type="text" autocomplete="name" placeholder="Votre prénom et nom" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
           </div>
-          <input id="inputPass" required type="password" minlength="6" placeholder="Minimum 6 caractères" class="mt-1 w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
         </div>
-        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md">Se connecter</button>
+
+        <div class="space-y-1.5">
+          <label for="inputEmail" class="block text-xs font-semibold text-slate-700">Adresse e-mail</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
+            <input id="inputEmail" required type="email" autocomplete="email" placeholder="vous@exemple.com" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label for="inputPass" class="text-xs font-semibold text-slate-700">Mot de passe</label>
+            <button id="forgotPassBtn" type="button" onclick="handleResetPassword()" class="text-xs text-primary-blue font-semibold hover:text-blue-700 hover:underline cursor-pointer">
+              Mot de passe oublié ?
+            </button>
+          </div>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
+            <input id="inputPass" required type="password" autocomplete="current-password" minlength="6" oninput="updatePasswordStrength()" placeholder="Minimum 8 caractères recommandés" class="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
+            <button type="button" onclick="togglePassVisibility()" aria-label="Afficher ou masquer le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-midnight transition-colors p-1 cursor-pointer">
+              <span id="passEyeIcon" class="material-symbols-outlined text-[19px]">visibility</span>
+            </button>
+          </div>
+
+          <!-- Indicateur de robustesse (uniquement en mode Inscription) -->
+          <div id="strengthWrap" class="hidden pt-1 space-y-1.5">
+            <div class="grid grid-cols-4 gap-1.5">
+              <div id="str1" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str2" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str3" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str4" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span id="strengthLabel">Sécurité du mot de passe</span>
+              <span>8+ car., majuscule & chiffre</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="submitBtn" type="submit" class="btn-antigravity w-full h-11 rounded-xl bg-primary-blue hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-primary-blue/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <span id="submitBtnText">Se connecter</span>
+          <span id="submitBtnIcon" class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </button>
       </form>
 
-      <div class="text-center text-xs text-muted-text">
-        <a href="index.html" class="hover:text-midnight">← Retour au site vitrine</a>
+      <!-- Pied de formulaire propre -->
+      <div class="space-y-3 pt-1 text-center">
+        <p id="switchPrompt" class="text-xs text-muted-text">
+          Pas encore de compte ?
+          <button type="button" onclick="setMode('register')" class="font-semibold text-primary-blue hover:underline cursor-pointer">Créer un compte</button>
+        </p>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          En continuant, vous acceptez nos <a href="contact.html#legal" class="underline hover:text-slate-600">Conditions d'utilisation</a> et notre <a href="contact.html#legal" class="underline hover:text-slate-600">Politique de confidentialité</a>.
+        </p>
       </div>
     </div>
   </div>
@@ -171,23 +218,93 @@
   <script>
     let currentMode = 'login';
 
+    function clearStatus() {
+      const box = document.getElementById('statusBox');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    }
+
     function showStatus(msg, isError) {
       const box = document.getElementById('statusBox');
-      box.textContent = msg;
+      const icon = isError ? 'error' : 'check_circle';
       box.className = isError
-        ? 'p-3 rounded-xl text-xs font-medium bg-red-50 text-danger border border-red-200'
-        : 'p-3 rounded-xl text-xs font-medium bg-emerald-50 text-success border border-emerald-200';
-      box.classList.remove('hidden');
+        ? 'p-3.5 rounded-xl text-xs font-medium bg-red-50 text-danger border border-red-200 flex items-start gap-2'
+        : 'p-3.5 rounded-xl text-xs font-medium bg-emerald-50 text-success border border-emerald-200 flex items-start gap-2';
+      box.innerHTML = `<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">${icon}</span><span>${msg}</span>`;
+    }
+
+    function togglePassVisibility() {
+      const input = document.getElementById('inputPass');
+      const icon = document.getElementById('passEyeIcon');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+
+    function updatePasswordStrength() {
+      if (currentMode !== 'register') return;
+      const val = document.getElementById('inputPass').value;
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+
+      const colors = ['bg-slate-200', 'bg-red-500', 'bg-amber-500', 'bg-sky-500', 'bg-emerald-500'];
+      const labels = ['Sécurité du mot de passe', 'Faible', 'Moyen', 'Bon', 'Robuste'];
+      const activeColor = colors[score];
+
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById('str' + i);
+        bar.className = `h-1 rounded-full transition-colors ${i <= score ? activeColor : 'bg-slate-200'}`;
+      }
+      document.getElementById('strengthLabel').textContent = val ? `Niveau : ${labels[score]}` : labels[0];
     }
 
     function setMode(mode) {
       currentMode = mode;
       const isReg = mode === 'register';
-      document.getElementById('nameWrap').classList.toggle('hidden', !isReg);
+      clearStatus();
+
+      // Glissement fluide du sélecteur
+      const thumb = document.getElementById('authThumb');
+      thumb.style.transform = isReg ? 'translateX(100%)' : 'translateX(0%)';
+
+      const tabLogin = document.getElementById('tabLogin');
+      const tabReg = document.getElementById('tabReg');
+      tabLogin.setAttribute('aria-selected', String(!isReg));
+      tabReg.setAttribute('aria-selected', String(isReg));
+      tabLogin.className = isReg
+        ? 'relative z-10 py-2.5 rounded-full text-sm font-semibold text-slate-500 hover:text-midnight transition-colors duration-200 cursor-pointer'
+        : 'relative z-10 py-2.5 rounded-full text-sm font-semibold text-white transition-colors duration-200 cursor-pointer';
+      tabReg.className = isReg
+        ? 'relative z-10 py-2.5 rounded-full text-sm font-semibold text-white transition-colors duration-200 cursor-pointer'
+        : 'relative z-10 py-2.5 rounded-full text-sm font-semibold text-slate-500 hover:text-midnight transition-colors duration-200 cursor-pointer';
+
+      // Champs & textes adaptés au contexte
+      const nameWrap = document.getElementById('nameWrap');
+      const inputName = document.getElementById('inputName');
+      const inputPass = document.getElementById('inputPass');
+      nameWrap.classList.toggle('hidden', !isReg);
+      inputName.required = isReg;
+
+      document.getElementById('forgotPassBtn').classList.toggle('hidden', isReg);
+      document.getElementById('strengthWrap').classList.toggle('hidden', !isReg);
+      inputPass.autocomplete = isReg ? 'new-password' : 'current-password';
+      inputPass.placeholder = isReg ? 'Créez un mot de passe (min. 6 caractères)' : 'Votre mot de passe';
+
       document.getElementById('formTitle').textContent = isReg ? 'Créer votre compte Chroniva' : 'Bon retour sur Chroniva';
-      document.getElementById('submitBtn').textContent = isReg ? 'Créer mon compte' : 'Se connecter';
-      document.getElementById('tabLogin').className = isReg ? 'py-2 rounded-lg text-muted-text' : 'py-2 rounded-lg bg-primary-blue text-white';
-      document.getElementById('tabReg').className = isReg ? 'py-2 rounded-lg bg-primary-blue text-white' : 'py-2 rounded-lg text-muted-text';
+      document.getElementById('formSubtitle').textContent = isReg
+        ? 'Démarrez gratuitement, sans carte bancaire.'
+        : 'Accédez à votre espace synchronisé.';
+      document.getElementById('googleBtnLabel').textContent = isReg ? 'S’inscrire avec Google' : 'Continuer avec Google';
+      document.getElementById('submitBtnText').textContent = isReg ? 'Créer mon compte' : 'Se connecter';
+
+      document.getElementById('switchPrompt').innerHTML = isReg
+        ? 'Déjà un compte ? <button type="button" onclick="setMode(\'login\')" class="font-semibold text-primary-blue hover:underline cursor-pointer">Se connecter</button>'
+        : 'Pas encore de compte ? <button type="button" onclick="setMode(\'register\')" class="font-semibold text-primary-blue hover:underline cursor-pointer">Créer un compte</button>';
+
+      if (isReg) updatePasswordStrength();
     }
 
     async function handleGoogle() {
@@ -199,27 +316,41 @@
       try {
         await ChronivaDB.signInWithGoogle();
       } catch (err) {
-        showStatus(err.message || 'Erreur OAuth Google', true);
+        showStatus(err.message || 'Erreur lors de la connexion Google.', true);
       }
     }
 
     async function handleResetPassword() {
       const email = document.getElementById('inputEmail').value.trim();
-      if (!email) { showStatus('Saisissez d’abord votre adresse e-mail.', true); return; }
-      if (!ChronivaDB.isConfigured()) { showStatus('Mode local : configurez Supabase pour l’envoi d’e-mails.', false); return; }
+      if (!email) {
+        showStatus('Saisissez d’abord votre adresse e-mail ci-dessus.', true);
+        document.getElementById('inputEmail').focus();
+        return;
+      }
+      if (!ChronivaDB.isConfigured()) {
+        showStatus('La réinitialisation par e-mail sera active dès la connexion à Supabase.', false);
+        return;
+      }
       try {
         await ChronivaDB.resetPassword(email);
-        showStatus('Un lien de réinitialisation a été envoyé à ' + email, false);
+        showStatus('Un lien de réinitialisation a été envoyé à ' + email + '.', false);
       } catch (err) {
-        showStatus(err.message || 'Erreur lors de l’envoi', true);
+        showStatus(err.message || 'Erreur lors de l’envoi du lien.', true);
       }
     }
 
     async function submitAuth(e) {
       e.preventDefault();
+      clearStatus();
       const name = document.getElementById('inputName').value.trim();
       const email = document.getElementById('inputEmail').value.trim();
       const pass = document.getElementById('inputPass').value;
+
+      if (currentMode === 'register' && name.length < 2) {
+        showStatus('Veuillez renseigner votre nom complet.', true);
+        document.getElementById('inputName').focus();
+        return;
+      }
 
       if (!ChronivaDB.isConfigured()) {
         localStorage.setItem('chroniva_user', JSON.stringify({ name: name || email.split('@')[0], email }));
@@ -228,7 +359,11 @@
       }
 
       const btn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('submitBtnText');
+      const prevText = btnText.textContent;
       btn.disabled = true;
+      btnText.textContent = currentMode === 'register' ? 'Création en cours...' : 'Connexion en cours...';
+
       try {
         if (currentMode === 'register') {
           const res = await ChronivaDB.signUp(email, pass, name);
@@ -242,18 +377,19 @@
           window.location.href = 'app.html';
         }
       } catch (err) {
-        showStatus(err.message || 'Identifiants invalides', true);
+        showStatus(err.message || 'Identifiants invalides.', true);
       } finally {
         btn.disabled = false;
+        btnText.textContent = prevText;
       }
     }
 
-    if (!ChronivaDB.isConfigured()) {
-      document.getElementById('supabaseBanner').classList.remove('hidden');
-    } else {
+    if (ChronivaDB.isConfigured()) {
       ChronivaDB.getSession().then((s) => { if (s) window.location.href = 'app.html'; });
     }
-    if (new URLSearchParams(window.location.search).get('mode') === 'register') setMode('register');
+    if (new URLSearchParams(window.location.search).get('mode') === 'register') {
+      setMode('register');
+    }
   </script>
   <script src="assets/chroniva-motion.js"></script>
 </body>
