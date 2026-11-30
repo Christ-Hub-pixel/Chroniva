@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chroniva — À propos, FAQ & Contact</title>
+  <title>Chroniva — À propos, Vision, Sécurité & Contact</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +18,7 @@
           colors: {
             midnight: "#0B1026",
             "primary-blue": "#3B82F6",
+            "sky-blue": "#0EA5E9",
             "accent-violet": "#8B5CF6",
             "light-blue-tint": "#E8F1FF",
             background: "#F8FAFC",
@@ -34,6 +35,11 @@
       }
     };
   </script>
+  <style>
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+  </style>
 </head>
 <body class="bg-background font-sans text-foreground-text antialiased">
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-border">
@@ -42,7 +48,13 @@
         <img src="assets/favicon.svg" alt="Chroniva" class="w-9 h-9 rounded-xl shadow-sm" />
         <span class="font-extrabold text-lg tracking-tight text-midnight">Chroniva</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text"><a href="index.html" class="hover:text-midnight transition">Accueil</a><a href="fonctionnalites.html" class="hover:text-midnight transition">Fonctionnalités</a><a href="assistant-ia.html" class="hover:text-midnight transition">Assistant IA</a><a href="tarifs.html" class="hover:text-midnight transition">Tarifs</a><a href="contact.html" class="text-primary-blue font-semibold">À propos & Contact</a></nav>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted-text">
+        <a href="index.html" class="hover:text-midnight transition">Accueil</a>
+        <a href="fonctionnalites.html" class="hover:text-midnight transition">Fonctionnalités</a>
+        <a href="assistant-ia.html" class="hover:text-midnight transition">Assistant IA</a>
+        <a href="tarifs.html" class="hover:text-midnight transition">Tarifs</a>
+        <a href="contact.html" class="text-primary-blue font-semibold">À propos & Contact</a>
+      </nav>
       <div class="flex items-center gap-3">
         <a href="connexion.html" class="text-sm font-semibold text-muted-text hover:text-midnight px-3 py-2">Connexion</a>
         <a href="app.html" class="btn-antigravity text-sm font-semibold text-white bg-primary-blue hover:bg-blue-600 px-4 py-2.5 rounded-xl shadow-sm">Ouvrir l'app</a>
@@ -51,54 +63,399 @@
   </header>
 
   <main>
-<section class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
-  <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
-  <div class="max-w-4xl mx-auto text-center relative z-10 space-y-4">
-    <span class="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold">À PROPOS DE CHRONIVA</span>
-    <h1 class="text-4xl md:text-5xl font-extrabold">Organisation, discipline et performance.</h1>
-    <p class="text-slate-300">Notre mission : devenir un assistant personnel de productivité accessible à l'international, simple, fiable et respectueux de vos données.</p>
-  </div>
-</section>
+    <!-- 1. HERO IMMERSIF -->
+    <section class="bg-midnight text-white py-24 px-6 relative overflow-hidden">
+      <canvas id="chroniva-particles" class="chroniva-hero-canvas" aria-hidden="true"></canvas>
+      <div class="chroniva-orb absolute -top-24 -left-16 w-96 h-96 bg-primary-blue/25 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="chroniva-orb absolute -bottom-28 right-0 w-96 h-96 bg-accent-violet/25 blur-3xl rounded-full pointer-events-none"></div>
 
-<section class="max-w-7xl mx-auto px-6 py-20 space-y-16">
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
-    <div class="bg-white p-7 rounded-2xl border border-border space-y-2"><div class="text-xs font-extrabold text-primary-blue">PILIER 01</div><h3 class="font-bold text-lg text-midnight">Organisation</h3><p class="text-sm text-muted-text">Un espace unique et calme pour planifier journées, semaines et projets sans oublier l'essentiel.</p></div>
-    <div class="bg-white p-7 rounded-2xl border border-border space-y-2"><div class="text-xs font-extrabold text-accent-violet">PILIER 02</div><h3 class="font-bold text-lg text-midnight">Discipline</h3><p class="text-sm text-muted-text">Habitudes quotidiennes, objectifs mesurables et sessions Focus pour transformer les plans en résultats.</p></div>
-    <div class="bg-white p-7 rounded-2xl border border-border space-y-2"><div class="text-xs font-extrabold text-success">PILIER 03</div><h3 class="font-bold text-lg text-midnight">Confiance</h3><p class="text-sm text-muted-text">Isolation PostgreSQL RLS, zéro accès libre de l'admin au contenu privé, export et suppression RGPD.</p></div>
-  </div>
+      <div class="max-w-4xl mx-auto text-center relative z-10 space-y-6">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 text-sky-300 text-xs font-bold tracking-wider uppercase">
+          <span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+          À propos de Chroniva
+        </span>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.08] tracking-tight">
+          Organisation, discipline et <span class="bg-gradient-to-r from-sky-400 to-primary-blue bg-clip-text text-transparent">sérénité durable.</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Chroniva est né d'une conviction simple : maîtriser son temps ne devrait jamais demander cinq applications dispersées ni sacrifier sa vie privée.
+        </p>
 
-  <div id="faq" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-    <div class="lg:col-span-7 space-y-4 reveal">
-      <h2 class="text-2xl font-extrabold text-midnight">Questions fréquentes</h2>
-      <details open class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">Puis-je exporter ou supprimer mes données ?</summary><p class="text-sm text-muted-text mt-2">Oui, directement depuis vos Paramètres (export JSON/CSV et suppression définitive conforme RGPD).</p></details>
-      <details class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">L'annulation d'un abonnement supprime-t-elle mes données ?</summary><p class="text-sm text-muted-text mt-2">Non, vos données restent intégralement conservées lorsque vous repassez sur l'offre Free.</p></details>
-      <details class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">Comment fonctionne le mode hors-ligne ?</summary><p class="text-sm text-muted-text mt-2">Sur mobile, vos données sont sauvegardées localement et synchronisées au retour du réseau avec gestion explicite des conflits.</p></details>
-      <details class="bg-white p-5 rounded-xl border border-border"><summary class="font-bold cursor-pointer">L'Assistant IA modifie-t-il mon planning automatiquement ?</summary><p class="text-sm text-muted-text mt-2">Jamais sans votre accord : toute réorganisation majeure vous est présentée Avant / Après et demande votre confirmation.</p></details>
-    </div>
+        <!-- Navigation rapide interne -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+          <a href="#histoire" class="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-slate-200 transition">Notre histoire</a>
+          <a href="#piliers" class="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-slate-200 transition">Nos piliers</a>
+          <a href="#securite" class="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-slate-200 transition">Sécurité & RGPD</a>
+          <a href="#faq" class="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-xs font-semibold text-slate-200 transition">FAQ</a>
+          <a href="#contact-form" class="px-4 py-2 rounded-full bg-primary-blue hover:bg-blue-600 text-xs font-semibold text-white transition">Nous contacter</a>
+        </div>
+      </div>
+    </section>
 
-    <div class="lg:col-span-5 reveal" data-delay="100">
-      <form onsubmit="event.preventDefault(); document.getElementById('okMsg').classList.remove('hidden'); this.reset();" class="bg-white p-7 rounded-2xl border border-border shadow-sm space-y-4">
-        <h2 class="text-xl font-bold text-midnight">Contactez l'équipe Chroniva</h2>
-        <input required type="text" placeholder="Votre nom complet" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        <input required type="email" placeholder="Votre adresse e-mail" class="w-full h-10 px-3.5 rounded-xl border border-border text-sm" />
-        <select class="w-full h-10 px-3 rounded-xl border border-border bg-white text-sm"><option>Support produit</option><option>Abonnements & Paiements</option><option>Confidentialité / RGPD</option></select>
-        <textarea required rows="4" placeholder="Votre message..." class="w-full p-3.5 rounded-xl border border-border text-sm"></textarea>
-        <button class="btn-antigravity w-full py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Envoyer le message</button>
-        <p id="okMsg" class="hidden text-xs font-semibold text-success">Message envoyé. Notre équipe vous répondra sous 24h.</p>
-      </form>
-    </div>
-  </div>
+    <!-- 2. NOTRE HISTOIRE & MANIFESTE -->
+    <section id="histoire" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-blue">
+            <span class="material-symbols-outlined text-[18px]">flag</span>
+            Notre mission
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-midnight leading-tight">
+            Remplacer le chaos numérique par un cockpit personnel clair.
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Aujourd'hui, les étudiants, indépendants et professionnels jonglent entre un agenda, une liste de tâches, un bloc-notes, une app d'habitudes et un minuteur. Résultat : la charge mentale augmente au lieu de diminuer.
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Nous concevons Chroniva comme un <strong>assistant personnel de productivité accessible à l'international</strong> : une seule interface fluide sur Web, Android et iOS, enrichie d'une IA transparente qui vous aide à planifier sans jamais décider à votre place.
+          </p>
 
-  <div id="legal" class="reveal bg-white rounded-3xl border border-border p-8 space-y-4">
-    <h2 class="text-xl font-extrabold text-midnight">Confidentialité, Conditions & Mentions légales</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-muted-text leading-relaxed">
-      <div><div class="font-bold text-midnight mb-1">Politique de confidentialité</div>Conservation limitée des données, chiffrement HTTPS/TLS, isolation par utilisateur (RLS), consentements explicites et conformité RGPD / lois locales.</div>
-      <div><div class="font-bold text-midnight mb-1">Conditions d'utilisation</div>Utilisation personnelle et professionnelle loyale, contrôle serveur des droits premium, résiliation libre sans suppression de données.</div>
-      <div><div class="font-bold text-midnight mb-1">Mentions légales & IA</div>Chroniva — Solution SaaS de planification personnelle. Les données transmises à l'IA sont strictement limitées au nécessaire.</div>
-    </div>
-  </div>
-</section>
-</main>
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="bg-white p-4 rounded-2xl border border-border">
+              <div class="text-2xl font-extrabold text-midnight">7 modules</div>
+              <div class="text-xs text-muted-text mt-0.5">Tâches, Planning, Projets, Habitudes, Objectifs, Notes & Focus</div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-border">
+              <div class="text-2xl font-extrabold text-primary-blue">100 % privé</div>
+              <div class="text-xs text-muted-text mt-0.5">Isolation stricte des données et zéro revente publicitaire</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal" data-delay="120">
+          <div class="relative rounded-3xl overflow-hidden border border-border shadow-xl bg-white p-3">
+            <img src="assets/images/planning-photo.jpg" alt="Planification structurée avec Chroniva" class="w-full h-[360px] object-cover rounded-2xl" />
+            <div class="mt-3 p-5 rounded-2xl bg-slate-50 border border-border flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-midnight text-sky-300 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">format_quote</span>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-midnight leading-relaxed">
+                  « Un bon outil de productivité ne vous fait pas travailler plus longtemps — il vous aide à consacrer votre énergie à ce qui compte vraiment. »
+                </p>
+                <div class="text-xs text-muted-text mt-1.5 font-medium">L'équipe produit Chroniva</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. NOS 3 PILIERS FONDATEURS -->
+    <section id="piliers" class="max-w-7xl mx-auto px-6 pb-20 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary-blue">Nos valeurs</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-midnight">Trois principes qui guident chaque écran.</h2>
+        <p class="text-sm sm:text-base text-muted-text">Chaque fonctionnalité de Chroniva est évaluée selon son impact réel sur votre clarté mentale.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="reveal spotlight-card bg-white p-8 rounded-2xl border border-border space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-light-blue-tint text-primary-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">calendar_view_week</span>
+          </div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-primary-blue">Pilier 01</div>
+          <h3 class="font-extrabold text-xl text-midnight">Organisation calme</h3>
+          <p class="text-sm text-muted-text leading-relaxed">
+            Un espace unique et épuré pour planifier vos journées, semaines et projets complexes sans bruit visuel ni fonctionnalités superflues.
+          </p>
+        </div>
+
+        <div class="reveal spotlight-card bg-white p-8 rounded-2xl border border-border space-y-4" data-delay="90">
+          <div class="w-12 h-12 rounded-2xl bg-violet-100 text-accent-violet flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">track_changes</span>
+          </div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-accent-violet">Pilier 02</div>
+          <h3 class="font-extrabold text-xl text-midnight">Discipline durable</h3>
+          <p class="text-sm text-muted-text leading-relaxed">
+            Habitudes quotidiennes, objectifs mesurables et sessions Focus Pomodoro pour transformer vos intentions en progrès visibles semaine après semaine.
+          </p>
+        </div>
+
+        <div class="reveal spotlight-card bg-white p-8 rounded-2xl border border-border space-y-4" data-delay="180">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-success flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]">verified_user</span>
+          </div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-success">Pilier 03</div>
+          <h3 class="font-extrabold text-xl text-midnight">Confiance absolue</h3>
+          <p class="text-sm text-muted-text leading-relaxed">
+            Isolation PostgreSQL RLS par utilisateur, zéro accès libre de l'administration au contenu privé, et maîtrise complète (export ou suppression en 1 clic).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ARCHITECTURE & ENGAGEMENTS SÉCURITÉ -->
+    <section id="securite" class="bg-midnight text-white py-20 px-6 relative overflow-hidden">
+      <div class="chroniva-orb absolute top-0 right-1/4 w-80 h-80 bg-primary-blue/20 blur-3xl rounded-full pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto relative z-10 space-y-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-300">
+              <span class="material-symbols-outlined text-[16px]">shield_lock</span>
+              Sécurité & Vie privée par conception
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Vos journées vous appartiennent. Point final.</h2>
+          </div>
+          <p class="text-sm text-slate-300 max-w-md leading-relaxed">
+            Nous appliquons les standards modernes de sécurité cloud et de conformité RGPD dès la base de données.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="reveal p-6 rounded-2xl bg-white/[0.05] border border-white/10 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-primary-blue/20 text-sky-300 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">database</span>
+            </div>
+            <h3 class="font-bold text-base">Isolation RLS stricte</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Chaque table applique Row Level Security : seul votre compte authentifié peut lire ou modifier vos données.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-2xl bg-white/[0.05] border border-white/10 space-y-3" data-delay="70">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">fingerprint</span>
+            </div>
+            <h3 class="font-bold text-base">Accès chiffré & Biométrie</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Communications chiffrées HTTPS/TLS, sessions sécurisées et verrouillage Face ID / empreinte sur mobile.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-2xl bg-white/[0.05] border border-white/10 space-y-3" data-delay="140">
+            <div class="w-10 h-10 rounded-xl bg-accent-violet/20 text-violet-300 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">psychology</span>
+            </div>
+            <h3 class="font-bold text-base">IA éthique & contrôlée</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">L'Assistant IA n'envoie que le strict contexte nécessaire et vous soumet toujours un aperçu Avant / Après.</p>
+          </div>
+
+          <div class="reveal p-6 rounded-2xl bg-white/[0.05] border border-white/10 space-y-3" data-delay="210">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">download</span>
+            </div>
+            <h3 class="font-bold text-base">Portabilité RGPD</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Exportez vos données en JSON/CSV ou supprimez définitivement votre compte à tout moment, sans friction.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEUILLE DE ROUTE PRODUIT -->
+    <section class="max-w-7xl mx-auto px-6 py-20 space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-primary-blue">Trajectoire</span>
+        <h2 class="text-3xl font-extrabold text-midnight">Une plateforme bâtie pour durer</h2>
+        <p class="text-sm text-muted-text">Un socle technique moderne pensé pour la fiabilité au quotidien sur tous vos écrans.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="bg-white p-6 rounded-2xl border border-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-success bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Disponible</span>
+            <span class="text-xs font-bold text-slate-400">Étape 01</span>
+          </div>
+          <h3 class="font-bold text-lg text-midnight">Écosystème Web & Mobile</h3>
+          <p class="text-xs sm:text-sm text-muted-text leading-relaxed">Application Web et application mobile Flutter réunissant tâches, planning, projets, habitudes, objectifs, notes et Focus.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-primary-blue/40 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-blue bg-light-blue-tint px-2.5 py-1 rounded-full">En déploiement</span>
+            <span class="text-xs font-bold text-slate-400">Étape 02</span>
+          </div>
+          <h3 class="font-bold text-lg text-midnight">Synchro cloud & Hors-ligne</h3>
+          <p class="text-xs sm:text-sm text-muted-text leading-relaxed">Synchronisation temps réel Supabase, file d'attente hors-ligne sur mobile et notifications push intelligentes.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-accent-violet bg-violet-50 border border-violet-200 px-2.5 py-1 rounded-full">Vision Pro</span>
+            <span class="text-xs font-bold text-slate-400">Étape 03</span>
+          </div>
+          <h3 class="font-bold text-lg text-midnight">Assistant IA & Intégrations</h3>
+          <p class="text-xs sm:text-sm text-muted-text leading-relaxed">Génération de plannings optimisés, détection proactive de surcharge et intégrations calendriers externes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ + FORMULAIRE DE CONTACT -->
+    <section id="faq" class="max-w-7xl mx-auto px-6 pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- FAQ enrichie -->
+        <div class="lg:col-span-7 space-y-4 reveal">
+          <div class="space-y-2 pb-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-primary-blue">Support & Réponses</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-midnight">Questions fréquentes</h2>
+          </div>
+
+          <details open class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>Puis-je exporter ou supprimer mes données à tout moment ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Oui, directement depuis vos Paramètres : vous pouvez télécharger une copie complète en JSON/CSV ou déclencher la suppression définitive de votre compte conformément au RGPD.</p>
+          </details>
+
+          <details class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>L'annulation d'un abonnement supprime-t-elle mes données ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Jamais. Si vous annulez Plus ou Pro, votre compte repasse simplement sur l'offre Free tout en conservant intégralement vos tâches, projets, notes et historiques.</p>
+          </details>
+
+          <details class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>Comment fonctionne le mode hors-ligne sur mobile ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Vos modifications sont enregistrées localement sur votre téléphone puis synchronisées automatiquement dès le retour du réseau, avec gestion transparente des versions.</p>
+          </details>
+
+          <details class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>L'Assistant IA modifie-t-il mon planning automatiquement ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Non, jamais sans votre validation. Chaque réorganisation majeure vous est présentée en comparaison Avant / Après pour que vous gardiez le dernier mot.</p>
+          </details>
+
+          <details class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>Comment fonctionne la facturation en dollars et la conversion ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Chroniva utilise une monnaie de référence unique en dollars (USD) pour garantir des tarifs transparents partout dans le monde, avec une conversion indicative automatique dans votre devise locale.</p>
+          </details>
+
+          <details class="bg-white p-5 rounded-2xl border border-border shadow-xs">
+            <summary class="font-bold text-sm sm:text-base text-midnight cursor-pointer flex items-center justify-between gap-4">
+              <span>Mes données sont-elles utilisées pour entraîner des modèles d'IA ?</span>
+              <span class="faq-chevron material-symbols-outlined text-slate-400 transition-transform duration-200 shrink-0">expand_more</span>
+            </summary>
+            <p class="text-sm text-muted-text mt-3 leading-relaxed">Non. Vos tâches, notes et plannings restent strictement privés et ne servent jamais à entraîner des modèles publics ou tiers.</p>
+          </details>
+        </div>
+
+        <!-- Formulaire de contact amélioré -->
+        <div id="contact-form" class="lg:col-span-5 reveal space-y-4" data-delay="100">
+          <form id="contactFormEl" onsubmit="handleContactSubmit(event)" class="bg-white p-7 sm:p-8 rounded-3xl border border-border shadow-lg shadow-slate-200/50 space-y-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary-blue">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
+                Réponse sous 24h ouvrées
+              </div>
+              <h2 class="text-xl font-extrabold text-midnight">Contactez l'équipe Chroniva</h2>
+              <p class="text-xs text-muted-text">Une question sur le produit, un partenariat ou vos données ? Écrivez-nous directement.</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cName" class="block text-xs font-semibold text-slate-700">Nom complet</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
+                <input id="cName" required type="text" placeholder="Votre prénom et nom" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm transition-all" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cEmail" class="block text-xs font-semibold text-slate-700">Adresse e-mail</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">alternate_email</span>
+                <input id="cEmail" required type="email" placeholder="vous@exemple.com" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm transition-all" />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cTopic" class="block text-xs font-semibold text-slate-700">Sujet</label>
+              <select id="cTopic" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm transition-all">
+                <option>Support produit & compte</option>
+                <option>Abonnements & Paiements</option>
+                <option>Confidentialité & demande RGPD</option>
+                <option>Partenariat & Presse</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="cMsg" class="block text-xs font-semibold text-slate-700">Message</label>
+              <textarea id="cMsg" required rows="4" placeholder="Décrivez votre besoin ou votre question..." class="w-full p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm transition-all resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-antigravity w-full h-11 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md shadow-primary-blue/25 flex items-center justify-center gap-2 cursor-pointer">
+              <span>Envoyer le message</span>
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+
+            <div id="okMsg" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-success flex items-start gap-2">
+              <span class="material-symbols-outlined text-[17px] shrink-0">check_circle</span>
+              <span>Message bien reçu ! Notre équipe vous répondra sous 24h ouvrées.</span>
+            </div>
+          </form>
+
+          <!-- Cartes canaux directs -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-border flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-light-blue-tint text-primary-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">support_agent</span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-midnight">Support</div>
+                <div class="text-[11px] text-muted-text truncate">support@chroniva.app</div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-border flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-100 text-success flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]">gavel</span>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-midnight">Vie privée</div>
+                <div class="text-[11px] text-muted-text truncate">privacy@chroniva.app</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ESPACE LÉGAL & CONFORMITÉ -->
+    <section id="legal" class="max-w-7xl mx-auto px-6 pb-8">
+      <div class="reveal bg-white rounded-3xl border border-border p-8 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary-blue">Transparence</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-midnight mt-1">Confidentialité, Conditions & Mentions légales</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-600 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[15px] text-success">verified</span>
+            Conforme RGPD
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs sm:text-sm text-muted-text leading-relaxed">
+          <div class="space-y-2">
+            <div class="font-bold text-midnight flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-primary-blue">policy</span>
+              Politique de confidentialité
+            </div>
+            <p>Conservation limitée des données au strict nécessaire, chiffrement HTTPS/TLS en transit, isolation par utilisateur (RLS), consentements explicites et conformité RGPD et législations locales applicables.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-bold text-midnight flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-accent-violet">description</span>
+              Conditions d'utilisation
+            </div>
+            <p>Utilisation personnelle et professionnelle loyale, vérification serveur des droits d'abonnement Plus et Pro, et résiliation libre à tout moment sans suppression de vos contenus.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-bold text-midnight flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-success">balance</span>
+              Mentions légales & IA
+            </div>
+            <p>Chroniva — Solution SaaS de gestion personnelle du temps et de productivité. Les requêtes transmises à l'Assistant IA sont minimisées et ne servent jamais à l'entraînement de modèles tiers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <section class="max-w-7xl mx-auto px-6 py-20">
     <div class="reveal bg-midnight text-white rounded-3xl p-10 md:p-14 relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
@@ -150,7 +507,14 @@
     </div>
     <div class="border-t border-white/10 py-6 text-center text-xs text-slate-500">© 2026 Chroniva — Planifiez. Organisez. Avancez.</div>
   </footer>
-  
+
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('okMsg').classList.remove('hidden');
+      e.target.reset();
+    }
+  </script>
   <script src="assets/chroniva-motion.js"></script>
 </body>
 </html>
