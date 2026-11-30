@@ -62,7 +62,6 @@
         <button id="bMon" onclick="setBill('m')" class="px-4 py-2 rounded-lg bg-primary-blue text-white">Mensuel</button>
         <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
       </div>
-      <select id="countrySelect" onchange="changeCountry(this.value)" class="h-10 px-3 rounded-xl border border-white/15 bg-midnight text-white text-xs font-semibold"></select>
     </div>
     <p id="fxNote" class="text-[11px] text-slate-400">Facturation officielle en dollars (USD) · Conversion indicative automatique selon votre pays.</p>
   </div>
@@ -159,20 +158,7 @@
 <script src="assets/currency-converter.js"></script>
 <script>
   let bill = 'm';
-  let countryCode = ChronivaCurrency.detectCountryCode();
-
-  function populateCountries() {
-    const sel = document.getElementById('countrySelect');
-    sel.innerHTML = ChronivaCurrency.COUNTRIES
-      .map(c => `<option value="${c.code}" ${c.code === countryCode ? 'selected' : ''}>${c.name} (${c.currency})</option>`)
-      .join('');
-  }
-
-  function changeCountry(code) {
-    countryCode = code;
-    localStorage.setItem('chroniva_country', code);
-    updatePrices();
-  }
+  const countryCode = ChronivaCurrency.detectCountryCode();
 
   function setBill(b) {
     bill = b;
@@ -199,7 +185,6 @@
     document.getElementById('cPro').textContent = cPro ? `${cPro} ${suffix} (${country.name})` : '';
   }
 
-  populateCountries();
   updatePrices();
   ChronivaCurrency.loadLiveRates().then(updatePrices);
 </script>

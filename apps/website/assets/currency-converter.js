@@ -54,8 +54,6 @@ window.ChronivaCurrency = (function () {
   let rates = { ...FALLBACK_RATES };
 
   function detectCountryCode() {
-    const saved = localStorage.getItem("chroniva_country");
-    if (saved && COUNTRIES.some((c) => c.code === saved)) return saved;
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
       const byTz = COUNTRIES.find((c) => c.tz.includes(tz));
