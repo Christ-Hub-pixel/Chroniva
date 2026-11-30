@@ -158,7 +158,6 @@
 <script src="assets/currency-converter.js"></script>
 <script>
   let bill = 'm';
-  const countryCode = ChronivaCurrency.detectCountryCode();
 
   function setBill(b) {
     bill = b;
@@ -170,23 +169,31 @@
   function updatePrices() {
     const prices = ChronivaCurrency.BASE_USD[bill];
     const suffix = bill === 'y' ? '/ an' : '/ mois';
-    const country = ChronivaCurrency.getCountry(countryCode);
+    const visitor = ChronivaCurrency.getVisitor();
 
     document.getElementById('pFree').innerHTML = `$0 <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
     document.getElementById('pPlus').innerHTML = `$${prices.plus.toFixed(2)} <span class="text-sm font-normal text-muted-text">${suffix}</span>`;
     document.getElementById('pPro').innerHTML = `$${prices.pro.toFixed(2)} <span class="text-sm font-normal text-slate-400">${suffix}</span>`;
 
-    const cFree = ChronivaCurrency.formatLocal(prices.free, country);
-    const cPlus = ChronivaCurrency.formatLocal(prices.plus, country);
-    const cPro = ChronivaCurrency.formatLocal(prices.pro, country);
+    const cFree = ChronivaCurrency.formatLocal(prices.free, visitor);
+    const cPlus = ChronivaCurrency.formatLocal(prices.plus, visitor);
+    const cPro = ChronivaCurrency.formatLocal(prices.pro, visitor);
 
-    document.getElementById('cFree').textContent = cFree ? `${cFree} ${suffix} (${country.name})` : '';
-    document.getElementById('cPlus').textContent = cPlus ? `${cPlus} ${suffix} (${country.name})` : '';
-    document.getElementById('cPro').textContent = cPro ? `${cPro} ${suffix} (${country.name})` : '';
+    document.getElementById('cFree').textContent = cFree ? `${cFree} ${suffix}` : '';
+    document.getElementById('cPlus').textContent = cPlus ? `${cPlus} ${suffix}` : '';
+    document.getElementById('cPro').textContent = cPro ? `${cPro} ${suffix}` : '';
+
+    const fxNote = document.getElementById('fxNote');
+    if (fxNote && visitor) {
+      const currLabel = ChronivaCurrency.getCurrencyLabel(visitor.currency);
+      fxNote.textContent = visitor.currency === 'USD'
+        ? `Facturation officielle unique en dollars (USD) · Pays détecté : ${visitor.name}.`
+        : `Facturation officielle unique en dollars (USD) · Conversion automatique détectée : ${visitor.name} (${currLabel}).`;
+    }
   }
 
   updatePrices();
-  ChronivaCurrency.loadLiveRates().then(updatePrices);
+  ChronivaCurrency.initAuto().then(updatePrices);
 </script>
 
   <script src="assets/chroniva-motion.js"></script>
