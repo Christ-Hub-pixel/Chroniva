@@ -57,10 +57,16 @@
     <span class="px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold">TARIFICATION TRANSPARENTE</span>
     <h1 class="text-4xl md:text-5xl font-extrabold">Des formules simples, pensées pour durer.</h1>
     <p class="text-slate-300">Commencez gratuitement sur Web et Mobile. Changez de formule ou annulez à tout moment sans jamais perdre vos données.</p>
-    <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
-      <div class="inline-flex bg-white/10 p-1 rounded-xl border border-white/15 text-xs font-semibold">
-        <button id="bMon" onclick="setBill('m')" class="px-4 py-2 rounded-lg bg-primary-blue text-white">Mensuel</button>
-        <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
+    <div class="flex items-center justify-center pt-5">
+      <div id="billSwitch" role="tablist" aria-label="Période de facturation" class="relative inline-flex items-center p-1.5 rounded-full bg-white/[0.07] backdrop-blur-md border border-white/15 shadow-[0_12px_36px_-10px_rgba(0,0,0,0.65)]">
+        <span id="billThumb" aria-hidden="true" class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-gradient-to-r from-primary-blue to-sky-blue shadow-[0_6px_22px_-4px_rgba(59,130,246,0.75)] transition-all duration-300" style="transition-timing-function:cubic-bezier(0.22,1,0.36,1);"></span>
+        <button id="bMon" type="button" role="tab" aria-selected="true" onclick="setBill('m')" class="relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold text-white transition-colors duration-200 cursor-pointer">
+          Mensuel
+        </button>
+        <button id="bYr" type="button" role="tab" aria-selected="false" onclick="setBill('y')" class="relative z-10 px-6 py-2.5 rounded-full text-sm font-semibold text-slate-300 hover:text-white transition-colors duration-200 inline-flex items-center gap-2 cursor-pointer">
+          <span>Annuel</span>
+          <span id="yrBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 transition-colors duration-200">-20%</span>
+        </button>
       </div>
     </div>
   </div>
@@ -158,10 +164,35 @@
 <script>
   let bill = 'm';
 
+  function syncBillThumb() {
+    const activeBtn = document.getElementById(bill === 'm' ? 'bMon' : 'bYr');
+    const thumb = document.getElementById('billThumb');
+    if (!activeBtn || !thumb) return;
+    thumb.style.width = `${activeBtn.offsetWidth}px`;
+    thumb.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  }
+
   function setBill(b) {
     bill = b;
-    document.getElementById('bMon').className = b==='m' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
-    document.getElementById('bYr').className = b==='y' ? 'px-4 py-2 rounded-lg bg-primary-blue text-white' : 'px-4 py-2 rounded-lg text-slate-300';
+    const isYr = b === 'y';
+    const bMon = document.getElementById('bMon');
+    const bYr = document.getElementById('bYr');
+    const yrBadge = document.getElementById('yrBadge');
+
+    bMon.setAttribute('aria-selected', String(!isYr));
+    bYr.setAttribute('aria-selected', String(isYr));
+    bMon.classList.toggle('text-white', !isYr);
+    bMon.classList.toggle('text-slate-300', isYr);
+    bYr.classList.toggle('text-white', isYr);
+    bYr.classList.toggle('text-slate-300', !isYr);
+
+    if (yrBadge) {
+      yrBadge.className = isYr
+        ? 'px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-white/20 text-white border border-white/30 transition-colors duration-200'
+        : 'px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide bg-emerald-400/15 text-emerald-300 border border-emerald-400/30 transition-colors duration-200';
+    }
+
+    syncBillThumb();
     updatePrices();
   }
 
@@ -184,6 +215,11 @@
   }
 
   updatePrices();
+  requestAnimationFrame(syncBillThumb);
+  window.addEventListener('resize', syncBillThumb);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncBillThumb);
+  }
   ChronivaCurrency.initAuto().then(updatePrices);
 </script>
 
