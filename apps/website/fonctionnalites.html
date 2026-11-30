@@ -73,20 +73,20 @@
     <div class="reveal space-y-4">
       <span class="px-3 py-1 rounded-full bg-light-blue-tint text-primary-blue text-xs font-bold">SYNCHRONISATION & MODE HORS-LIGNE</span>
       <h2 class="text-3xl font-extrabold text-midnight">Travaillez partout, même sans réseau</h2>
-      <p class="text-sm text-muted-text leading-relaxed">L'application mobile Flutter conserve une copie locale sécurisée (SQLite/Drift). Vos ajouts et modifications sont placés en file d'opérations hors-ligne puis synchronisés automatiquement au retour de la connexion, avec versionning (`sync_version`) et suppression logique (`deleted_at`) pour éviter tout écrasement silencieux.</p>
+      <p class="text-sm text-muted-text leading-relaxed">L'application mobile sauvegarde automatiquement votre travail sur votre téléphone. Même sans connexion, vous continuez à planifier et tout se met à jour tout seul dès que le réseau revient, sans jamais perdre une modification.</p>
       <ul class="space-y-2.5 text-sm">
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Copie locale des données essentielles sur Android & iOS</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Détection et résolution explicite des conflits multi-appareils</li>
-        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Rappels locaux fiables respectant votre fuseau horaire</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Accès fluide à vos tâches et votre agenda sur Android & iOS</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Synchronisation intelligente entre tous vos appareils</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success text-[18px]">check_circle</span>Rappels fiables respectant votre fuseau horaire</li>
       </ul>
     </div>
     <div class="reveal bg-midnight text-white rounded-3xl p-6 space-y-5" data-delay="100">
       <img src="assets/images/bento-mobile-app.webp" alt="Synchronisation mobile Chroniva" loading="lazy" class="w-full h-60 object-cover rounded-2xl border border-white/10" />
-      <div class="text-xs font-bold text-sky-300 uppercase">Règles métier garanties côté serveur</div>
+      <div class="text-xs font-bold text-sky-300 uppercase">Un planning toujours fiable</div>
       <div class="space-y-3 text-xs text-slate-300">
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Intégrité du planning :</strong> la fin d'un événement est toujours strictement postérieure au début.</div>
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Progression automatique :</strong> les tâches terminées alimentent directement projets et statistiques.</div>
-        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Isolation stricte (RLS) :</strong> chaque compte n'accède qu'à ses propres lignes PostgreSQL.</div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Cohérence horaire :</strong> chaque événement vérifie automatiquement ses créneaux pour éviter les erreurs.</div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Progression automatique :</strong> les tâches terminées alimentent directement vos projets et statistiques.</div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-white/10"><strong class="text-white">Confidentialité garantie :</strong> votre espace reste strictement personnel et protégé.</div>
       </div>
     </div>
   </div>
@@ -129,7 +129,6 @@
         <ul class="space-y-2.5 text-sm text-slate-400">
           <li><a href="app.html" class="hover:text-white">Espace connecté Web</a></li>
           <li><a href="connexion.html" class="hover:text-white">Connexion / Inscription</a></li>
-          <li><a href="admin.html" class="hover:text-white">Administration interne</a></li>
         </ul>
       </div>
       <div>
@@ -146,12 +145,12 @@
   
 <script>
   const MODULES = [
-    { id: 'taches', icon: 'check_circle', title: 'Tâches & Sous-tâches', tag: 'Free', desc: 'Priorités (basse à urgente), échéances, sous-tâches cochables, durée estimée et liaison directe au projet.', bullets: ['États : à faire, en cours, terminée, en retard, archivée', 'Répétitions et rappels configurables', 'Lancement d’une session Focus en 1 clic'], preview: '<div class="space-y-2.5"><div class="p-3.5 rounded-xl border border-primary-blue/40 bg-light-blue-tint/40 flex justify-between"><span class="font-semibold text-sm">Finaliser architecture API</span><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Haute</span></div><div class="p-3.5 rounded-xl border border-border flex justify-between"><span class="font-semibold text-sm">Revue maquettes mobile</span><span class="px-2 py-0.5 rounded bg-light-blue-tint text-primary-blue text-xs font-bold">Normale</span></div></div>' },
+    { id: 'taches', icon: 'check_circle', title: 'Tâches & Sous-tâches', tag: 'Free', desc: 'Priorités (basse à urgente), échéances, sous-tâches cochables, durée estimée et liaison directe au projet.', bullets: ['États : à faire, en cours, terminée, en retard, archivée', 'Répétitions et rappels configurables', 'Lancement d’une session Focus en 1 clic'], preview: '<div class="space-y-2.5"><div class="p-3.5 rounded-xl border border-primary-blue/40 bg-light-blue-tint/40 flex justify-between"><span class="font-semibold text-sm">Préparer la présentation client</span><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">Haute</span></div><div class="p-3.5 rounded-xl border border-border flex justify-between"><span class="font-semibold text-sm">Valider le planning de la semaine</span><span class="px-2 py-0.5 rounded bg-light-blue-tint text-primary-blue text-xs font-bold">Normale</span></div></div>' },
     { id: 'planning', icon: 'calendar_month', title: 'Planning intelligent', tag: 'Free', desc: 'Vues Jour, Semaine et Mois avec détection automatique des chevauchements et gestion des fuseaux horaires.', bullets: ['Validation stricte fin > début', 'Alerte immédiate en cas de conflit horaire', 'Gestion des récurrences et changements d’heure'], preview: '<div class="space-y-2.5"><div class="p-3 rounded-xl bg-violet-50 border-l-4 border-accent-violet text-xs"><strong>10:00 – 12:00</strong> · Bloc Focus protégé</div><div class="p-3 rounded-xl bg-amber-50 border-l-4 border-warning text-xs"><strong>14:30</strong> · Conflit détecté avec proposition de décalage</div></div>' },
     { id: 'projets', icon: 'folder_special', title: 'Projets & Objectifs', tag: 'Free / Plus', desc: 'Regroupez vos tâches par projet : la progression se recalcule automatiquement dès qu’une tâche est terminée.', bullets: ['Jusqu’à 3 projets actifs en Free, illimité en Plus/Pro', 'Objectifs personnels & professionnels (OKRs)', 'Historique d’avancement et échéances'], preview: '<div class="space-y-3"><div><div class="flex justify-between text-xs font-bold mb-1"><span>Lancement MVP Chroniva</span><span class="text-primary-blue">75%</span></div><div class="h-2 rounded-full bg-slate-100"><div class="h-full w-3/4 rounded-full bg-gradient-to-r from-primary-blue to-accent-violet"></div></div></div></div>' },
     { id: 'habitudes', icon: 'local_fire_department', title: 'Habitudes & Séries', tag: 'Plus', desc: 'Ancrez vos routines quotidiennes avec jours actifs, rappels ciblés, journal automatique et séries motivantes.', bullets: ['Validation quotidienne en un tap', 'Historique et taux de régularité', 'Statistiques liées à votre productivité'], preview: '<div class="grid grid-cols-2 gap-3 text-xs font-semibold"><div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-success">Sport matinal · Validé</div><div class="p-3.5 rounded-xl border border-border">Lecture 20 min · 21:00</div></div>' },
     { id: 'focus', icon: 'hourglass_top', title: 'Mode Focus & Statistiques', tag: 'Plus', desc: 'Minuteur Pomodoro relié à vos tâches. Chaque session terminée enrichit automatiquement vos graphiques.', bullets: ['Démarrer, pause, reprise, fin', 'Temps investi par projet et par période', 'Export des statistiques'], preview: '<div class="bg-midnight text-white rounded-2xl p-6 text-center"><div class="text-4xl font-extrabold">25:00</div><div class="text-xs text-sky-300 mt-1">Session Pomodoro reliée à votre tâche active</div></div>' },
-    { id: 'notes', icon: 'edit_note', title: 'Notes & Recherche globale', tag: 'Plus', desc: 'Capturez vos idées, épinglez vos notes clés par projet et retrouvez n’importe quelle information en un raccourci.', bullets: ['Recherche globale dans tâches, projets, événements et notes', 'Épinglage et archivage par projet', 'Synchronisation multi-appareils'], preview: '<div class="p-4 rounded-xl border border-border text-xs text-muted-text space-y-1"><div class="font-bold text-midnight">Notes d’architecture</div><p>Isolation RLS par utilisateur, export JSON/CSV RGPD disponible à tout moment.</p></div>' }
+    { id: 'notes', icon: 'edit_note', title: 'Notes & Recherche globale', tag: 'Plus', desc: 'Capturez vos idées, épinglez vos notes clés par projet et retrouvez n’importe quelle information en un raccourci.', bullets: ['Recherche globale dans tâches, projets, événements et notes', 'Épinglage et archivage par projet', 'Synchronisation multi-appareils'], preview: '<div class="p-4 rounded-xl border border-border text-xs text-muted-text space-y-1"><div class="font-bold text-midnight">Notes de réunion</div><p>Points clés du trimestre, priorités de la semaine et prochaines échéances à suivre.</p></div>' }
   ];
   let activeMod = 'taches';
   function selectMod(id) { activeMod = id; renderMods(); }
