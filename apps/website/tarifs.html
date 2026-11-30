@@ -63,7 +63,6 @@
         <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
       </div>
     </div>
-    <p id="fxNote" class="text-[11px] text-slate-400">Facturation officielle en dollars (USD) · Conversion indicative automatique selon votre pays.</p>
   </div>
 </section>
 
@@ -182,14 +181,6 @@
     document.getElementById('cFree').textContent = cFree ? `${cFree} ${suffix}` : '';
     document.getElementById('cPlus').textContent = cPlus ? `${cPlus} ${suffix}` : '';
     document.getElementById('cPro').textContent = cPro ? `${cPro} ${suffix}` : '';
-
-    const fxNote = document.getElementById('fxNote');
-    if (fxNote && visitor) {
-      const currLabel = ChronivaCurrency.getCurrencyLabel(visitor.currency);
-      fxNote.textContent = visitor.currency === 'USD'
-        ? `Facturation officielle unique en dollars (USD) · Pays détecté : ${visitor.name}.`
-        : `Facturation officielle unique en dollars (USD) · Conversion automatique détectée : ${visitor.name} (${currLabel}).`;
-    }
   }
 
   updatePrices();
