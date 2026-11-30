@@ -245,16 +245,36 @@
   </div>
 
   <script>
-    const MENU = [
-      { id: 'accueil', label: 'Accueil', icon: 'home' },
-      { id: 'planning', label: 'Planning', icon: 'calendar_today' },
-      { id: 'taches', label: 'Tâches', icon: 'check_circle' },
-      { id: 'projets', label: 'Projets & Objectifs', icon: 'folder' },
-      { id: 'habitudes', label: 'Habitudes', icon: 'local_fire_department' },
-      { id: 'notes', label: 'Notes', icon: 'edit_note' },
-      { id: 'focus', label: 'Focus & Stats', icon: 'hourglass_top' },
-      { id: 'ia', label: 'Assistant IA', icon: 'auto_awesome', badge: 'PRO' }
+    const MENU_GROUPS = [
+      {
+        title: 'Quotidien',
+        items: [
+          { id: 'accueil', label: 'Accueil', icon: 'home', minTier: 'free' },
+          { id: 'planning', label: 'Planning', icon: 'calendar_today', minTier: 'free' },
+          { id: 'taches', label: 'Tâches', icon: 'check_circle', minTier: 'free' }
+        ]
+      },
+      {
+        title: 'Croissance',
+        items: [
+          { id: 'projets', label: 'Projets & Objectifs', icon: 'folder', minTier: 'free' },
+          { id: 'habitudes', label: 'Habitudes', icon: 'local_fire_department', minTier: 'plus', badge: 'PLUS' },
+          { id: 'notes', label: 'Notes', icon: 'edit_note', minTier: 'plus', badge: 'PLUS' },
+          { id: 'focus', label: 'Focus & Stats', icon: 'hourglass_top', minTier: 'plus', badge: 'PLUS' }
+        ]
+      },
+      {
+        title: 'Intelligence',
+        items: [
+          { id: 'ia', label: 'Assistant IA', icon: 'auto_awesome', minTier: 'pro', badge: 'PRO' }
+        ]
+      }
     ];
+
+    const TIER_RANK = { free: 0, plus: 1, pro: 2 };
+    function hasAccess(minTier) {
+      return (TIER_RANK[state.planTier] || 0) >= (TIER_RANK[minTier] || 0);
+    }
 
     function getUpcomingDays() {
       const days = [];
@@ -280,6 +300,7 @@
       focusDurationMin: 25,
       focusMinutesToday: 0,
       darkMode: false,
+      onboardingDismissed: false,
       aiChat: [],
       aiProposal: null,
       profile: {
@@ -966,13 +987,42 @@
       const settingsBtn = document.getElementById('navSettingsBtn');
       settingsBtn.className = `w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition cursor-pointer ${state.view === 'parametres' ? 'bg-primary-blue text-white font-semibold shadow-sm' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`;
 
-      document.getElementById('sidebarNav').innerHTML = MENU.map(m => {
-        const active = state.view === m.id;
-        return `<button onclick="navigate('${m.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition cursor-pointer ${active ? 'bg-primary-blue text-white font-semibold shadow-sm' : 'text-slate-300 hover:bg-white/5 hover:text-white'}">
-          <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px] ${m.badge && !active ? 'text-accent-violet' : ''}">${m.icon}</span><span>${m.label}</span></span>
-          ${m.badge ? `<span class="px-1.5 py-0.5 text-[9px] font-bold bg-accent-violet text-white rounded">${m.badge}</span>` : ''}
-        </button>`;
-      }).join('');
+      document.getElementById('sidebarNav').innerHTML = MENU_GROUPS.map(g => `
+        <div class="pt-3 first:pt-1 space-y-1">
+          <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">${g.title}</div>
+          ${g.items.map(m => {
+            const active = state.view === m.id;
+            const locked = !hasAccess(m.minTier);
+            const badgeCls = m.badge === 'PRO'
+              ? 'bg-accent-violet text-white'
+              : 'bg-primary-blue/25 text-sky-300 border border-primary-blue/40';
+            return `<button onclick="navigate('${m.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition cursor-pointer ${active ? 'bg-primary-blue text-white font-semibold shadow-sm' : 'text-slate-300 hover:bg-white/5 hover:text-white'}">
+              <span class="flex items-center gap-3"><span class="material-symbols-outlined text-[19px] ${m.badge === 'PRO' && !active ? 'text-accent-violet' : ''}">${m.icon}</span><span>${m.label}</span></span>
+              ${locked && m.badge ? `<span class="px-1.5 py-0.5 text-[9px] font-bold rounded ${badgeCls}">${m.badge}</span>` : ''}
+            </button>`;
+          }).join('')}
+        </div>`).join('');
+    }
+
+    function renderPlusGate(moduleName, iconName, summary) {
+      return `
+        <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-primary-blue/30 p-8 sm:p-10 text-center space-y-5 shadow-lg">
+          <div class="w-14 h-14 rounded-2xl bg-light-blue-tint text-primary-blue flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-3xl">${iconName}</span>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-primary-blue text-white text-xs font-bold">INCLUS DANS CHRONIVA PLUS</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">${moduleName}</h1>
+          <p class="text-sm text-muted-text max-w-md mx-auto leading-relaxed">${summary}</p>
+          <div class="pt-2 flex flex-wrap justify-center gap-3">
+            <button onclick="selectPlan('plus')" class="px-6 py-3 rounded-xl bg-primary-blue hover:bg-blue-600 text-white font-bold text-sm shadow-md cursor-pointer">Passer à Chroniva Plus ($3.99/mois)</button>
+            <button onclick="navigate('parametres')" class="px-5 py-3 rounded-xl border border-border dark:border-slate-700 text-sm font-semibold cursor-pointer">Comparer les formules</button>
+          </div>
+        </div>`;
+    }
+
+    function dismissOnboarding() {
+      state.onboardingDismissed = true;
+      save(); render();
     }
 
     function formatLocalPlan(usd) {
@@ -998,6 +1048,14 @@
 
       if (state.view === 'accueil') {
         const visibleTasks = state.tasks.filter(t => !q || t.title.toLowerCase().includes(q));
+        const steps = [
+          { done: state.tasks.length > 0, title: 'Créer votre première tâche', sub: 'Capturez une priorité du jour (raccourci touche N)', action: 'openTaskModal()' },
+          { done: state.events.length > 0, title: 'Planifier un créneau', sub: 'Bloquez un moment dédié dans votre agenda', action: 'openEventModal()' },
+          { done: Boolean((state.profile.name || '').trim()), title: 'Configurer votre profil & horaires', sub: 'Personnalisez votre nom et vos heures de travail', action: "navigate('parametres')" }
+        ];
+        const completedSteps = steps.filter(s => s.done).length;
+        const showGuide = !state.onboardingDismissed && completedSteps < steps.length;
+
         root.innerHTML = `
           <div class="space-y-6">
             <div class="flex flex-wrap justify-between items-end gap-4">
@@ -1015,6 +1073,27 @@
             <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
               <div style="width:${pct}%" class="h-full bg-gradient-to-r from-primary-blue to-accent-violet transition-all duration-500"></div>
             </div>
+
+            ${showGuide ? `
+              <div class="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-3xl border border-primary-blue/30 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-primary-blue">Bien démarrer · ${completedSteps}/3</div>
+                    <h2 class="text-base font-extrabold mt-0.5">Configurez votre espace en 2 minutes</h2>
+                  </div>
+                  <button onclick="dismissOnboarding()" class="text-xs font-semibold text-muted-text hover:text-midnight cursor-pointer">Masquer</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  ${steps.map(s => `
+                    <button onclick="${s.action}" class="text-left p-4 rounded-2xl border transition cursor-pointer flex items-start gap-3 ${s.done ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800' : 'bg-background dark:bg-slate-800/50 border-border dark:border-slate-700 hover:border-primary-blue/50'}">
+                      <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5 ${s.done ? 'text-success' : 'text-primary-blue'}">${s.done ? 'check_circle' : 'radio_button_unchecked'}</span>
+                      <div>
+                        <div class="text-xs font-bold ${s.done ? 'line-through text-muted-text' : ''}">${s.title}</div>
+                        <div class="text-[11px] text-muted-text mt-0.5">${s.sub}</div>
+                      </div>
+                    </button>`).join('')}
+                </div>
+              </div>` : ''}
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <button onclick="navigate('taches')" class="text-left bg-white dark:bg-slate-900 p-5 rounded-2xl border border-border dark:border-slate-800 hover:border-primary-blue/40 transition cursor-pointer">
@@ -1265,6 +1344,9 @@
           </div>`;
 
       } else if (state.view === 'habitudes') {
+        if (!hasAccess('plus')) {
+          root.innerHTML = renderPlusGate('Habitudes & Séries', 'local_fire_department', 'Ancrez vos routines quotidiennes, suivez vos séries de régularité et transformez votre discipline en résultats mesurables.');
+        } else {
         root.innerHTML = `
           <div class="space-y-5 max-w-3xl">
             <div class="flex justify-between items-center">
@@ -1295,8 +1377,12 @@
                 <button onclick="openHabitModal()" class="px-5 py-2.5 rounded-xl bg-primary-blue text-white text-xs font-bold cursor-pointer">+ Ajouter une habitude</button>
               </div>`}
           </div>`;
+        }
 
       } else if (state.view === 'notes') {
+        if (!hasAccess('plus')) {
+          root.innerHTML = renderPlusGate('Notes & Idées', 'edit_note', 'Centralisez vos notes de réunion, épinglez vos idées clés et retrouvez chaque information instantanément.');
+        } else {
         const visibleNotes = state.notes.filter(n => !q || n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q)).sort((a, b) => Number(b.pinned) - Number(a.pinned));
         root.innerHTML = `
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1330,8 +1416,12 @@
                 </div>`}
             </div>
           </div>`;
+        }
 
       } else if (state.view === 'focus') {
+        if (!hasAccess('plus')) {
+          root.innerHTML = renderPlusGate('Mode Focus & Statistiques', 'hourglass_top', 'Travaillez par sessions Pomodoro dédiées reliées à vos tâches et suivez vos statistiques réelles de productivité.');
+        } else {
         const habitRate = state.habits.length ? Math.round((state.habits.filter(h => h.done).length / state.habits.length) * 100) : 0;
         const focusTask = state.tasks.find(t => t.id === state.activeFocusTaskId && !t.done);
         root.innerHTML = `
@@ -1373,6 +1463,7 @@
               </div>
             </div>
           </div>`;
+        }
 
       } else if (state.view === 'ia') {
         const isPro = state.planTier === 'pro';
@@ -1607,6 +1698,19 @@
           </div>`;
       }
     }
+
+    // Raccourci clavier "N" pour capture rapide de tâche (< 3s)
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement?.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          e.preventDefault();
+          openTaskModal();
+        }
+      } else if (e.key === 'Escape') {
+        closeModals();
+      }
+    });
 
     if (window.location.hash === '#ia') state.view = 'ia';
     render();
