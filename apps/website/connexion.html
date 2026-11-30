@@ -18,6 +18,7 @@
           colors: {
             midnight: "#0B1026",
             "primary-blue": "#3B82F6",
+            "sky-blue": "#0EA5E9",
             "accent-violet": "#8B5CF6",
             background: "#F8FAFC",
             border: "#E2E8F0",
@@ -154,7 +155,8 @@
           <label for="inputName" class="block text-xs font-semibold text-slate-700">Nom complet</label>
           <div class="relative">
             <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">person</span>
-            <input id="inputName" type="text" autocomplete="name" placeholder="Votre prénom et nom" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
+            <input id="inputName" type="text" autocomplete="name" oninput="validateFieldsLive()" placeholder="Votre prénom et nom" class="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 shadow-2xs transition-all" />
+            <span id="nameOk" class="hidden material-symbols-outlined text-[18px] text-success absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none">check_circle</span>
           </div>
         </div>
 
@@ -162,7 +164,8 @@
           <label for="inputEmail" class="block text-xs font-semibold text-slate-700">Adresse e-mail</label>
           <div class="relative">
             <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">mail</span>
-            <input id="inputEmail" required type="email" autocomplete="email" placeholder="vous@exemple.com" class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
+            <input id="inputEmail" required type="email" autocomplete="email" oninput="validateFieldsLive()" placeholder="vous@exemple.com" class="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 shadow-2xs transition-all" />
+            <span id="emailOk" class="hidden material-symbols-outlined text-[18px] text-success absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none">check_circle</span>
           </div>
         </div>
 
@@ -175,28 +178,51 @@
           </div>
           <div class="relative">
             <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">lock</span>
-            <input id="inputPass" required type="password" autocomplete="current-password" minlength="6" oninput="updatePasswordStrength()" placeholder="Minimum 8 caractères recommandés" class="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 transition-all" />
-            <button type="button" onclick="togglePassVisibility()" aria-label="Afficher ou masquer le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-midnight transition-colors p-1 cursor-pointer">
+            <input id="inputPass" required type="password" autocomplete="current-password" minlength="8" oninput="updatePasswordStrength()" placeholder="Minimum 8 caractères" class="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 shadow-2xs transition-all" />
+            <button type="button" onclick="togglePassVisibility('inputPass','passEyeIcon')" aria-label="Afficher ou masquer le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-midnight transition-colors p-1 cursor-pointer">
               <span id="passEyeIcon" class="material-symbols-outlined text-[19px]">visibility</span>
             </button>
           </div>
 
-          <!-- Indicateur de robustesse (uniquement en mode Inscription) -->
-          <div id="strengthWrap" class="hidden pt-1 space-y-1.5">
+          <!-- Indicateur de robustesse + critères dynamiques (mode Inscription) -->
+          <div id="strengthWrap" class="hidden pt-1.5 space-y-2">
             <div class="grid grid-cols-4 gap-1.5">
-              <div id="str1" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
-              <div id="str2" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
-              <div id="str3" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
-              <div id="str4" class="h-1 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str1" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str2" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str3" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
+              <div id="str4" class="h-1.5 rounded-full bg-slate-200 transition-colors"></div>
             </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500">
-              <span id="strengthLabel">Sécurité du mot de passe</span>
-              <span>8+ car., majuscule & chiffre</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span id="strengthLabel" class="font-semibold text-slate-500">Sécurité du mot de passe</span>
+              <div class="flex items-center gap-1.5">
+                <span id="ruleLen" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium transition-colors">8+ car.</span>
+                <span id="ruleUpper" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium transition-colors">Majuscule</span>
+                <span id="ruleNum" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium transition-colors">Chiffre</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <button id="submitBtn" type="submit" class="btn-antigravity w-full h-11 rounded-xl bg-primary-blue hover:bg-blue-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-primary-blue/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <!-- Confirmation mot de passe (mode Inscription) -->
+        <div id="confirmWrap" class="hidden space-y-1.5">
+          <label for="inputPassConfirm" class="block text-xs font-semibold text-slate-700">Confirmer le mot de passe</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">verified_user</span>
+            <input id="inputPassConfirm" type="password" autocomplete="new-password" oninput="updatePasswordMatch()" placeholder="Retapez votre mot de passe" class="w-full h-11 pl-10 pr-11 rounded-xl border border-slate-200 bg-white hover:border-slate-300 focus:border-primary-blue focus:ring-4 focus:ring-primary-blue/10 focus:outline-none text-sm text-midnight placeholder:text-slate-400 shadow-2xs transition-all" />
+            <button type="button" onclick="togglePassVisibility('inputPassConfirm','passConfirmEyeIcon')" aria-label="Afficher ou masquer la confirmation" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-midnight transition-colors p-1 cursor-pointer">
+              <span id="passConfirmEyeIcon" class="material-symbols-outlined text-[19px]">visibility</span>
+            </button>
+          </div>
+          <p id="matchHint" class="hidden text-[11px] font-semibold"></p>
+        </div>
+
+        <!-- Acceptation CGU explicite (mode Inscription) -->
+        <label id="termsWrap" class="hidden flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer pt-0.5">
+          <input id="inputTerms" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-primary-blue shrink-0 cursor-pointer" />
+          <span class="leading-relaxed">J'accepte les <a href="contact.html#legal" class="font-semibold text-midnight underline hover:text-primary-blue">Conditions d'utilisation</a> et la <a href="contact.html#legal" class="font-semibold text-midnight underline hover:text-primary-blue">Politique de confidentialité</a>.</span>
+        </label>
+
+        <button id="submitBtn" type="submit" class="btn-antigravity w-full h-11 rounded-xl bg-gradient-to-r from-primary-blue to-sky-blue hover:brightness-105 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-primary-blue/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
           <span id="submitBtnText">Se connecter</span>
           <span id="submitBtnIcon" class="material-symbols-outlined text-[18px]">arrow_forward</span>
         </button>
@@ -208,7 +234,7 @@
           Pas encore de compte ?
           <button type="button" onclick="setMode('register')" class="font-semibold text-primary-blue hover:underline cursor-pointer">Créer un compte</button>
         </p>
-        <p class="text-[11px] text-slate-400 leading-relaxed">
+        <p id="passiveLegal" class="text-[11px] text-slate-400 leading-relaxed">
           En continuant, vous acceptez nos <a href="contact.html#legal" class="underline hover:text-slate-600">Conditions d'utilisation</a> et notre <a href="contact.html#legal" class="underline hover:text-slate-600">Politique de confidentialité</a>.
         </p>
       </div>
@@ -233,32 +259,76 @@
       box.innerHTML = `<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">${icon}</span><span>${msg}</span>`;
     }
 
-    function togglePassVisibility() {
-      const input = document.getElementById('inputPass');
-      const icon = document.getElementById('passEyeIcon');
+    function togglePassVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId || 'inputPass');
+      const icon = document.getElementById(iconId || 'passEyeIcon');
       const isHidden = input.type === 'password';
       input.type = isHidden ? 'text' : 'password';
       icon.textContent = isHidden ? 'visibility_off' : 'visibility';
     }
 
+    function validateFieldsLive() {
+      const nameVal = document.getElementById('inputName').value.trim();
+      const emailVal = document.getElementById('inputEmail').value.trim();
+      document.getElementById('nameOk').classList.toggle('hidden', nameVal.length < 2);
+      document.getElementById('emailOk').classList.toggle('hidden', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+    }
+
+    function setRulePill(id, ok) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = ok
+        ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-success font-semibold transition-colors'
+        : 'px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 font-medium transition-colors';
+    }
+
+    function updatePasswordMatch() {
+      if (currentMode !== 'register') return;
+      const p1 = document.getElementById('inputPass').value;
+      const p2 = document.getElementById('inputPassConfirm').value;
+      const hint = document.getElementById('matchHint');
+      if (!p2) { hint.classList.add('hidden'); return; }
+      hint.classList.remove('hidden');
+      if (p1 === p2) {
+        hint.textContent = 'Les mots de passe correspondent.';
+        hint.className = 'text-[11px] font-semibold text-success';
+      } else {
+        hint.textContent = 'Les mots de passe ne correspondent pas.';
+        hint.className = 'text-[11px] font-semibold text-danger';
+      }
+    }
+
     function updatePasswordStrength() {
       if (currentMode !== 'register') return;
       const val = document.getElementById('inputPass').value;
+      const hasLen = val.length >= 8;
+      const hasUpper = /[A-Z]/.test(val);
+      const hasNum = /[0-9]/.test(val);
+      const hasSpec = /[^A-Za-z0-9]/.test(val);
+
+      setRulePill('ruleLen', hasLen);
+      setRulePill('ruleUpper', hasUpper);
+      setRulePill('ruleNum', hasNum);
+
       let score = 0;
       if (val.length >= 6) score++;
-      if (val.length >= 8) score++;
-      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
-      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+      if (hasLen) score++;
+      if (hasUpper && /[a-z]/.test(val)) score++;
+      if (hasNum || hasSpec) score++;
 
       const colors = ['bg-slate-200', 'bg-red-500', 'bg-amber-500', 'bg-sky-500', 'bg-emerald-500'];
+      const textColors = ['text-slate-500', 'text-red-600', 'text-amber-600', 'text-sky-600', 'text-success'];
       const labels = ['Sécurité du mot de passe', 'Faible', 'Moyen', 'Bon', 'Robuste'];
       const activeColor = colors[score];
 
       for (let i = 1; i <= 4; i++) {
         const bar = document.getElementById('str' + i);
-        bar.className = `h-1 rounded-full transition-colors ${i <= score ? activeColor : 'bg-slate-200'}`;
+        bar.className = `h-1.5 rounded-full transition-colors ${i <= score ? activeColor : 'bg-slate-200'}`;
       }
-      document.getElementById('strengthLabel').textContent = val ? `Niveau : ${labels[score]}` : labels[0];
+      const lbl = document.getElementById('strengthLabel');
+      lbl.textContent = val ? `Niveau : ${labels[score]}` : labels[0];
+      lbl.className = `font-semibold ${textColors[score]}`;
+      updatePasswordMatch();
     }
 
     function setMode(mode) {
@@ -285,13 +355,21 @@
       const nameWrap = document.getElementById('nameWrap');
       const inputName = document.getElementById('inputName');
       const inputPass = document.getElementById('inputPass');
+      const inputPassConfirm = document.getElementById('inputPassConfirm');
+      const inputTerms = document.getElementById('inputTerms');
+
       nameWrap.classList.toggle('hidden', !isReg);
       inputName.required = isReg;
+      document.getElementById('confirmWrap').classList.toggle('hidden', !isReg);
+      inputPassConfirm.required = isReg;
+      document.getElementById('termsWrap').classList.toggle('hidden', !isReg);
+      inputTerms.required = isReg;
+      document.getElementById('passiveLegal').classList.toggle('hidden', isReg);
 
       document.getElementById('forgotPassBtn').classList.toggle('hidden', isReg);
       document.getElementById('strengthWrap').classList.toggle('hidden', !isReg);
       inputPass.autocomplete = isReg ? 'new-password' : 'current-password';
-      inputPass.placeholder = isReg ? 'Créez un mot de passe (min. 6 caractères)' : 'Votre mot de passe';
+      inputPass.placeholder = isReg ? 'Créez un mot de passe (min. 8 caractères)' : 'Votre mot de passe';
 
       document.getElementById('formTitle').textContent = isReg ? 'Créer votre compte Chroniva' : 'Bon retour sur Chroniva';
       document.getElementById('formSubtitle').textContent = isReg
@@ -346,10 +424,22 @@
       const email = document.getElementById('inputEmail').value.trim();
       const pass = document.getElementById('inputPass').value;
 
-      if (currentMode === 'register' && name.length < 2) {
-        showStatus('Veuillez renseigner votre nom complet.', true);
-        document.getElementById('inputName').focus();
-        return;
+      if (currentMode === 'register') {
+        if (name.length < 2) {
+          showStatus('Veuillez renseigner votre nom complet.', true);
+          document.getElementById('inputName').focus();
+          return;
+        }
+        const passConfirm = document.getElementById('inputPassConfirm').value;
+        if (pass !== passConfirm) {
+          showStatus('Les deux mots de passe ne correspondent pas.', true);
+          document.getElementById('inputPassConfirm').focus();
+          return;
+        }
+        if (!document.getElementById('inputTerms').checked) {
+          showStatus('Veuillez accepter les Conditions d’utilisation pour créer votre compte.', true);
+          return;
+        }
       }
 
       if (!ChronivaDB.isConfigured()) {
