@@ -63,9 +63,9 @@
         <button id="bYr" onclick="setBill('y')" class="px-4 py-2 rounded-lg text-slate-300">Annuel <span class="text-emerald-400 font-bold">-20%</span></button>
       </div>
       <select id="curSelect" onchange="updatePrices()" class="h-10 px-3 rounded-xl border border-white/15 bg-midnight text-white text-xs font-semibold">
+        <option value="USD" selected>Dollar (USD $)</option>
+        <option value="EUR">Euro (EUR €)</option>
         <option value="XOF">FCFA (XOF)</option>
-        <option value="EUR">Euro (EUR)</option>
-        <option value="USD">Dollar (USD)</option>
       </select>
     </div>
   </div>
@@ -74,16 +74,15 @@
 <section class="max-w-7xl mx-auto px-6 py-20 space-y-16">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <div class="reveal spotlight-card bg-white rounded-2xl border border-border p-7 flex flex-col justify-between space-y-6">
-      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Free</div><div id="pFree" class="text-4xl font-extrabold text-midnight">0 FCFA</div><p class="text-xs text-muted-text">Pour organiser vos journées gratuitement.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul></div>
+      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Free</div><div id="pFree" class="text-4xl font-extrabold text-midnight">$0 <span class="text-sm font-normal text-muted-text">/ mois</span></div><p class="text-xs text-muted-text">Pour organiser vos journées gratuitement.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Dashboard, tâches & calendrier</li><li>• Planning jour / semaine</li><li>• Jusqu'à 3 projets actifs</li><li>• Rappels basiques & synchro</li></ul></div>
       <a href="connexion.html?mode=register" class="w-full text-center py-3 rounded-xl border border-border font-bold text-sm hover:bg-slate-50">Commencer gratuitement</a>
     </div>
-    <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6 relative" data-delay="90">
-      <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span>
-      <div class="space-y-4"><div class="font-bold text-lg text-midnight">Plus</div><div id="pPlus" class="text-4xl font-extrabold text-midnight">2 000 FCFA</div><p class="text-xs text-muted-text">Pour projets illimités, habitudes & Focus.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul></div>
+    <div class="reveal spotlight-card bg-white rounded-2xl border-2 border-primary-blue p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="90">
+      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg text-midnight">Plus</span><span class="px-2.5 py-0.5 rounded-full bg-primary-blue text-white text-xs font-bold">Populaire</span></div><div id="pPlus" class="text-4xl font-extrabold text-midnight">$3.99 <span class="text-sm font-normal text-muted-text">/ mois</span></div><p class="text-xs text-muted-text">Pour projets illimités, habitudes & Focus.</p><ul class="space-y-2 text-sm text-slate-700"><li>• Projets illimités</li><li>• Objectifs, Habitudes & Notes</li><li>• Mode Focus complet & stats détaillées</li><li>• Récurrence avancée</li></ul></div>
       <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-primary-blue text-white font-bold text-sm">Choisir Plus</a>
     </div>
     <div class="reveal spotlight-card bg-midnight text-white rounded-2xl border border-accent-violet/40 p-7 shadow-xl flex flex-col justify-between space-y-6" data-delay="180">
-      <div class="space-y-4"><div class="flex justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2 py-0.5 rounded bg-accent-violet text-xs font-bold">IA INCLUSE</span></div><div id="pPro" class="text-4xl font-extrabold">4 000 FCFA</div><p class="text-xs text-slate-300">Toute la puissance de Chroniva + IA.</p><ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul></div>
+      <div class="space-y-4"><div class="flex items-center justify-between"><span class="font-bold text-lg">Pro</span><span class="px-2.5 py-0.5 rounded-full bg-accent-violet text-xs font-bold">IA INCLUSE</span></div><div id="pPro" class="text-4xl font-extrabold">$7.99 <span class="text-sm font-normal text-slate-400">/ mois</span></div><p class="text-xs text-slate-300">Toute la puissance de Chroniva + IA.</p><ul class="space-y-2 text-sm text-slate-200"><li>• Toutes les fonctions Plus</li><li>• Assistant IA & génération de planning</li><li>• Détection de surcharge & priorisation</li><li>• Analyses avancées</li></ul></div>
       <a href="connexion.html?mode=register" class="btn-antigravity w-full text-center py-3 rounded-xl bg-accent-violet text-white font-bold text-sm">Passer à Pro</a>
     </div>
   </div>
@@ -163,9 +162,9 @@
 <script>
   let bill = 'm';
   const RATES = {
-    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '1 600 FCFA', '3 200 FCFA'] },
+    USD: { m: ['$0', '$3.99', '$7.99'], y: ['$0', '$3.19', '$6.39'] },
     EUR: { m: ['0 €', '3,50 €', '6,90 €'], y: ['0 €', '2,80 €', '5,50 €'] },
-    USD: { m: ['$0', '$3.90', '$7.50'], y: ['$0', '$3.10', '$6.00'] }
+    XOF: { m: ['0 FCFA', '2 000 FCFA', '4 000 FCFA'], y: ['0 FCFA', '1 600 FCFA', '3 200 FCFA'] }
   };
   function setBill(b) {
     bill = b;
@@ -176,9 +175,9 @@
   function updatePrices() {
     const c = document.getElementById('curSelect').value;
     const [f, pl, pr] = RATES[c][bill];
-    document.getElementById('pFree').textContent = f;
-    document.getElementById('pPlus').textContent = pl;
-    document.getElementById('pPro').textContent = pr;
+    document.getElementById('pFree').innerHTML = `${f} <span class="text-sm font-normal text-muted-text">/ mois</span>`;
+    document.getElementById('pPlus').innerHTML = `${pl} <span class="text-sm font-normal text-muted-text">/ mois</span>`;
+    document.getElementById('pPro').innerHTML = `${pr} <span class="text-sm font-normal text-slate-400">/ mois</span>`;
   }
 </script>
 

@@ -147,7 +147,7 @@
       view: 'accueil',
       taskFilter: 'Toutes',
       selectedTaskId: null,
-      plan: 'Chroniva Free · 0 FCFA',
+      plan: 'Chroniva Free · $0',
       focusMinutesToday: 0,
       aiApplied: false,
       tasks: [],
@@ -557,9 +557,9 @@
             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">
               <div><div class="text-xs text-muted-text">Formule active</div><div class="text-lg font-extrabold text-accent-violet">${state.plan}</div><div class="text-xs text-muted-text mt-1">L'annulation ne supprime jamais vos données.</div></div>
               <div class="flex gap-2">
-                <button onclick="state.plan='Chroniva Free · 0 FCFA';save();render()" class="px-3 py-2 rounded-xl border border-border text-xs font-semibold">Free</button>
-                <button onclick="state.plan='Chroniva Plus · 2 000 FCFA/mois';save();render()" class="px-3 py-2 rounded-xl border border-primary-blue text-primary-blue text-xs font-semibold">Plus</button>
-                <button onclick="state.plan='Chroniva Pro · 4 000 FCFA/mois';save();render()" class="px-3 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Pro</button>
+                <button onclick="state.plan='Chroniva Free · $0';save();render()" class="px-3 py-2 rounded-xl border border-border text-xs font-semibold">Free</button>
+                <button onclick="state.plan='Chroniva Plus · $3.99/mois';save();render()" class="px-3 py-2 rounded-xl border border-primary-blue text-primary-blue text-xs font-semibold">Plus</button>
+                <button onclick="state.plan='Chroniva Pro · $7.99/mois';save();render()" class="px-3 py-2 rounded-xl bg-accent-violet text-white text-xs font-semibold">Pro</button>
               </div>
             </div>
             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-border dark:border-slate-800 flex flex-wrap justify-between items-center gap-4">

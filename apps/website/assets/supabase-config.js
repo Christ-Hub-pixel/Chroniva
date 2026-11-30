@@ -128,9 +128,9 @@ window.CHRONIVA_SUPABASE_CONFIG = {
       const focusSecondsToday = (sessionsRes.data || []).reduce((acc, s) => acc + (s.duration_seconds || 0), 0);
       const activePlanCode = (subsRes.data && subsRes.data[0]?.plan_code) || "free";
       const planLabels = {
-        free: "Chroniva Free · 0 FCFA",
-        plus: "Chroniva Plus · 2 000 FCFA/mois",
-        pro: "Chroniva Pro · 4 000 FCFA/mois"
+        free: "Chroniva Free · $0",
+        plus: "Chroniva Plus · $3.99/mois",
+        pro: "Chroniva Pro · $7.99/mois"
       };
 
       return {
